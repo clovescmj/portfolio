@@ -13,7 +13,7 @@ import { assetPath } from "@/lib/asset-path";
 export const metadata: Metadata = {
   title: "Clóves Cardoso — Staff Product Designer",
   description:
-    "Product Designer with over 10 years of experience turning real user problems into experiences that drive business impact.",
+    "Staff Product Designer with over 12 years of experience turning real user problems into experiences that drive business impact.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

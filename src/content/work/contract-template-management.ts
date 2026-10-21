@@ -13,17 +13,16 @@ export const contractTemplateManagement: WorkEntry = {
   ],
   kind: "case-study",
   card: {
-    description: "Contract templates lived in hand-coded HTML, taking engineers weeks to update and leaving one attachment type editable with no audit trail. I designed a system giving the legal team direct control, closing a compliance risk ahead of the company's IPO.",
+    description: "Contract templates lived in hand-coded HTML, taking engineers weeks to update, while analysts edited attachment legal text by hand with no audit trail. I designed a system giving the legal team direct control, closing a compliance risk ahead of the company's IPO.",
     image: {
       src: "/images/projects/contract-template-management/hero.png",
       alt: "Contract Template Management screenshot",
       treatment: "framed"
     },
     layout: {
-      column: "right",
-      colStart: 2,
-      colSpan: 2,
-      gapTop: 88
+      column: "left",
+      colStart: 1,
+      colSpan: 3
     }
   },
   page: {
@@ -173,7 +172,7 @@ export const contractTemplateManagement: WorkEntry = {
               },
               {
                 body: [
-                  "We agreed that the FR Transact engineering team would still validate the doc - variables, structure, conditions - in the first version of Contract template management. The ideia is to build something even more robust and give even more autonomy to the Legal team in the near future."
+                  "We agreed that the FR Transact engineering team would still validate the doc - variables, structure, conditions - in the first version of Contract template management. The idea is to build something even more robust and give even more autonomy to the Legal team in the near future."
                 ]
               }
             ],

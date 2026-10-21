@@ -18,8 +18,8 @@ import { careerDevelopmentPlan } from "./career-development-plan";
  * drafted, not ready to publish yet. Add it to this array to bring it back.
  */
 export const workEntries: WorkEntry[] = [
-  loftApp,
   contractTemplateManagement,
+  loftApp,
   thirdPartyClaims,
   commsMapSkill,
   careerDevelopmentPlan,

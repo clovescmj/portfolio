@@ -100,8 +100,8 @@ export default function AboutPage() {
                 </Heading>
                 <p className="font-sans text-body text-ink">
                   I led the design of the Loft app from the ground up (0-1), achieving a{" "}
-                  <span className="font-bold">4-star rating</span> and becoming the{" "}
-                  <span className="font-bold">top-downloaded app</span> in the &ldquo;Lifestyle&rdquo; and
+                  <span className="font-bold">4-star rating</span> and ranking among the{" "}
+                  <span className="font-bold">top 10 downloaded apps</span> in the &ldquo;Lifestyle&rdquo; and
                   &ldquo;Home Decor&rdquo; categories on both the App Store and Play Store within the{" "}
                   <span className="font-bold">first three months after launch</span>.
                 </p>

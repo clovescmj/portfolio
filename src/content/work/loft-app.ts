@@ -20,9 +20,10 @@ export const loftApp: WorkEntry = {
       treatment: "framed"
     },
     layout: {
-      column: "left",
-      colStart: 1,
-      colSpan: 3
+      column: "right",
+      colStart: 2,
+      colSpan: 2,
+      gapTop: 88
     }
   },
   page: {
@@ -147,8 +148,7 @@ export const loftApp: WorkEntry = {
                   "Plan and conduct UX research.",
                   "Analyze data to inform design decisions.",
                   "Influence decisions based on user insights.",
-                  "Mentor other designers on the team.",
-                  "Collaborate directly with the staff designer."
+                  "Mentor other designers on the team."
                 ]
               }
             ]
