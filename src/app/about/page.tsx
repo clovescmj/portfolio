@@ -195,7 +195,7 @@ export default function AboutPage() {
           <Heading level={2} variant="h2" id={headingId("Beyond Work")} className="md:col-span-1 md:col-start-1">
             Beyond Work
           </Heading>
-          <p className="font-sans text-body text-ink md:col-span-2 md:col-start-2">
+          <p className="font-sans text-body text-ink md:col-span-3 md:col-start-2">
             You&rsquo;ll find me being a dad, going to shows, running a{" "}
             <a
               href="https://forkha.bandcamp.com/"
@@ -206,6 +206,18 @@ export default function AboutPage() {
             small batch record label
             </a>
             , and designing artwork for bands and concerts.
+          </p>
+          <p className="font-sans text-body text-ink md:col-span-3 md:col-start-2 md:row-start-2">
+            Following that passion for music, I also built{" "}
+            <a
+              href="https://chromewebstore.google.com/detail/daily-recs-for-bandcamp/fefclbgoafhlnelkmbhcjbafoimgnako"
+              target="_blank"
+              rel="noreferrer"
+              className="font-sans link"
+            >
+              Daily Recs
+            </a>
+            , a Chrome extension that searches your collection for related tracks and creates a new playlist every day.
           </p>
         </section>
       </Bleed>
