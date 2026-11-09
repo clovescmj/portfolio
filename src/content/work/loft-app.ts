@@ -40,6 +40,55 @@ export const loftApp: WorkEntry = {
     sections: [
       {
         kind: "chapter",
+        title: "Summary",
+        titlePlacement: "beside",
+        labelWidth: "wide",
+        subsections: [
+          {
+            topics: [
+              {
+                body: [
+                  "We shipped a webview MVP within three months to get Loft into the stores, then replaced it release by release with native flows built around personalization."
+                ]
+              },
+              {
+                body: [
+                  "The biggest win came from an A/B test that proved our own onboarding wrong: sending people straight to listings raised lead-to-schedule conversion by 16%."
+                ]
+              },
+              {
+                stats: {
+                  columns: 4,
+                  items: [
+                    {
+                      value: "+16%",
+                      label: "L2S rate",
+                      caption: "A/B test removing onboarding steps"
+                    },
+                    {
+                      value: "2x",
+                      label: "L2S rate",
+                      caption: "Compared to the desktop site"
+                    },
+                    {
+                      value: "Top 10",
+                      label: "Downloaded apps",
+                      caption: "3 months in, Home Decor and Lifestyle"
+                    },
+                    {
+                      value: "4+ stars",
+                      label: "Rating on app stores"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        divider: "dark"
+      },
+      {
+        kind: "chapter",
         title: "Context",
         labelWidth: "wide",
         subsections: [
@@ -208,7 +257,7 @@ export const loftApp: WorkEntry = {
             topics: [
               {
                 body: [
-                  "To achieve our goal of gaining market share quickly, we developed a Minimum Viable Product strategy that allowed us to be available in the app stores within the first month after the team was set up."
+                  "To achieve our goal of gaining market share quickly, we developed a Minimum Viable Product strategy that allowed us to be available in the app stores within the first three months after the team was set up."
                 ]
               },
               {

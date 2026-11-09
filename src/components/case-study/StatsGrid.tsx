@@ -11,9 +11,11 @@ import type { StatsBlock } from "@/types/case-study";
  */
 export function StatsGrid({ stats }: { stats: StatsBlock }) {
   return (
-    <div className="grid grid-cols-1 gap-x-8 gap-y-6 bg-lightergrey p-4 sm:grid-cols-2">
-      {stats.items.map((item) => (
-        <div key={item.label} className="flex flex-col gap-1">
+    <div
+      className={`grid grid-cols-1 gap-x-8 gap-y-6 bg-lightergrey p-4 sm:grid-cols-2 ${stats.columns === 4 ? "md:grid-cols-4" : ""}`}
+    >
+      {stats.items.map((item, i) => (
+        <div key={`${i}-${item.label}`} className="flex flex-col gap-1">
           <p className="font-sans text-h2 text-ink">{item.value}</p>
           <p className="font-sans text-h5 text-ink">{item.label}</p>
           {item.caption && <p className="font-sans text-caption text-ink">{item.caption}</p>}

@@ -64,6 +64,9 @@ export interface StatItem {
 
 export interface StatsBlock {
   items: StatItem[];
+  /** Lay the items out in one row of 4 from `md` up, spanning the 4 content columns (3-6) —
+   *  the Summary block. Without it the block is the usual 2-column box. */
+  columns?: 4;
 }
 
 /**
