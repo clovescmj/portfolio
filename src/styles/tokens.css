@@ -1,0 +1,197 @@
+/*
+ * Design tokens, extracted from the Figma file (Page 2: Home + Project).
+ *
+ * Two tiers:
+ *   1. Palette / scale  — raw values, named by what they are.
+ *   2. Semantic         — named by the role they play; components only ever
+ *                         consume these (`text-ink`, `bg-surface-card-from`…).
+ *
+ * Everything in `@theme` becomes a Tailwind utility automatically
+ * (`--color-ink` → `text-ink`, `--text-title` → `text-title`, …).
+ * One-off values (a crop offset, an image placement) stay next to the one
+ * component that owns them, with a comment — they are not tokens.
+ */
+
+@theme {
+  /* ── Color: text ─────────────────────────────────────────────── */
+  --color-ink: #222121; /* headings, primary text */
+  --color-ink-strong: #000000; /* home headings and all text on the home card; the project page uses ink */
+  --color-ink-muted: #5f5f5f; /* lead paragraph */
+  --color-ink-meta: #575454; /* project meta line */
+  --color-ink-subtle: #5c5c5c; /* secondary links (404) */
+  --color-ink-pill: #424242; /* text on the hero "About me" button */
+  --color-ink-caption: #686767; /* small secondary notes under a figure (4.7:1 on the stat panel) */
+
+  /* ── Color: surfaces ─────────────────────────────────────────── */
+  --color-surface: #ffffff;
+  --color-surface-fade: #f0f0f0; /* top of the page fade */
+  --color-surface-card-from: #d6d6d6; /* project card and hero gradient start */
+  --color-surface-card-to: #f7f7f7; /* project card gradient end, hero gradient middle */
+  --color-surface-panel: #edebeb; /* highlighted stat panel */
+  --color-surface-control: #f5f5f5; /* round icon buttons */
+  --color-surface-pill: #f5f5f5; /* hero "About me" button */
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  --font-sans: var(--font-sans-loaded), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Display scales fluidly from phone to the 72px designed at ≥1280px. */
+  --text-display: clamp(3.25rem, 1.8rem + 4.6vw, 4.5rem);
+  --text-display--line-height: 1.014; /* 73 / 72 */
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 700;
+
+  --text-heading: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); /* 40 */
+  --text-heading--line-height: 1.2;
+  --text-heading--font-weight: 700;
+
+  --text-title: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); /* 48 */
+  --text-title--line-height: 1.1;
+  --text-title--font-weight: 500;
+
+  --text-lead: 1.25rem; /* 20 */
+  --text-lead--line-height: 1.36;
+
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.35;
+
+  /* Case-study content scale (Figma: Heading 2 / 3 / 4, Body, Body Large Medium, Body Small) */
+  --text-section: 1.9375rem; /* 31 */
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.01em;
+  --text-section--font-weight: 500;
+
+  --text-subsection: 1.4375rem; /* 23 */
+  --text-subsection--line-height: 1.14;
+  --text-subsection--font-weight: 500;
+
+  --text-block: 1.0625rem; /* 17 */
+  --text-block--line-height: 1.28;
+  --text-block--font-weight: 500;
+
+  --text-label: 0.9375rem; /* 15 */
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 500;
+
+  --text-copy: 0.8125rem; /* 13 */
+  --text-copy--line-height: 1.38;
+
+  --text-caption: 0.6875rem; /* 11 */
+  --text-caption--line-height: 1rem;
+
+  --text-link: 0.8125rem; /* 13 */
+  --text-link--line-height: 1.36;
+
+  --text-nav-title: 1.125rem; /* 18 */
+  --text-nav-title--line-height: normal;
+  --text-nav-title--font-weight: 700;
+
+  --text-button: 0.875rem; /* 14 */
+  --text-button--line-height: 1.2143; /* 17px: the pill is 37px tall, the navbar 69px */
+  --text-button--font-weight: 500;
+
+  --text-meta: 0.75rem; /* 12 */
+  --text-meta--line-height: 1.35;
+
+  /* ── Spacing ─────────────────────────────────────────────────── */
+  /* Page side padding: 20px on phones → 64px designed value. */
+  --spacing-gutter: clamp(1.25rem, 0.1rem + 4.4vw, 4rem);
+  --spacing-section: clamp(6rem, 3rem + 14vw, 14.5rem); /* 232 between hero & work */
+  --spacing-page-top: clamp(4rem, 0.5rem + 9vw, 8.5rem); /* 136 above the hero */
+  --spacing-nav: 4.3125rem; /* 69: the navbar's height, kept free above the page */
+  --spacing-hero-gap: clamp(
+    4rem,
+    0.6rem + 8.5vw,
+    8rem
+  ); /* 128 between the project hero and its content */
+  --spacing-title-gap: 3rem; /* 48 between a section title and its content */
+
+  /* ── Shape ───────────────────────────────────────────────────── */
+  --radius-card: 1.5rem; /* 24 */
+  --radius-pill: 6.25rem; /* 100 */
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  /* Gentle start, most of the travel early, long soft landing: the page-load entrance.
+     The overlay has its own, slower-starting curve (ProjectOverlay's EASE). */
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.1, 1);
+  /* Responds at once, then settles: hover and other small feedback. */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Durations (CSS transitions). Used as `duration-(--duration-hover)`. JS animations keep their
+     own constants next to the code (ProjectOverlay). */
+  --duration-press: 200ms; /* a press returning to rest, quick colour changes */
+  --duration-hover: 300ms; /* hover feedback in and out */
+  --duration-roll: 350ms; /* label roll on buttons */
+  --duration-slide: 400ms; /* a bar sliding in or out of the screen */
+
+  /* Label roll on buttons: an even, symmetric ease-in-out (the curve of Motion's rolling-text button). */
+  --ease-roll: cubic-bezier(0.338, 0.015, 0.395, 0.959);
+
+  /* Page-load entrance: content rises a little and fades in. Applied with `motion-safe:animate-enter`
+     and staggered with `enterDelay(n)` (src/lib/enter.ts). `backwards` fill: nothing lingers after it ends. */
+  --animate-enter: enter 0.8s var(--ease-emphasized) backwards;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  /* ── Elevation ───────────────────────────────────────────────── */
+  /* The project frame while it grows out of the card: soft and wide, never harsh. */
+  /* The navbar over the page: a hairline and a short, very soft drop. */
+  --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.1);
+  --shadow-overlay: 0 14px 40px -8px rgb(0 0 0 / 0.14), 0 3px 12px rgb(0 0 0 / 0.05);
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  --container-page: 90rem; /* page never stretches past 1440px, the designed width */
+  --container-info: 26.3125rem; /* 421: width of a project's text column */
+}
+
+/* Gradients reference tokens, so they live as utilities, not in @theme. */
+
+/* Project card (Figma "Project card container"): #d6d6d6 → #f7f7f7. */
+@utility bg-card-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-surface-card-from),
+    var(--color-surface-card-to)
+  );
+}
+
+/*
+ * Project hero (Figma "Project card content"): #d6d6d6 → #f7f7f7 at 87.5% → white.
+ * It differs from the card's, so while a project opens or closes the hero lays a
+ * copy of the card's gradient over itself, fading out (`--card-mix`, ProjectHeader).
+ */
+@utility bg-hero-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-surface-card-from) 0%,
+    var(--color-surface-card-to) 87.525%,
+    var(--color-surface) 100%
+  );
+}
+
+/*
+ * The card's gradient placed where the card sits on the project page (`--card-offset`,
+ * `--card-h`, set by the overlay), held at its end colours above and below. Laid over
+ * the hero while the overlay animates, so any margin around the card matches it.
+ */
+@utility bg-card-over-hero {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-surface-card-from) var(--card-offset, 5.5rem),
+    var(--color-surface-card-to)
+      calc(var(--card-offset, 5.5rem) + var(--card-h, 27.25rem))
+  );
+}
+
+/* Home page fade: #f0f0f0 → white over the first 620px (31% of the frame). */
+@utility bg-page-fade {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-surface-fade),
+    var(--color-surface) 620px
+  );
+  background-repeat: no-repeat;
+}
