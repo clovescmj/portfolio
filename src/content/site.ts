@@ -31,5 +31,5 @@ export interface SecondaryLink {
 
 export const secondaryLinks: SecondaryLink[] = [
   { label: "LinkedIn", href: "https://linkedin.com/in/clovescardoso", external: true },
-  { label: "Resumé", href: "/files/resume.pdf", external: false },
+  { label: "Resumé", href: "/files/Cloves%20Resume.pdf", external: false },
 ];
