@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contract Template Management: Case Study</title>
+<style>
+  :root { --text:#1a1a1a; --muted:#5b5b63; --rule:#d9d9d4; --bg:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#ececec; --muted:#a0a0a8; --rule:#3a3a3e; --bg:#141416; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 16px 96px; }
+  header { margin-bottom: 40px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 12px;
+  }
+  h1 { font-size: 38px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; letter-spacing: -.01em; }
+  .lede { font-size: 20px; color: var(--muted); margin: 0; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 48px 0 12px; font-weight: 700; }
+  h3 { font-size: 19px; margin: 28px 0 6px; font-weight: 700; font-style: italic; }
+  p { margin: 0 0 1.1em; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  @media print {
+    main { padding: 0; max-width: none; }
+    body { font-size: 11.5pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">Case study · QuintoAndar · 2026</p>
+    <h1>Contract Template Management</h1>
+    <p class="lede">Contract templates lived in hand-coded HTML, taking engineers weeks to update, while analysts edited attachment legal text by hand with no audit trail. I designed a system that gave the legal team direct control and closed a compliance risk ahead of the company's IPO.</p>
+  </header>
+
+  <p>In 2026, QuintoAndar was preparing for its IPO and needed to eliminate compliance risks built up over the years. My team, FR Transact, handled rental transactions from offer to contract signing, and one of the risks we owned was how contract and attachment templates were managed. Reducing it was one of our OKRs for H2 2026.</p>
+  <p>Legal waited 4 to 6 weeks for engineering to publish any template change, while analysts manually edited the legal text of attachments on 8% of all contracts, with no permissions or audit trail. This initiative set out to give Legal autonomy over templates, give Operations a simpler and safer way to create attachments, and make every change traceable.</p>
+
+  <h2>My role</h2>
+  <p>I was the Staff Product Designer on this initiative, leading design from discovery through delivery and working closely with legal, operations and engineering along the way. I mapped legal and operations workflows, pain points and workarounds, consolidated the findings and shared them with the team, and then defined and designed the solution. I built prototypes and validated them with stakeholders, handed off to engineering and followed the implementation through launch.</p>
+
+  <h2>Understanding</h2>
+  <h3>Process</h3>
+  <p>The Legal and Operations teams play a key role in contract template management, but they were working with processes and tools that didn't support them. A template change started as an edit in Google Docs, was rewritten by an engineer as hand-coded HTML, and only then rolled out.</p>
+
+  <h3>Pain points</h3>
+  <p>Interviews with Legal and Ops surfaced a different set of frustrations on each side. The Legal team felt a lack of autonomy, since every version change depended on Engineering, along with a lack of auditability and a lack of standardization. The last two map directly to compliance. Because attachments were being edited by hand, they also feared that something could end up exposing the company legally.</p>
+  <p>The Operations team described bureaucratic and manual processes, spread across parallel tools, that could lead them to errors that would end up registered in the contract. At the same time, they said they needed the freedom to edit attachments, because every negotiation has details a standard template can't cover. That freedom was exactly what created the risk the initiative had to close.</p>
+
+  <h2>Problem</h2>
+  <p>On the Legal side, the problem was dependence on engineering. Legal owns the content but can't edit it: every change needs an engineer to rewrite and redeploy the HTML. Moving text from Google Docs to hand-coded HTML creates room for mistakes in the legal wording, so every change needed extensive testing before release. Each change took 4 to 6 weeks and had to compete with the rest of engineering's priorities, leaving compliance fixes and clause updates waiting in line.</p>
+  <p>On the Operations side, analysts could rewrite attachment clauses freely, with no permissioning. They juggled a spreadsheet, Google Docs and a legacy tool to produce a single attachment. And there was no record of who changed what, which is a serious gap for a company heading into an IPO.</p>
+
+  <h2>Solution</h2>
+  <p>For this initiative, success meant closing the compliance gap: Legal in control of the content, every change on record and no free editing of legal text. I designed the full journey, from template registration by the Legal team to its actual use by the Ops team in a real contract, working alongside the design team that owns the MagicLink platform to align new structure and components before building anything.</p>
+  <p>For the Legal team, I built two flows, Contract template management and Attachment template management, each with a list, a detail view of templates and new version creation, giving them autonomy and control over all contract and attachment templates. For the Operations team, I built a feature in the Contract page where the analyst picks the right template for the negotiation, fills in the variables, sees a preview of the final document and adds it straight to the contract. That replaces a chain of spreadsheets, Google Docs, copy and paste, and free text editing.</p>
+
+  <h3>New process</h3>
+  <p>Together with the FR Transact and Legal teams I defined a new process to update contract templates, in which Legal kept their own process of creating and reviewing a new template but used the new tool to upload the document. We agreed that the FR Transact engineering team would still validate the document (variables, structure, conditions) in the first version of Contract template management. The idea is to build something even more robust and give even more autonomy to the Legal team in the near future.</p>
+
+  <h3>Adding an attachment to a contract</h3>
+  <p>Approved attachment templates become available in contract management, where the analyst chooses the attachment type and fills in only the variables enabled for editing, without touching the body of the attachment. I designed this tool as well. This is where the pieces connect and the value is delivered: automation for Legal, ease of use for Operations and less compliance debt.</p>
+
+  <h3>Scaling with AI-assisted tooling</h3>
+  <p>There are about 15 attachment templates already documented and structured by the legal team. I used an internal AI-assisted design tool built by the platform team to turn that into a repeatable routine: upload the legal team's spec document for a given attachment, then make small adjustments from there. That saved building each drawer in MagicLink by hand, one at a time.</p>
+  <p>For the property improvements template, I took that further, going from a static design to a functional HTML prototype myself, working out interaction details like conditional field visibility and transitions directly in code. Using the same approach got a working front end into the shared staging environment early, so the backend team could start building against it.</p>
+
+  <h2>Impact</h2>
+  <p>Success here means the compliance gap closes and the legal team owns something that was always theirs. The tool closes a concrete compliance risk tied to the company's IPO preparation, shipping contract and attachment template management for the exclusive use of the legal team. It removes the engineering bottleneck on contract updates: what used to take 4 to 6 weeks is now managed directly by Legal. It also closes the audit and permissioning gap on attachments, which were previously editable by any analyst. Finally, it sets up the foundation to scale, since templates now live as structured data, opening the door to native in-product signing down the line.</p>
+
+  <h2>Files and prototypes</h2>
+  <p>The design file is available in <a href="https://www.figma.com/design/Y3nWK2wDPb1qB9qY4bs1gg/Contract-Template-Management?node-id=0-1&amp;p=f&amp;t=6vIFpxiyDKUWXCJu-0">Figma</a>, and the property improvements drawer can be tried in the <a href="/files/add-attachment.html">Add Attachment prototype</a>.</p>
+</main>
+</body>
+</html>
