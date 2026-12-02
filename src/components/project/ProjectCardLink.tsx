@@ -10,6 +10,7 @@ type ProjectCardLinkProps = {
   slug: string;
   className?: string;
   "aria-labelledby"?: string;
+  "aria-describedby"?: string;
   children: React.ReactNode;
 };
 

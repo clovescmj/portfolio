@@ -17,9 +17,16 @@ const iconButton =
   "text-ink relative isolate grid size-10 cursor-pointer place-items-center rounded-pill " +
   "before:absolute before:inset-0 before:-z-10 before:rounded-pill before:bg-surface-control before:content-[''] " +
   "before:transition-[scale,background-color] before:duration-(--duration-hover) before:ease-snappy " +
-  "hover:before:scale-120 hover:before:bg-white " +
+  "hover:before:scale-120 hover:before:bg-surface " +
   "active:before:scale-100 active:before:duration-(--duration-press) " +
   "data-[settled]:before:scale-100! data-[settled]:before:duration-(--duration-press)";
+
+/**
+ * For a wrapper of an icon button that floats over content: a light shadow that opens up
+ * on hover, as if the button were lifted. It sits on the round background, so it grows with it.
+ */
+export const floatingShadow =
+  "*:before:shadow-float *:hover:before:shadow-float-hover *:before:transition-[scale,background-color,box-shadow]!";
 
 type WithLabel = { "aria-label": string };
 

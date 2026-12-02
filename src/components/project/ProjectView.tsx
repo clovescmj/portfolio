@@ -1,20 +1,31 @@
 import type { ReactNode } from "react";
+import { CaseBody } from "@/components/case-study/CaseBody";
+import { Footer } from "@/components/ui/Footer";
 import type { Project } from "@/content/projects";
-import { ContextSection } from "./context/ContextSection";
+import { FloatingBack } from "./FloatingBack";
+import { overlayAnchor } from "./overlay/contract";
 import { ProjectHeader } from "./ProjectHeader";
 
 /**
  * The whole project page, independent of where it is shown: as the standalone
  * route (/work/[slug]) or inside the overlay that grows out of the home card.
  * `back` is the control that leaves the page, which differs between the two.
+ * It is an `<article>` (a self-contained case study), so its `<header>` is the article's
+ * header and never a page-level banner, in the standalone page or inside the overlay dialog.
  */
 export function ProjectView({ project, back }: { project: Project; back: ReactNode }) {
   return (
-    <div className="min-h-dvh overflow-x-clip bg-white pb-19">
+    <article className="bg-surface relative min-h-dvh overflow-x-clip">
       <div className="gap-hero-gap flex flex-col">
-        <ProjectHeader project={project} back={back} />
-        <ContextSection context={project.context} />
+        <FloatingBack
+          fold={<ProjectHeader project={project} back={back} />}
+          back={back}
+        />
+        <div {...overlayAnchor("below")}>
+          <CaseBody body={project.body} />
+          <Footer />
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

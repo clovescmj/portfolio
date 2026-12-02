@@ -1,19 +1,26 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Small grey underlined link (hero and navbar). The underline is set exactly as
- * designed (position and thickness from the font, no skip-ink); on hover the text
- * turns black and the underline fades out.
+ * The look of a grey underlined link, small by default (see `size`). The underline is set
+ * exactly as designed (position and thickness from the font, no skip-ink) and a light
+ * grey, so it marks the link without competing with the text; on hover the text turns
+ * black and the underline fades out. Exported for what can't be an `UnderlineLink` itself
+ * (the router's `Link`).
  */
-export function UnderlineLink({ className, ...props }: ComponentPropsWithoutRef<"a">) {
-  return (
-    <a
-      className={cn(
-        "text-meta text-ink-subtle ease-snappy hover:text-ink-strong focus-visible:text-ink-strong underline decoration-from-font transition-[color,text-decoration-color] duration-(--duration-hover) [text-decoration-skip-ink:none] [text-underline-position:from-font] hover:decoration-transparent focus-visible:decoration-transparent",
-        className,
-      )}
-      {...props}
-    />
+export const underlineLink = (size: "meta" | "body" = "meta") =>
+  cn(
+    size === "body" ? "text-body" : "text-meta",
+    "text-ink-muted ease-snappy hover:text-ink focus-visible:text-ink decoration-surface-card-from underline decoration-from-font underline-offset-1 transition-[color,text-decoration-color] duration-(--duration-hover) [text-decoration-skip-ink:none] [text-underline-position:from-font] hover:decoration-transparent focus-visible:decoration-transparent",
   );
+
+export function UnderlineLink({
+  className,
+  size = "meta",
+  ...props
+}: ComponentPropsWithRef<"a"> & {
+  /** `body` when the link sits in, or beside, body text. */
+  size?: "meta" | "body";
+}) {
+  return <a className={cn(underlineLink(size), className)} {...props} />;
 }

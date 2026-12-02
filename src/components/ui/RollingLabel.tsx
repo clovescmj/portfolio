@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const roll =
-  "col-start-1 row-start-1 transition-transform duration-(--duration-roll) ease-roll";
+  "col-start-1 row-start-1 transition-transform duration-(--duration-roll) ease-roll in-data-held:transition-none";
 
 /**
  * A button label that rolls when its parent (a `group`) is hovered or focused: the
@@ -19,7 +19,7 @@ export function RollingLabel({ children }: { children: ReactNode }) {
       <span
         className={cn(
           roll,
-          "group-hover:-translate-y-[200%] group-focus-visible:-translate-y-[200%]",
+          "group-hover:-translate-y-[200%] group-focus-visible:-translate-y-[200%] in-data-held:-translate-y-[200%]",
         )}
       >
         {children}
@@ -28,7 +28,7 @@ export function RollingLabel({ children }: { children: ReactNode }) {
         aria-hidden
         className={cn(
           roll,
-          "translate-y-[200%] group-hover:translate-y-0 group-focus-visible:translate-y-0",
+          "translate-y-[200%] group-hover:translate-y-0 group-focus-visible:translate-y-0 in-data-held:translate-y-0",
         )}
       >
         {children}

@@ -1,0 +1,211 @@
+"use client";
+
+import { animate } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useCallback, useLayoutEffect, useRef } from "react";
+import { HERO_ID } from "@/components/home/anchors";
+import { anchorSelector } from "@/components/project/overlay/contract";
+import { OverlayProvider } from "@/components/project/overlay/OverlayContext";
+import {
+  hideAll,
+  paintFrame,
+  type OverlayParts,
+} from "@/components/project/overlay/paint";
+import { rewind } from "@/components/project/overlay/rewind";
+import { useModalBehavior } from "@/components/project/overlay/useModalBehavior";
+import {
+  OVERLAY_CLOSE_DURATION,
+  OVERLAY_EASE,
+  OVERLAY_OPEN_DURATION,
+  prefersReducedMotion,
+  REWOUND_CLOSE_DURATION,
+} from "@/lib/motion";
+import { aboutFrame, measureHero, type HeroGeometry } from "./hero-frame";
+
+/**
+ * The About page as a frame that grows out of the home's hero.
+ *
+ * It works like a project growing out of its card, with the same frame maths and DOM
+ * writes: the page is real and laid out at full size, and a clip-path opens from around
+ * the hero to the whole window. The page's hero starts exactly over the home's, so it
+ * seems to stay while its links fade and the rest of the page comes in under it. When the
+ * hero is mostly out of sight (opened from the footer), the page simply fades in.
+ */
+export function AboutOverlay({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const router = useRouter();
+  const scrim = useRef<HTMLDivElement>(null);
+  const shadow = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const ownParts = useRef<(HTMLElement | null)[]>([]);
+
+  const parts = useRef<OverlayParts | null>(null);
+  const geometry = useRef<HeroGeometry | null>(null);
+  const closing = useRef(false);
+
+  const paint = useCallback((progress: number) => {
+    const p = parts.current;
+    if (!p) return;
+    const view = {
+      width: document.documentElement.clientWidth,
+      height: document.documentElement.clientHeight,
+    };
+    const frame = aboutFrame(progress, geometry.current, view);
+    paintFrame(frame.frame, p);
+    // No hero to grow from: the whole page fades instead.
+    p.layer.style.opacity = geometry.current ? "" : String(progress);
+
+    const actions = p.content.querySelector<HTMLElement>(anchorSelector("actions"));
+    if (actions) {
+      actions.style.visibility = frame.actions === null ? "" : "visible";
+      actions.style.opacity = frame.actions === null ? "" : String(frame.actions);
+    }
+    // The portrait, inside the room it takes on the page.
+    const portrait = p.content.querySelector<HTMLElement>(
+      `${anchorSelector("portrait")} > *`,
+    );
+    if (portrait) {
+      const box = frame.portrait;
+      if (box) portrait.style.setProperty("--zoom", String(box.zoom));
+      else portrait.style.removeProperty("--zoom");
+      Object.assign(
+        portrait.style,
+        box === null
+          ? { left: "", top: "", width: "", height: "", right: "", bottom: "" }
+          : {
+              left: `${box.left}px`,
+              top: `${box.top}px`,
+              width: `${box.width}px`,
+              height: `${box.height}px`,
+              right: "auto",
+              bottom: "auto",
+            },
+      );
+    }
+    const hero = p.content.querySelector<HTMLElement>(anchorSelector("hero"));
+    if (hero) hero.style.opacity = frame.hero === null ? "" : String(frame.hero);
+  }, []);
+
+  /** Reads the home's hero and the page's, at rest. */
+  const measure = useCallback(() => {
+    const home = document.getElementById(HERO_ID);
+    const page = content.current?.querySelector<HTMLElement>(anchorSelector("hero"));
+    geometry.current = home && page ? measureHero(home, page) : null;
+  }, []);
+
+  useLayoutEffect(() => {
+    const page = content.current;
+    if (!page || !scrim.current || !shadow.current || !layer.current) return;
+
+    parts.current = {
+      scrim: scrim.current,
+      shadow: shadow.current,
+      layer: layer.current,
+      content: page,
+      cover: null,
+      copy: null,
+      back: page.querySelector<HTMLElement>(anchorSelector("back")),
+    };
+    ownParts.current = [scrim.current, shadow.current, layer.current];
+
+    // Start from the untouched layout (React runs this twice in development).
+    geometry.current = null;
+    paint(1);
+    measure();
+
+    // The overlay takes the hero's place, so it isn't drawn twice. When it only fades in
+    // (no hero to grow from), what is left of the home's stays.
+    const home = document.getElementById(HERO_ID);
+    if (home && geometry.current) home.style.visibility = "hidden";
+    // The button held by the click that opened this (HeroActions): the page's copy takes
+    // over its look, and the home's is released, unseen, ready for the return.
+    const clicked = home?.querySelector(anchorSelector("actions"));
+    if (clicked?.hasAttribute("data-held")) {
+      page.querySelector(anchorSelector("actions"))?.setAttribute("data-held", "");
+      clicked.removeAttribute("data-held");
+    }
+
+    const controls = prefersReducedMotion()
+      ? null
+      : (paint(0),
+        animate(0, 1, {
+          duration: OVERLAY_OPEN_DURATION,
+          ease: OVERLAY_EASE,
+          onUpdate: paint,
+        }));
+
+    return () => {
+      controls?.stop();
+      if (home) home.style.visibility = "";
+      parts.current = null;
+    };
+  }, [paint, measure]);
+
+  const close = useCallback(async () => {
+    if (closing.current) return;
+    closing.current = true;
+    const el = layer.current;
+    // Read by the page's floating close button, which gets out of the way at once.
+    el?.setAttribute("data-closing", "");
+    // The links come back at rest.
+    el?.querySelector(anchorSelector("actions"))?.removeAttribute("data-held");
+    // Only a frame going back into the hero needs the page at its top. With no hero to
+    // shrink into, the page fades out from where it is.
+    measure();
+    const rewound =
+      !!geometry.current &&
+      !!el &&
+      !!content.current &&
+      (await rewind(el, content.current));
+    const duration = rewound ? REWOUND_CLOSE_DURATION : OVERLAY_CLOSE_DURATION;
+
+    // Again: bringing the page to its top moved the page's hero.
+    measure();
+    if (parts.current && !prefersReducedMotion()) {
+      const hero = document.getElementById(HERO_ID);
+      if (hero) hero.style.visibility = geometry.current ? "hidden" : "";
+      await animate(1, 0, { duration, ease: OVERLAY_EASE, onUpdate: paint });
+      // Hand over to the real hero in the same frame.
+      const home = document.getElementById(HERO_ID);
+      if (home) home.style.visibility = "";
+      hideAll(ownParts.current);
+    }
+    // Gone already (the browser's Back was pressed meanwhile): one step back is enough.
+    if (!parts.current) return;
+    router.back();
+  }, [measure, paint, router]);
+
+  useModalBehavior(layer, ownParts, () => void close());
+
+  return (
+    <OverlayProvider value={{ close }}>
+      <div
+        ref={scrim}
+        aria-hidden
+        onClick={() => void close()}
+        className="z-scrim bg-scrim fixed inset-0 opacity-0"
+      />
+      <div
+        ref={shadow}
+        aria-hidden
+        className="shadow-overlay z-overlay-shadow pointer-events-none fixed opacity-0"
+      />
+      <div
+        ref={layer}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        tabIndex={-1}
+        className="z-overlay bg-surface fixed inset-0 overflow-y-auto overscroll-contain outline-none [--enter-wait:var(--delay-overlay-enter)]"
+      >
+        <div ref={content}>{children}</div>
+      </div>
+    </OverlayProvider>
+  );
+}

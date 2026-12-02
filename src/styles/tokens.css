@@ -1,5 +1,5 @@
 /*
- * Design tokens, extracted from the Figma file (Page 2: Home + Project).
+ * Design tokens, first extracted from the Figma file (home and project pages).
  *
  * Two tiers:
  *   1. Palette / scale  — raw values, named by what they are.
@@ -14,96 +14,108 @@
 
 @theme {
   /* ── Color: text ─────────────────────────────────────────────── */
-  --color-ink: #222121; /* headings, primary text */
-  --color-ink-strong: #000000; /* home headings and all text on the home card; the project page uses ink */
-  --color-ink-muted: #5f5f5f; /* lead paragraph */
-  --color-ink-meta: #575454; /* project meta line */
-  --color-ink-subtle: #5c5c5c; /* secondary links (404) */
-  --color-ink-pill: #424242; /* text on the hero "About me" button */
-  --color-ink-caption: #686767; /* small secondary notes under a figure (4.7:1 on the stat panel) */
+  --color-ink: #212121; /* the black: headings, primary text, hover fills */
+  --color-ink-muted: #5f5f5f; /* the grey: lead paragraph, meta lines, underlined links */
 
   /* ── Color: surfaces ─────────────────────────────────────────── */
   --color-surface: #ffffff;
   --color-surface-fade: #f0f0f0; /* top of the page fade */
   --color-surface-card-from: #d6d6d6; /* project card and hero gradient start */
   --color-surface-card-to: #f7f7f7; /* project card gradient end, hero gradient middle */
-  --color-surface-panel: #edebeb; /* highlighted stat panel */
-  --color-surface-control: #f5f5f5; /* round icon buttons */
-  --color-surface-pill: #f5f5f5; /* hero "About me" button */
+  --color-line: rgb(0 0 0 / 0.12); /* hairline dividers in long-form pages */
+  --color-scrim: #000000; /* what an overlay lays over the page (its opacity is animated) */
+  --color-surface-control: #f5f5f5; /* buttons (pill and round) and the grey boxes of a case */
+  --color-surface-muted: rgb(255 255 255 / 0.7); /* secondary text on an ink surface */
 
   /* ── Typography ──────────────────────────────────────────────── */
   --font-sans: var(--font-sans-loaded), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
+  /* Line height: three levels, picked by what the text does. Every size below takes one
+     of them. The one case a component sets it: a paragraph in a title size adds
+     `leading-normal`. */
+  --leading-tight: 1.1; /* the large display sizes: display, statement, title */
+  --leading-snug: 1.2; /* headings, labels and buttons */
+  --leading-normal: 1.4; /* running text: lead, body, copy, meta (and the page default) */
+
   /* Display scales fluidly from phone to the 72px designed at ≥1280px. */
   --text-display: clamp(3.25rem, 1.8rem + 4.6vw, 4.5rem);
-  --text-display--line-height: 1.014; /* 73 / 72 */
+  --text-display--line-height: var(--leading-tight);
   --text-display--letter-spacing: -0.01em;
   --text-display--font-weight: 700;
 
+  /* Statements: a line set large, between title and display (the About quote). */
+  --text-statement: clamp(2rem, 1.1rem + 2.9vw, 3.5rem); /* 56 */
+  --text-statement--line-height: var(--leading-tight);
+  --text-statement--letter-spacing: -0.02em;
+  --text-statement--font-weight: 500;
+
   --text-heading: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem); /* 40 */
-  --text-heading--line-height: 1.2;
+  --text-heading--line-height: var(--leading-snug);
   --text-heading--font-weight: 700;
 
   --text-title: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); /* 48 */
-  --text-title--line-height: 1.1;
+  --text-title--line-height: var(--leading-tight);
   --text-title--font-weight: 500;
 
   --text-lead: 1.25rem; /* 20 */
-  --text-lead--line-height: 1.36;
+  --text-lead--line-height: var(--leading-normal);
 
   --text-body: 1rem; /* 16 */
-  --text-body--line-height: 1.35;
+  --text-body--line-height: var(--leading-normal);
 
   /* Case-study content scale (Figma: Heading 2 / 3 / 4, Body, Body Large Medium, Body Small) */
   --text-section: 1.9375rem; /* 31 */
-  --text-section--line-height: 1.12;
+  --text-section--line-height: var(--leading-snug);
   --text-section--letter-spacing: -0.01em;
   --text-section--font-weight: 500;
 
   --text-subsection: 1.4375rem; /* 23 */
-  --text-subsection--line-height: 1.14;
+  --text-subsection--line-height: var(--leading-snug);
   --text-subsection--font-weight: 500;
 
   --text-block: 1.0625rem; /* 17 */
-  --text-block--line-height: 1.28;
+  --text-block--line-height: var(--leading-snug);
   --text-block--font-weight: 500;
 
   --text-label: 0.9375rem; /* 15 */
-  --text-label--line-height: 1.3;
+  --text-label--line-height: var(--leading-snug);
   --text-label--font-weight: 500;
 
   --text-copy: 0.8125rem; /* 13 */
-  --text-copy--line-height: 1.38;
-
-  --text-caption: 0.6875rem; /* 11 */
-  --text-caption--line-height: 1rem;
-
-  --text-link: 0.8125rem; /* 13 */
-  --text-link--line-height: 1.36;
-
-  --text-nav-title: 1.125rem; /* 18 */
-  --text-nav-title--line-height: normal;
-  --text-nav-title--font-weight: 700;
+  --text-copy--line-height: var(--leading-normal);
 
   --text-button: 0.875rem; /* 14 */
-  --text-button--line-height: 1.2143; /* 17px: the pill is 37px tall, the navbar 69px */
+  --text-button--line-height: var(--leading-snug);
   --text-button--font-weight: 500;
 
+  /* The pill's small size (footer). */
+  --text-button-sm: 0.75rem; /* 12 */
+  --text-button-sm--line-height: var(--leading-snug);
+  --text-button-sm--font-weight: 500;
+
   --text-meta: 0.75rem; /* 12 */
-  --text-meta--line-height: 1.35;
+  --text-meta--line-height: var(--leading-normal);
 
   /* ── Spacing ─────────────────────────────────────────────────── */
   /* Page side padding: 20px on phones → 64px designed value. */
   --spacing-gutter: clamp(1.25rem, 0.1rem + 4.4vw, 4rem);
   --spacing-section: clamp(6rem, 3rem + 14vw, 14.5rem); /* 232 between hero & work */
   --spacing-page-top: clamp(4rem, 0.5rem + 9vw, 8.5rem); /* 136 above the hero */
-  --spacing-nav: 4.3125rem; /* 69: the navbar's height, kept free above the page */
   --spacing-hero-gap: clamp(
     4rem,
     0.6rem + 8.5vw,
     8rem
   ); /* 128 between the project hero and its content */
-  --spacing-title-gap: 3rem; /* 48 between a section title and its content */
+  --spacing-title-gap: 3rem; /* 48 under "Selected work" */
+  --spacing-card-gap: clamp(5rem, 8.5vw, 8rem); /* up to 128 between the project cards */
+  --spacing-between-sections: 4.5rem; /* 72 between the sections of About and a case */
+  --spacing-between-subsections: 4rem; /* 64 between the blocks inside a case section */
+  --spacing-heading-gap: 2rem; /* 32 under a section title that has its own line */
+  --spacing-figure-gap: 2.5rem; /* 40 between a case's text and its diagram or columns */
+  --spacing-panel: 2.5rem; /* 40 at the top of a screen card or an edge-to-edge band (and under it, in the Loft vision) */
+  --spacing-page-bottom: 8rem; /* 128 under the end of a page, above its footer */
+  --spacing-column: 2rem; /* 32 between the page grid's columns */
+  --spacing-back-reveal: 85dvh; /* scrolled this far, the floating close button comes in */
 
   /* ── Shape ───────────────────────────────────────────────────── */
   --radius-card: 1.5rem; /* 24 */
@@ -111,17 +123,18 @@
 
   /* ── Motion ──────────────────────────────────────────────────── */
   /* Gentle start, most of the travel early, long soft landing: the page-load entrance.
-     The overlay has its own, slower-starting curve (ProjectOverlay's EASE). */
+     The overlays have their own, slower-starting curve (their EASE). */
   --ease-emphasized: cubic-bezier(0.4, 0, 0.1, 1);
   /* Responds at once, then settles: hover and other small feedback. */
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Durations (CSS transitions). Used as `duration-(--duration-hover)`. JS animations keep their
-     own constants next to the code (ProjectOverlay). */
+     own constants next to the code (the overlays). */
   --duration-press: 200ms; /* a press returning to rest, quick colour changes */
   --duration-hover: 300ms; /* hover feedback in and out */
   --duration-roll: 350ms; /* label roll on buttons */
   --duration-slide: 400ms; /* a bar sliding in or out of the screen */
+  --delay-overlay-enter: 350ms; /* sections wait for an overlay to open before they come in */
 
   /* Label roll on buttons: an even, symmetric ease-in-out (the curve of Motion's rolling-text button). */
   --ease-roll: cubic-bezier(0.338, 0.015, 0.395, 0.959);
@@ -129,6 +142,9 @@
   /* Page-load entrance: content rises a little and fades in. Applied with `motion-safe:animate-enter`
      and staggered with `enterDelay(n)` (src/lib/enter.ts). `backwards` fill: nothing lingers after it ends. */
   --animate-enter: enter 0.8s var(--ease-emphasized) backwards;
+  /* The same entrance for the sections of About and a case. Its own token, so that it also plays
+     when the page opens over the home (`--animate-enter` is off by then). */
+  --animate-section: enter 0.8s var(--ease-emphasized) backwards;
   @keyframes enter {
     from {
       opacity: 0;
@@ -136,11 +152,46 @@
     }
   }
 
+  /* The tagged cursor over a prototype: it comes in once and stays put, while a ring keeps
+     spreading from its tip, like a click. The ring starts once the cursor has arrived. */
+  --animate-cursor-arrive: cursor-arrive 0.9s var(--ease-emphasized) 0.2s backwards;
+  --animate-tap-ring: tap-ring 2.4s var(--ease-snappy) 1.1s infinite backwards;
+  @keyframes cursor-arrive {
+    from {
+      opacity: 0;
+      translate: 2rem 2rem;
+    }
+  }
+  @keyframes tap-ring {
+    0% {
+      opacity: 0;
+      scale: 0.3;
+    }
+    5% {
+      opacity: 1;
+    }
+    45%,
+    100% {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+
   /* ── Elevation ───────────────────────────────────────────────── */
-  /* The project frame while it grows out of the card: soft and wide, never harsh. */
-  /* The navbar over the page: a hairline and a short, very soft drop. */
-  --shadow-nav: 0 1px 0 rgb(0 0 0 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.1);
+  /* A button floating over the page: resting just above it, and lifted higher on hover. */
+  --shadow-float: 0 1px 4px rgb(0 0 0 / 0.05);
+  --shadow-float-hover: 0 4px 12px rgb(0 0 0 / 0.09);
+  /* An overlay's frame while it grows over the page: soft and wide, never harsh. */
   --shadow-overlay: 0 14px 40px -8px rgb(0 0 0 / 0.14), 0 3px 12px rgb(0 0 0 / 0.05);
+
+  /* ── Layers ──────────────────────────────────────────────────── */
+  /* The page's fixed layers, bottom to top. Stacking inside a component stays local. */
+  --z-index-floating: 20; /* the floating close button */
+  --z-index-scrim: 40;
+  --z-index-overlay-shadow: 45;
+  --z-index-overlay: 50;
+  --z-index-overlay-bleed: 60; /* what sticks out of an overlay's clip (the laptop) */
+  --z-index-skip-link: 50;
 
   /* ── Layout ──────────────────────────────────────────────────── */
   --container-page: 90rem; /* page never stretches past 1440px, the designed width */
@@ -159,7 +210,7 @@
 }
 
 /*
- * Project hero (Figma "Project card content"): #d6d6d6 → #f7f7f7 at 87.5% → white.
+ * Project hero (Figma "Project card content"): #d6d6d6 → #f7f7f7 at 80% → white.
  * It differs from the card's, so while a project opens or closes the hero lays a
  * copy of the card's gradient over itself, fading out (`--card-mix`, ProjectHeader).
  */
@@ -167,7 +218,7 @@
   background-image: linear-gradient(
     to bottom,
     var(--color-surface-card-from) 0%,
-    var(--color-surface-card-to) 87.525%,
+    var(--color-surface-card-to) 80%,
     var(--color-surface) 100%
   );
 }
@@ -184,6 +235,55 @@
     var(--color-surface-card-to)
       calc(var(--card-offset, 5.5rem) + var(--card-h, 27.25rem))
   );
+}
+
+/*
+ * The page-load entrance (fade in while rising) in reverse, driven by scrolling
+ * instead of time: as an element leaves through the top of the window it fades out and
+ * sinks 10rem (`--scroll-exit-shift`), in proportion to how much of it has left. (The
+ * distance is far larger than the entrance's 1rem on purpose: spread over a whole scroll,
+ * a small shift does not read as movement and only the fade shows.) Pure CSS scroll-driven animation
+ * (`animation-timeline: view()`): no JavaScript, and nothing happens in browsers without
+ * support or with reduced motion. It takes the element's `animation`, so put it on an
+ * element that has no other animation. Used on the hero only: on a list of cards it would
+ * leave the last ones faded at the end of the page. To drop the effect, remove this
+ * utility and its use in Hero's <section>.
+ */
+@keyframes scroll-exit-move {
+  to {
+    transform: translateY(var(--scroll-exit-shift));
+  }
+}
+@keyframes scroll-exit-fade {
+  to {
+    opacity: 0;
+  }
+}
+@utility scroll-fade-out {
+  --scroll-exit-shift: 10rem; /* how far it has sunk by the time it is gone: the size of the move */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Two animations on the same timeline, each with its own range, so the move and the
+         fade can be tuned apart: both run to the end of the way out (130%), where the element
+         is gone and has sunk the full shift. */
+      animation:
+        scroll-exit-move linear both,
+        scroll-exit-fade linear both;
+      /* The "top edge" of the window is moved down to where the hero starts, so the hero
+         begins to go the moment you start scrolling, not once it touches the real top. */
+      animation-timeline: view(block var(--spacing-page-top) 0px);
+      animation-range:
+        exit 0% exit 130%,
+        exit 0% exit 130%;
+    }
+  }
+}
+
+/* A band from one edge of the window to the other, out of the page's gutters. Its width is
+   measured against the nearest `@container`, which must be as wide as the page. */
+@utility full-bleed {
+  margin-inline: calc(50% - 50cqw);
+  width: 100cqw;
 }
 
 /* Home page fade: #f0f0f0 → white over the first 620px (31% of the frame). */

@@ -1,7 +1,7 @@
 /**
- * The contract between the project overlay and the components it animates.
+ * The contract between the overlays (project and About) and the components they animate.
  *
- * The overlay never looks for tags, classes or aria-labels; it looks for these
+ * An overlay never looks for tags, classes or aria-labels; it looks for these
  * anchors. A component that should take part in the card → page animation says
  * so with `{...overlayAnchor("title")}`, so restyling or re-tagging it can't
  * silently break the animation.
@@ -17,7 +17,15 @@ export type AnchorName =
   /** The card's gradient surface: the rectangle the page grows out of. */
   | "surface"
   /** The page's back control. Hidden while the frame is still card-sized. */
-  | "back";
+  | "back"
+  /** The About page's hero, lined up with the home's at the start (see AboutOverlay). */
+  | "hero"
+  /** The hero's links, which the About page fades out. */
+  | "actions"
+  /** What a page shows under its hero: it fades and rises in as the frame opens. */
+  | "below"
+  /** The room a hero's portrait takes; the About page grows it from the home's. */
+  | "portrait";
 
 export const overlayAnchor = (name: AnchorName) => ({ "data-overlay": name }) as const;
 export const anchorSelector = (name: AnchorName) => `[data-overlay="${name}"]`;

@@ -1,8 +1,6 @@
 export const site = {
   name: "Clóves",
   title: "Clóves — Staff Product Designer",
-  /** Navbar title. */
-  brand: "Clóves’ Work",
   description:
     "A Staff Product Designer with over 12 years of experience designing digital products, bridging high-quality design craft and strategic business impact.",
   hero: {
@@ -10,11 +8,17 @@ export const site = {
     intro: "I'm Clóves.",
     portraitAlt: "Black-and-white portrait of Clóves wearing a cap and glasses",
   },
-  /** TODO: replace with the real URLs — placeholders only. */
-  about: { label: "About me", href: "#" },
+  footer: "Designed by Clóves Cardoso, coded with AI.",
+  /** Label of the button that leads to the About me page. */
+  about: "About me",
+  /** The e-mail address is not here: it comes from the environment (`EmailLink`). */
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "Resumé", href: "#" },
-    { label: "Contact", href: "mailto:hello@example.com" },
+    {
+      label: "LinkedIn",
+      kind: "external",
+      href: "https://linkedin.com/in/clovescardoso",
+    },
+    { label: "Resumé", kind: "download", href: "/files/Cloves%20Resume.pdf" },
+    { label: "Contact", kind: "email" },
   ],
 } as const;

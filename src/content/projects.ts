@@ -1,19 +1,22 @@
 import type { StaticImageData } from "next/image";
 import contractTemplatesCover from "@/assets/images/cover-contract-templates.webp";
+import loftCover from "@/assets/images/cover-loft-app.webp";
+import thirdPartyClaimsCover from "@/assets/images/cover-third-party-claims.webp";
+import {
+  contractTemplateManagement,
+  type CaseStudyBody,
+} from "./case-studies/contract-template-management";
+import { loftApp, type LoftAppBody } from "./case-studies/loft-app";
+import {
+  thirdPartyClaims,
+  type ThirdPartyClaimsBody,
+} from "./case-studies/third-party-claims";
 
-export type Stat = { value: string; label: string; note?: string };
-export type Finding = { title: string; body: string };
-
-/** "Context" section of a case study. */
-export type ContextContent = {
-  title: string;
-  subtitle: string;
-  usageData: { title: string; paragraphs: readonly string[] };
-  /** Rendered as a 2-column grid, in reading order. */
-  stats: readonly Stat[];
-  userResearch: { title: string; body: string };
-  findings: readonly Finding[];
-};
+/** What the card and the page hero need. */
+export type ProjectSummary = Pick<
+  Project,
+  "slug" | "title" | "summary" | "company" | "disciplines" | "cover" | "coverAlt"
+>;
 
 export type Project = {
   slug: string;
@@ -23,7 +26,11 @@ export type Project = {
   disciplines: readonly string[];
   cover: StaticImageData;
   coverAlt: string;
-  context: ContextContent;
+  /** The written case study, shown under the hero, and which layout draws it. */
+  body:
+    | { layout: "contract-templates"; content: CaseStudyBody }
+    | { layout: "loft-app"; content: LoftAppBody }
+    | { layout: "third-party-claims"; content: ThirdPartyClaimsBody };
 };
 
 export const projects: readonly Project[] = [
@@ -36,41 +43,29 @@ export const projects: readonly Project[] = [
     disciplines: ["UI Design", "Systems Thinking", "Product Strategy"],
     cover: contractTemplatesCover,
     coverAlt: "Contract versions table shown on a laptop",
-    context: {
-      title: "Context",
-      subtitle: "Understanding",
-      usageData: {
-        title: "Usage Data",
-        paragraphs: [
-          "The numbers showed us that the mobile web experience was not optimized for the user context; users spent less time navigating the site and left sooner compared to desktop.",
-          "However, the majority of the traffic still came from the mobile site.",
-        ],
-      },
-      stats: [
-        { value: "82%", label: "Bounce rate", note: "66% on Desktop" },
-        { value: "10s", label: "Load time", note: "2s on Desktop" },
-        { value: "1.4", label: "Avg. pageviews", note: "2.2 on Desktop" },
-        { value: "84%", label: "Total visits" },
-      ],
-      userResearch: {
-        title: "User Research",
-        body: "Previous research showed that users felt frustrated when using the mobile site. They said they preferred the desktop site and only accessed the mobile site when necessary and when they were not at home.",
-      },
-      findings: [
-        {
-          title: "Convenience",
-          body: "Users complained about needing to select the city and fill in filters each time they accessed the website on mobile.",
-        },
-        {
-          title: "Personalization",
-          body: "They wanted to receive notifications about new properties, changes in property prices, and other updates.",
-        },
-        {
-          title: "Performance",
-          body: "Users said they usually leave the mobile site if the loading time is below expectations, particularly when loading photos.",
-        },
-      ],
-    },
+    body: { layout: "contract-templates", content: contractTemplateManagement },
+  },
+  {
+    slug: "loft-app",
+    title: "Loft App",
+    summary:
+      "Loft had no mobile app, only a slow, high-bounce mobile site. As founding product designer, I led the app from MVP to a personalized native experience, raising lead-to-schedule conversion 16% and ranking top 10 in its App Store category.",
+    company: "Loft",
+    disciplines: ["UI Design", "UX Design", "User Research", "Product Strategy"],
+    cover: loftCover,
+    coverAlt: "Welcome screen of the Loft app on a phone",
+    body: { layout: "loft-app", content: loftApp },
+  },
+  {
+    slug: "third-party-claims",
+    title: "Third-party Claims",
+    summary:
+      "Third parties in a car accident had to call support to file a claim, driving cost and frustration. I designed and validated a digital self-service journey that moved 40% of claims off the phone within a month of launch.",
+    company: "Youse Seguros",
+    disciplines: ["UI Design", "UX Design", "User Research", "Usability Testing"],
+    cover: thirdPartyClaimsCover,
+    coverAlt: "Youse's online claim form for third parties on a laptop and a phone",
+    body: { layout: "third-party-claims", content: thirdPartyClaims },
   },
 ];
 

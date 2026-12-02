@@ -8,6 +8,6 @@ export const OverlayProvider = OverlayContext.Provider;
 
 export function useOverlay() {
   const value = useContext(OverlayContext);
-  if (!value) throw new Error("useOverlay must be used inside <ProjectOverlay>");
+  if (!value) throw new Error("useOverlay must be used inside an overlay");
   return value;
 }

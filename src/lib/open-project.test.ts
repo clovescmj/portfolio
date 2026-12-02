@@ -6,28 +6,14 @@ const fakeCard = (connected = true) =>
   ({ isConnected: connected }) as unknown as HTMLElement;
 
 describe("open-project store", () => {
-  it("goes idle → opening → open → idle", () => {
-    const card = fakeCard();
-    projectOpening.closed();
-    expect(projectOpening.snapshot().phase).toBe("idle");
-    projectOpening.begin(card);
-    expect(projectOpening.snapshot().phase).toBe("opening");
-    projectOpening.opened();
-    expect(projectOpening.snapshot().phase).toBe("open");
-    projectOpening.closed();
-    expect(projectOpening.snapshot().phase).toBe("idle");
-  });
-
-  it("remembers which card was clicked, and still finds it after the project closed", () => {
+  it("remembers which card was clicked, and finds it every time", () => {
     const first = fakeCard();
     const second = fakeCard();
     projectOpening.begin(second);
-    projectOpening.opened();
     expect(projectOpening.clickedCard()).toBe(second);
     expect(projectOpening.clickedCard()).not.toBe(first);
 
     // The overlay's effect can re-run (Strict Mode): it must find the same card again.
-    projectOpening.closed();
     expect(projectOpening.clickedCard()).toBe(second);
   });
 

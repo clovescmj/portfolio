@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: { title: site.title, description: site.description, type: "website" },
 };
 
+// A meta tag can't read a CSS token: this is --color-surface (tokens.css).
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({
@@ -24,7 +25,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <a
           href="#main"
-          className="bg-ink text-surface sr-only z-50 rounded px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+          className="bg-ink text-surface z-skip-link sr-only rounded px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Skip to content
         </a>

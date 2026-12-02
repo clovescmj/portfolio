@@ -4,20 +4,21 @@ import { cn } from "@/lib/cn";
 import { overlayAnchor } from "./overlay/contract";
 
 /**
- * The laptop mockup. On wide containers it is pulled out of the card so it
- * bleeds above, below and past the right edge, exactly as designed; on
- * narrow ones it simply sits under the text.
+ * The laptop mockup. On wide containers it is pulled out of the card, centred on its
+ * height, so it bleeds above and below it by the same amount; on narrow ones it simply
+ * sits under the text.
  *
- * Placement is expressed in `cqw` (1% of the nearest `@container`'s width),
- * so the overlap scales with the card instead of breaking between
- * breakpoints. The numbers are the Figma offsets ÷ container width:
- *   card   → 371 / 1319, -149 / 1319, 1078 / 1319
- *   header → 373 / 1312, -203 / 1312, 1078 / 1312
- * (the artwork has transparent padding, hence the negative `top`).
+ * Placement is expressed in `cqw` (1% of the nearest `@container`'s width), so the overlap
+ * scales with the card instead of breaking between breakpoints. The numbers are the Figma
+ * offsets ÷ container width:
+ *   card   → 371 / 1319, 1078 / 1319
+ *   header → 373 / 1312, 1078 / 1312
+ * `my-auto` between the two insets splits the overflow in two. On the card the bottom
+ * inset is 48, which lifts the devices 24 above that centre.
  */
 const placement = {
-  card: "@3xl:left-[28.13cqw] @3xl:top-[-11.33cqw] @3xl:w-[81.73cqw]",
-  header: "@3xl:left-[28.43cqw] @3xl:top-[-15.5cqw] @3xl:w-[82.16cqw]",
+  card: "@3xl:bottom-12 @3xl:left-[28.13cqw] @3xl:w-[81.73cqw]",
+  header: "@3xl:bottom-0 @3xl:left-[28.43cqw] @3xl:w-[82.16cqw]",
 } as const;
 
 type ProjectCoverProps = {
@@ -31,7 +32,7 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
     <div
       {...overlayAnchor("cover")}
       className={cn(
-        "pointer-events-none mt-8 w-full @3xl:absolute @3xl:mt-0 @3xl:max-w-none",
+        "pointer-events-none mt-8 w-full @3xl:absolute @3xl:top-0 @3xl:my-auto @3xl:h-fit @3xl:max-w-none",
         placement[variant],
       )}
     >

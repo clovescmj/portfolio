@@ -4,32 +4,25 @@ import { projects } from "@/content/projects";
 import { enterDelay } from "@/lib/enter";
 import { SELECTED_WORK_ID } from "./anchors";
 
-// TEMPORARY: each project is listed twice so the home is long enough to scroll.
-const listed = [...projects, ...projects];
-
 export function SelectedWork() {
   return (
-    <section
-      id={SELECTED_WORK_ID}
-      aria-labelledby="selected-work-title"
-      className="scroll-mt-24 pb-24"
-    >
+    <section id={SELECTED_WORK_ID} aria-labelledby="selected-work-title">
       <Container className="gap-title-gap flex flex-col">
         <h2
           id="selected-work-title"
-          className="text-heading text-ink-strong motion-safe:animate-enter"
+          className="text-heading text-ink motion-safe:animate-enter"
           style={enterDelay(3)}
         >
           Selected work
         </h2>
-        <ul className="flex flex-col gap-12">
-          {listed.map((project, index) => (
+        <ul className="gap-card-gap flex flex-col">
+          {projects.map((project, index) => (
             <li
-              key={`${project.slug}-${index}`}
+              key={project.slug}
               className="motion-safe:animate-enter"
               style={enterDelay(4 + index)}
             >
-              <ProjectCard project={project} instance={index} priority={index === 0} />
+              <ProjectCard project={project} priority={index === 0} />
             </li>
           ))}
         </ul>

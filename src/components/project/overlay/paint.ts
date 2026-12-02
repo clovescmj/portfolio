@@ -1,7 +1,7 @@
-import { cssVar } from "./contract";
+import { anchorSelector, cssVar } from "./contract";
 import type { Frame, Rect } from "./geometry";
 
-/** The elements a frame is written to. All of them are owned by ProjectOverlay. */
+/** The elements a frame is written to. They belong to an overlay (ProjectOverlay or AboutOverlay). */
 export type OverlayParts = {
   scrim: HTMLElement;
   shadow: HTMLElement;
@@ -32,6 +32,10 @@ export function paintFrame(frame: Frame, p: OverlayParts) {
   }
   content.style.setProperty(cssVar.cardMix, String(frame.cardMix));
   content.style.setProperty(cssVar.cardExtent, `${frame.cardExtent}px`);
+  for (const below of content.querySelectorAll<HTMLElement>(anchorSelector("below"))) {
+    below.style.opacity = frame.below === null ? "" : String(frame.below.opacity);
+    below.style.transform = frame.below === null ? "" : `translateY(${frame.below.y}px)`;
+  }
 
   if (frame.settled) {
     // Plain layout, no transforms: a lingering transform or will-change makes the

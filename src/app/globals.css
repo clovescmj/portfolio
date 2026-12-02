@@ -10,13 +10,14 @@
 
   @media (prefers-reduced-motion: no-preference) {
     html {
-      scroll-behavior: smooth; /* in-page links (navbar) */
+      scroll-behavior: smooth; /* in-page links */
     }
   }
 
   body {
     background-color: var(--color-surface);
     color: var(--color-ink);
+    line-height: var(--leading-normal); /* text without a size token */
   }
 
   /* The entrance has already played in this page load: skip it (EntranceLatch). */

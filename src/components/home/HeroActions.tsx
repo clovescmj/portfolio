@@ -1,0 +1,31 @@
+"use client";
+
+import { overlayAnchor } from "@/components/project/overlay/contract";
+
+/**
+ * The hero's button and links. Clicking through to About holds the button as it looks
+ * under the pointer (`data-held`, see PillLink). `AboutOverlay` hands that on to the copy
+ * it fades out, so the label doesn't roll a second time at the hand-over.
+ */
+export function HeroActions({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      {...overlayAnchor("actions")}
+      className={className}
+      onClick={(event) => {
+        // A click that opens a new tab leaves this page as it is.
+        const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+        if (newTab || !(event.target as Element).closest('a[href="/about"]')) return;
+        event.currentTarget.setAttribute("data-held", "");
+      }}
+    >
+      {children}
+    </div>
+  );
+}

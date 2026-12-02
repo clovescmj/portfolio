@@ -1,23 +1,31 @@
 import { PillLink } from "@/components/ui/PillLink";
-import { UnderlineLink } from "@/components/ui/UnderlineLink";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { site } from "@/content/site";
-import { cn } from "@/lib/cn";
 
 /**
  * "About me" button plus the profile links (LinkedIn, Resumé, Contact). The hero and the
- * navbar both render this, so a change here (spacing included) changes both. The only
- * thing a place can set is `linksClassName`, the display of the text links (default
- * `flex`; the navbar hides them on narrow screens with `hidden lg:flex`).
+ * footer both render this, so a change here (spacing included) changes both.
  */
-export function ProfileLinks({ linksClassName }: { linksClassName?: string }) {
+export function ProfileLinks({
+  about = true,
+  size,
+}: {
+  /** Whether the "About me" button comes before the links. */
+  about?: boolean;
+  /** The button's size (see `PillLink`). */
+  size?: "md" | "sm";
+}) {
   return (
     <div className="flex items-center gap-6">
-      <PillLink href={site.about.href}>{site.about.label}</PillLink>
-      <div className={cn("items-center gap-4", linksClassName ?? "flex")}>
-        {site.links.map(({ label, href }) => (
-          <UnderlineLink key={label} href={href}>
-            {label}
-          </UnderlineLink>
+      {/* `scroll={false}` keeps the home where it is while About opens over it. */}
+      {about && (
+        <PillLink href="/about" scroll={false} size={size}>
+          {site.about}
+        </PillLink>
+      )}
+      <div className="flex items-center gap-4">
+        {site.links.map((link) => (
+          <SiteLink key={link.label} link={link} />
         ))}
       </div>
     </div>

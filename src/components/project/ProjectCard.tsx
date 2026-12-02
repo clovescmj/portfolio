@@ -2,7 +2,7 @@ import type { Project } from "@/content/projects";
 import { ProjectCardLink } from "./ProjectCardLink";
 import { ProjectCardSurface } from "./ProjectCardSurface";
 import { ProjectCover } from "./ProjectCover";
-import { ProjectInfo, projectTitleId } from "./ProjectInfo";
+import { ProjectInfo } from "./ProjectInfo";
 
 /**
  * Home-page project card: the whole card is one link.
@@ -14,28 +14,26 @@ import { ProjectInfo, projectTitleId } from "./ProjectInfo";
  */
 export function ProjectCard({
   project,
-  instance = 0,
   priority,
 }: {
   project: Project;
-  /** Position in the list: keeps element ids unique if a project is listed twice. */
-  instance?: number;
   priority?: boolean;
 }) {
-  const titleId = `${projectTitleId(project.slug)}-${instance}`;
+  const id = `project-${project.slug}`;
   return (
     <article className="@container">
       <ProjectCardLink
         href={`/work/${project.slug}`}
         slug={project.slug}
-        aria-labelledby={titleId}
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-summary ${id}-meta`}
         className="rounded-card relative isolate block px-8 py-10 @3xl:p-14"
       >
         <ProjectCardSurface />
         <ProjectInfo
           project={project}
           as="h3"
-          titleId={titleId}
+          idPrefix={id}
           onCard
           className="@3xl:gap-30"
         />

@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
-import type { Project } from "@/content/projects";
+import type { ProjectSummary } from "@/content/projects";
 import { Container } from "@/components/ui/Container";
 import { ProjectCover } from "./ProjectCover";
 import { ProjectInfo } from "./ProjectInfo";
 
 /** Project-page hero band: back control, intro text and the cover bleeding out of the band. */
-export function ProjectHeader({ project, back }: { project: Project; back: ReactNode }) {
+export function ProjectHeader({
+  project,
+  back,
+}: {
+  project: ProjectSummary;
+  back: ReactNode;
+}) {
   return (
     <header
       className={[

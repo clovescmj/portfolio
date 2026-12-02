@@ -22,6 +22,9 @@ export const TUNING = {
   shadowRiseUntil: 0.25,
   /** The frame eases from the card's current size to its rest size over this much of the opening. */
   settleUntil: 0.25,
+  /** What the page shows under its hero fades in from this progress on, rising this far. */
+  belowFrom: 0.3,
+  belowRise: 32,
   /** Corners only straighten between these coverage values (the last pixels). */
   cornersStraighten: [0.985, 1] as const,
 } as const;
@@ -72,6 +75,8 @@ export type Frame = {
   back: { opacity: number; interactive: boolean };
   cardMix: number;
   cardExtent: number;
+  /** What sits under the page's hero (`below` anchors); null at rest. */
+  below: { opacity: number; y: number } | null;
 };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -97,6 +102,7 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
       back: { opacity: 1, interactive: true },
       cardMix: 0,
       cardExtent: 0,
+      below: null,
     };
   }
 
@@ -136,6 +142,10 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
     cardMix: k,
     // The frame's bottom edge minus the card area's bottom edge, on the page.
     cardExtent: Math.max(0, progress * (g.bottom + g.dy)) + 2,
+    below: {
+      opacity: ramp(progress, [TUNING.belowFrom, 1]),
+      y: k * TUNING.belowRise,
+    },
   };
 }
 

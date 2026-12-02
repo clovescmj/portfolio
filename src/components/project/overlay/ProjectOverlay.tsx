@@ -3,21 +3,20 @@
 import { animate } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef } from "react";
+import {
+  OVERLAY_CLOSE_DURATION,
+  OVERLAY_EASE,
+  OVERLAY_OPEN_DURATION,
+  prefersReducedMotion,
+  REWOUND_CLOSE_DURATION,
+} from "@/lib/motion";
 import { projectOpening } from "@/lib/open-project";
 import { anchorSelector, cardSelector, cssVar } from "./contract";
 import { frameAt, measureGeometry, type Geometry } from "./geometry";
 import { OverlayProvider } from "./OverlayContext";
 import { hideAll, paintFrame, placeCopy, type OverlayParts } from "./paint";
+import { rewind } from "./rewind";
 import { useModalBehavior } from "./useModalBehavior";
-
-const DURATION = 0.7;
-/** Leaving is shorter than arriving: people want to see it finish. */
-const CLOSE_DURATION = 0.5;
-/** Clearly slow start (11% done at 30% of the time), fast middle, long soft landing. */
-const EASE = [0.7, 0, 0.15, 1] as const;
-
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * The project page as a frame that grows out of the home card.
@@ -126,12 +125,15 @@ export function ProjectOverlay({
 
     const controls =
       g && !prefersReducedMotion()
-        ? (paint(0), animate(0, 1, { duration: DURATION, ease: EASE, onUpdate: paint }))
+        ? (paint(0),
+          animate(0, 1, {
+            duration: OVERLAY_OPEN_DURATION,
+            ease: OVERLAY_EASE,
+            onUpdate: paint,
+          }))
         : null;
 
-    projectOpening.opened();
     return () => {
-      projectOpening.closed();
       controls?.stop();
       if (hiddenCard.current) hiddenCard.current.style.visibility = "";
       bleedEl.replaceChildren();
@@ -143,11 +145,17 @@ export function ProjectOverlay({
     if (closing.current) return;
     closing.current = true;
     const el = layer.current;
-    if (el && el.scrollTop > 0) el.scrollTo({ top: 0 });
+    // Read by the page's floating close button, which gets out of the way at once.
+    el?.setAttribute("data-closing", "");
+    const rewound =
+      !!el &&
+      !!content.current &&
+      (await rewind(el, content.current, ...(bleed.current ? [bleed.current] : [])));
+    const duration = rewound ? REWOUND_CLOSE_DURATION : OVERLAY_CLOSE_DURATION;
 
     const g = measure();
     if (g && parts.current && !prefersReducedMotion()) {
-      await animate(1, 0, { duration: CLOSE_DURATION, ease: EASE, onUpdate: paint });
+      await animate(1, 0, { duration, ease: OVERLAY_EASE, onUpdate: paint });
 
       // Hand over to the real card with no crossfade (a fade draws the laptop twice and
       // flashes). The copy was moved by transforms, which the compositor resamples; set
@@ -157,6 +165,8 @@ export function ProjectOverlay({
       if (hiddenCard.current) hiddenCard.current.style.visibility = "";
       hideAll(ownParts.current);
     }
+    // Gone already (the browser's Back was pressed meanwhile): one step back is enough.
+    if (!parts.current) return;
     router.back();
   }, [measure, paint, router]);
 
@@ -168,12 +178,12 @@ export function ProjectOverlay({
         ref={scrim}
         aria-hidden
         onClick={() => void close()}
-        className="fixed inset-0 z-40 bg-black opacity-0"
+        className="z-scrim bg-scrim fixed inset-0 opacity-0"
       />
       <div
         ref={shadow}
         aria-hidden
-        className="shadow-overlay pointer-events-none fixed z-[45] opacity-0"
+        className="shadow-overlay z-overlay-shadow pointer-events-none fixed opacity-0"
       />
       <div
         ref={layer}
@@ -181,11 +191,15 @@ export function ProjectOverlay({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-white outline-none"
+        className="z-overlay bg-surface fixed inset-0 overflow-y-auto overscroll-contain outline-none [--enter-wait:var(--delay-overlay-enter)]"
       >
         <div ref={content}>{children}</div>
       </div>
-      <div ref={bleed} aria-hidden className="pointer-events-none fixed inset-0 z-[60]" />
+      <div
+        ref={bleed}
+        aria-hidden
+        className="z-overlay-bleed pointer-events-none fixed inset-0"
+      />
     </OverlayProvider>
   );
 }
