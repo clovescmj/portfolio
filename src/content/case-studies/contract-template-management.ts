@@ -80,7 +80,7 @@ export const contractTemplateManagement = {
   solution: {
     eyebrow: "Solution",
     title: "One place for Legal to manage every template",
-    text: "I owned the information architecture, flows, components and interface, from Legal registering a template to Operations using it in a contract. I aligned them with the design team of MagicLink, the company’s internal tools platform.",
+    text: "Legal creates new contract and attachment versions, follows each approval and sees which one is active. I owned the design, from structure to interface. Since the tool is part of MagicLink, the company’s internal tools platform, I aligned it with their design team.",
     screens: [
       {
         image: contractsList,

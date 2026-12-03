@@ -71,8 +71,12 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
                 <Image
                   src={slide.image}
                   alt={slide.alt}
+                  // Not lazy: a screen off to the side would only start loading on the
+                  // swipe, leaving a hole. Low priority keeps it behind the rest of the page.
+                  loading="eager"
+                  fetchPriority="low"
                   sizes="(min-width: 960px) 864px, 94vw"
-                  className="rounded-card-sm md:rounded-card outline-surface-outline mt-auto h-auto w-full max-w-[54rem] outline-2"
+                  className="rounded-card-sm md:rounded-screen outline-surface-outline mt-auto h-auto w-full max-w-[54rem] outline-2"
                 />
               </figure>
             </li>
