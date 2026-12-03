@@ -189,6 +189,11 @@ export function SetApart({ children }: { children: ReactNode }) {
   return <div className="flex flex-col gap-10 pt-10 md:pt-20">{children}</div>;
 }
 
+/** A subsection of a chapter, further from what is above it than the chapter's own gap. */
+export function Subsection({ children }: { children: ReactNode }) {
+  return <div className="pt-heading-gap">{children}</div>;
+}
+
 /** A titled group inside a chapter. */
 export function Group({ title, children }: { title: string; children: ReactNode }) {
   return (

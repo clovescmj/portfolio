@@ -17,7 +17,7 @@ export const loftApp = {
     label: "Overview",
     facts: [
       ["My role", "Founding senior product designer"],
-      ["What I did", "Research, strategy, design and mentoring"],
+      ["What I did", "Research, strategy and design"],
       ["Team", "With product and engineering managers"],
       ["Date", "2021—2022"],
     ],
@@ -48,14 +48,19 @@ export const loftApp = {
   problem: {
     eyebrow: "The problem",
     title: "Why mobile wasn’t working",
-    text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. A team was formed to build a more personalized search, raising lead-to-schedule (L2S) conversion and market share.",
+    text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. Most visits came from its mobile website, which did much worse than desktop. A team was formed to build an app with a more personalized search, to raise lead-to-schedule (L2S) conversion and win market share.",
     stats: [
       { value: "84%", label: "Total visits", caption: "From the mobile site" },
       { value: "82%", label: "Bounce rate", caption: "66% on Desktop" },
       { value: "10s", label: "Load time", caption: "2s on Desktop" },
       { value: "1.4", label: "Avg. pageviews", caption: "2.2 on Desktop" },
     ],
+    research: "What users said",
     findings: [
+      {
+        title: "Desktop first",
+        body: "They preferred the desktop site, and used the mobile one only when they had to, away from home.",
+      },
       {
         title: "Convenience",
         body: "They had to pick the city and fill in filters on every visit.",
@@ -99,7 +104,7 @@ export const loftApp = {
   mvp: {
     eyebrow: "MVP",
     title: "Getting into the app stores",
-    text: "The main premise of the MVP was that it didn’t need to be perfect, only work well enough to get us into the app stores as a first step. We started with native entry screens around a webview, then moved to native flows release by release.",
+    text: "The goal was market share, so the sooner we were in the stores, the better. A webview with native entry screens got us there within the team’s first month. It didn’t need to be perfect. Then we moved to native flows release by release, and performance improved as we did.",
     image: mvp,
     alt: "MVP screens: a native splashscreen and welcome screen, plus five webview screens for city selection, property listing, property details, and visit scheduling",
     plan: {
@@ -111,7 +116,7 @@ export const loftApp = {
   onboarding: {
     eyebrow: "Onboarding",
     title: "Testing the onboarding",
-    text: "My first step toward personalization was an onboarding that let new users filter by city, neighborhood and property criteria before seeing listings. I then tested it in interviews and usability sessions.",
+    text: "My first step toward personalization was an onboarding that let new users filter by city, neighborhood and property criteria before seeing listings. I then tested it with 10 people, in interviews and usability sessions.",
     screens: {
       image: onboardingScreens,
       alt: "Five phones with the onboarding steps: welcome, buy or sell, city, neighborhoods and property criteria",
@@ -141,7 +146,7 @@ export const loftApp = {
     abTest: {
       title: "A/B Test",
       headline: "Conversion grew 16%",
-      text: "We tested the first finding, showing listings on first use, and lead-to-schedule conversion went up. Then we changed the whole onboarding and removed the steps that no longer mattered.",
+      text: "We tested the first finding. Version B removed two steps, neighborhoods and property filters, and led to 16% more visit bookings than version A. We then changed the onboarding.",
       image: abtest,
       alt: "A/B test comparison of the onboarding flow, before and after removing the filter-first steps, with a 16% increase in L2S conversion rate",
     },
@@ -149,9 +154,10 @@ export const loftApp = {
   evolution: {
     eyebrow: "App evolution",
     title: "Personalizing the experience",
+    text: "I designed both features, from how they work to the final screens.",
     homeFeed: {
       title: "Home Feed",
-      text: "In interviews, people said so many properties felt overwhelming. The feed answered with personalized recommendation lists, kept up to date.",
+      text: "People said browsing so many properties felt overwhelming. The feed builds lists from what each person searches and views: see many places with a pool, get a list of them in your price range.",
       prototype: {
         src: "https://embed.figma.com/proto/ybSunSwwHgQMKjleqmU4V1?node-id=2022-9345&t=VmWmKHpo8vPLkJwV-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2022%3A9345&embed-host=share&hide-ui=1",
         title: "Home Feed prototype",
@@ -161,7 +167,7 @@ export const loftApp = {
     },
     propertyFeedback: {
       title: "Property Feedback",
-      text: "A like or dislike prompt told us whether recommendations matched. It fed the recommendation engine and measured satisfaction.",
+      text: "A like or dislike goes back into the recommendation engine, which uses that property as a reference for what to show next. It also measured satisfaction.",
       prototype: {
         src: "https://embed.figma.com/proto/ybSunSwwHgQMKjleqmU4V1/Loft-App?node-id=8-7737&t=VmWmKHpo8vPLkJwV-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=8%3A7737&embed-host=share&hide-ui=1",
         title: "Property Feedback prototype",
@@ -169,6 +175,49 @@ export const loftApp = {
         caption:
           'Interactive prototype that shows the interaction with "like" and "dislike" buttons of the property feedback banner.',
       },
+    },
+  },
+  highlights: {
+    eyebrow: "Highlights",
+    title: "What the app achieved",
+    text: "The numbers after launch, and how the team worked to get there.",
+    results: {
+      title: "Results",
+      stats: [
+        { value: "+16%", label: "L2S rate", caption: "Removing onboarding steps" },
+        { value: "2x", label: "L2S rate", caption: "App compared with desktop" },
+        {
+          value: "Top 10",
+          label: "Downloaded apps",
+          caption: "Home Decor and Lifestyle",
+        },
+        { value: "4+", label: "Star rating", caption: "On the app stores" },
+      ],
+    },
+    process: {
+      title: "Process",
+      topics: [
+        {
+          title: "Team integration",
+          body: "Working closely together kept our agreements well aligned.",
+        },
+        {
+          title: "Documentation",
+          body: "A written release plan kept the team and stakeholders agreed on what to deliver.",
+        },
+        {
+          title: "Dual track",
+          body: "Design and development ran side by side, which helped quality and speed.",
+        },
+        {
+          title: "Data",
+          body: "We used data to make our decisions.",
+        },
+        {
+          title: "User research",
+          body: "It changed some of our paths and confirmed others.",
+        },
+      ],
     },
   },
   samples: {

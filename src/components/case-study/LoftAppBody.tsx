@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { LoftAppBody as Content } from "@/content/case-studies/loft-app";
+import { cn } from "@/lib/cn";
 import { DevicePrototype } from "./DevicePrototype";
 import {
   BigStats,
@@ -14,6 +15,7 @@ import {
   SetApart,
   StoryColumn,
   StoryFiles,
+  Subsection,
   WideImage,
 } from "./story";
 
@@ -23,7 +25,7 @@ import {
  */
 export function LoftAppBody({ content }: { content: Content }) {
   const { overview, summary, problem, vision, mvp, onboarding, evolution } = content;
-  const { samples, files } = content;
+  const { highlights, samples, files } = content;
   const { homeFeed, propertyFeedback } = evolution;
 
   return (
@@ -45,19 +47,12 @@ export function LoftAppBody({ content }: { content: Content }) {
           text={problem.text}
           narrow
         >
-          <ul className="gap-x-column grid grid-cols-2 gap-y-8 lg:grid-cols-4">
-            {problem.stats.map((stat) => (
-              <li
-                key={stat.label}
-                className="bg-surface-control rounded-card flex flex-col gap-1 p-6"
-              >
-                <span className="text-statement text-ink">{stat.value}</span>
-                <span className="text-label text-ink">{stat.label}</span>
-                <span className="text-copy text-ink-muted">{stat.caption}</span>
-              </li>
-            ))}
-          </ul>
-          <Points items={problem.findings} columns={3} />
+          <StatCards items={problem.stats} className="grid-cols-2 lg:grid-cols-4" />
+          <Subsection>
+            <Group title={problem.research}>
+              <Points items={problem.findings} columns={4} level="h4" />
+            </Group>
+          </Subsection>
         </Chapter>
       </StoryColumn>
 
@@ -125,11 +120,13 @@ export function LoftAppBody({ content }: { content: Content }) {
           narrow
         >
           <WideImage image={mvp.image} alt={mvp.alt} />
-          <Panel>
-            <Group title={mvp.plan.title}>
-              <WideImage image={mvp.plan.image} alt={mvp.plan.alt} />
-            </Group>
-          </Panel>
+          <Subsection>
+            <Panel>
+              <Group title={mvp.plan.title}>
+                <WideImage image={mvp.plan.image} alt={mvp.plan.alt} />
+              </Group>
+            </Panel>
+          </Subsection>
         </Chapter>
 
         <Chapter
@@ -171,6 +168,7 @@ export function LoftAppBody({ content }: { content: Content }) {
           step={4}
           eyebrow={evolution.eyebrow}
           title={evolution.title}
+          text={evolution.text}
           align="start"
           media={
             <div className="gap-x-column grid gap-y-6 md:grid-cols-2">
@@ -180,6 +178,35 @@ export function LoftAppBody({ content }: { content: Content }) {
               <Feature title={propertyFeedback.title} text={propertyFeedback.text}>
                 <DevicePrototype {...propertyFeedback.prototype} />
               </Feature>
+            </div>
+          }
+        />
+
+        {/* The story's close, as it is presented: what came of it, and how we got there. */}
+        {/* Headed like the evolution: the title in columns 1–2, what it shows in 3–6. */}
+        <Chapter
+          id="highlights"
+          step={5}
+          eyebrow={highlights.eyebrow}
+          title={highlights.title}
+          text={highlights.text}
+          align="start"
+          media={
+            // The chapter's own gap, so the subsection sits as far here as in other chapters.
+            <div className="flex flex-col gap-10">
+              {/* The same cards the problem opened with, now with what came of it. */}
+              <Group title={highlights.results.title}>
+                <StatCards
+                  items={highlights.results.stats}
+                  className="grid-cols-2 xl:grid-cols-4"
+                  compact
+                />
+              </Group>
+              <Subsection>
+                <Group title={highlights.process.title}>
+                  <Points items={highlights.process.topics} columns={3} level="h4" />
+                </Group>
+              </Subsection>
             </div>
           }
         />
@@ -209,9 +236,42 @@ export function LoftAppBody({ content }: { content: Content }) {
           </div>
         </DarkBand>
 
-        <StoryFiles step={5} title={files.title} links={files.links} />
+        <StoryFiles step={6} title={files.title} links={files.links} />
       </StoryColumn>
     </div>
+  );
+}
+
+/** Numbers in grey cards: what was wrong at the start, and what came of it at the end. */
+function StatCards({
+  items,
+  className,
+  compact = false,
+}: {
+  items: readonly { value: string; label: string; caption: string }[];
+  /** Sets the columns. */
+  className: string;
+  /** A smaller number, where the cards share their room with something else. */
+  compact?: boolean;
+}) {
+  return (
+    <ul className={cn("gap-x-column grid gap-y-8", className)}>
+      {items.map((stat) => (
+        <li
+          key={stat.value}
+          className={cn(
+            "bg-surface-control rounded-card flex flex-col gap-1",
+            compact ? "p-5" : "p-6",
+          )}
+        >
+          <span className={cn("text-ink", compact ? "text-section" : "text-statement")}>
+            {stat.value}
+          </span>
+          <span className="text-label text-ink">{stat.label}</span>
+          <span className="text-copy text-ink-muted">{stat.caption}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
