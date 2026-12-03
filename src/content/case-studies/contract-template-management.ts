@@ -118,8 +118,8 @@ export const contractTemplateManagement = {
   },
   newProcess: {
     eyebrow: "New process",
-    title: "Legal publishes templates without code",
-    text: "Legal keeps its own way of writing and reviewing a template, then uploads it. In this first version, engineering still checks variables, structure and conditions. The goal is for Legal to do it all on its own.",
+    title: "Legal now owns the process",
+    text: "Legal keeps its own way of writing and reviewing a template, then uploads it. For now, engineering only checks that the tool is working. That step is temporary, and then Legal does it all on its own.",
     image: creationProcess,
     alt: "The new contract and attachment version creation process, from template upload through review to publication",
   },
