@@ -8,7 +8,7 @@ export const site = {
     intro: "I'm Clóves.",
     portraitAlt: "Black-and-white portrait of Clóves wearing a cap and glasses",
   },
-  footer: "Designed by Clóves Cardoso, coded with AI.",
+  footer: "Designed by a human, coded with AI.",
   /** Label of the button that leads to the About me page. */
   about: "About me",
   /** The e-mail address is not here: it comes from the environment (`EmailLink`). */
