@@ -56,7 +56,7 @@ function Block({ block }: { block: ArticleBlock }) {
         <Image
           src={block.image}
           alt={block.alt}
-          sizes="(min-width: 1440px) 864px, (min-width: 768px) 65vw, 100vw"
+          sizes="(min-width: 1440px) 864px, (min-width: 1024px) 65vw, 100vw"
           className="mt-4 h-auto w-full"
         />
       );

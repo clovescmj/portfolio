@@ -1,379 +1,397 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { UnderlineLink } from "@/components/ui/UnderlineLink";
 import type { LoftAppBody as Content } from "@/content/case-studies/loft-app";
 import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
 import { DevicePrototype } from "./DevicePrototype";
-import {
-  Block,
-  Bullets,
-  copy,
-  Diagram,
-  FilesSection,
-  grid,
-  h2,
-  h3,
-  h4,
-  label,
-  left,
-  Paragraphs,
-  right,
-  Section,
-  Stats,
-  TitledBlock,
-  wide,
-} from "./parts";
 
-/** The body of the Loft app case study, built from the case-study parts, in the order and
- *  arrangement of the case as first published, but for its opening: context, results, role,
- *  then what was learnt. */
+/**
+ * The body of the Loft app case study: the results up front, then each part says its point in
+ * a large headline and shows it, with little running text in between.
+ */
 export function LoftAppBody({ content }: { content: Content }) {
-  const { context, summary, role, understanding, opportunities } = content;
-  const { vision, solution, evolution, insights, impact } = content;
-  const { mvp, plan } = solution;
-  const { userSetup, bottomNavigation, homeFeed, propertyFeedback } = evolution;
-  const { interview, process, findings, abTest } = insights;
+  const { overview, summary, problem, vision, mvp, onboarding, evolution } = content;
+  const { samples, files } = content;
+  const { homeFeed, propertyFeedback } = evolution;
 
   return (
     <div className="@container">
-      <Container className="gap-between-sections flex flex-col">
-        {/* The opening, as in the contract case: its title beside the text. */}
+      <Container className="flex flex-col gap-32 max-md:gap-20">
+        {/* Who, what and the results, before any story. */}
         <section
-          aria-labelledby="context-title"
-          className={cn(grid, sectionEnter)}
+          aria-label={overview.label}
+          className={cn("flex flex-col gap-12", sectionEnter)}
           style={sectionDelay(0)}
         >
-          <h2 id="context-title" className={cn(h2, label)}>
-            {context.title}
-          </h2>
-          <Paragraphs items={context.paragraphs} className={wide} />
+          <dl className="border-line gap-x-column grid grid-cols-2 gap-y-6 border-b pb-8 lg:grid-cols-4">
+            {overview.facts.map(([term, value]) => (
+              <div key={term} className="flex flex-col gap-1">
+                <dt className="text-label text-ink-muted">{term}</dt>
+                <dd className="text-block text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="gap-x-column grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+            {summary.stats.map((stat) => (
+              <li key={stat.value + stat.label} className="flex flex-col gap-2">
+                <span className="text-statement text-ink whitespace-nowrap">
+                  {stat.value}
+                </span>
+                <span className="text-block text-ink">{stat.label}</span>
+                {"caption" in stat && (
+                  <span className="text-copy text-ink-muted">{stat.caption}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <Section id="summary" step={1}>
-          <div className={grid}>
-            <h2 id="summary-title" className={cn(h2, label, "md:row-span-2")}>
-              {summary.title}
-            </h2>
-            {summary.paragraphs.map((paragraph, index) => (
-              <p key={paragraph} className={cn(copy, index ? right : left)}>
-                {paragraph}
-              </p>
-            ))}
-            <Stats items={summary.stats} className={cn("md:grid-cols-4", wide)} />
-          </div>
-        </Section>
-
-        <Section id="role" step={2}>
-          <div className={grid}>
-            <h2 id="role-title" className={cn(h2, label)}>
-              {role.title}
-            </h2>
-            <Paragraphs items={role.paragraphs} className={left} />
-            <div className={cn("bg-surface-control rounded-card p-6", right)}>
-              <Bullets items={role.responsibilities} />
-            </div>
-          </div>
-        </Section>
-
-        <Section id="understanding" step={3}>
-          <TitledBlock id="understanding" title={understanding.title}>
-            <div className="gap-between-subsections flex flex-col">
-              <div className={grid}>
-                <h3 className={cn(h3, label)}>{understanding.usage.title}</h3>
-                <Paragraphs items={understanding.usage.paragraphs} className={left} />
-                <Stats items={understanding.usage.stats} className={cn("h-fit", right)} />
-              </div>
-              <div className={grid}>
-                <h3 className={cn(h3, label)}>{understanding.research.title}</h3>
-                <Paragraphs items={understanding.research.paragraphs} className={left} />
-                <ul className={cn("flex flex-col gap-6", right)}>
-                  {understanding.research.findings.map((item) => (
-                    <li key={item.title} className="flex flex-col gap-2">
-                      <h4 className={h4}>{item.title}</h4>
-                      <p className={copy}>{item.body}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </TitledBlock>
-        </Section>
-
-        <Section id="opportunities" step={4}>
-          <TitledBlock id="opportunities" title={opportunities.title}>
-            <div className="gap-x-column grid gap-y-8 md:grid-cols-3">
-              {opportunities.items.map((item) => (
-                <div key={item.title} className="flex flex-col gap-3">
-                  <h3 className={h3}>{item.title}</h3>
-                  {"body" in item ? (
-                    <p className={copy}>{item.body}</p>
-                  ) : (
-                    <Bullets items={item.list} />
-                  )}
-                </div>
-              ))}
-            </div>
-          </TitledBlock>
-        </Section>
-
-        {/* The dark band: it runs from edge to edge, with the text in columns 1–4 and the
-            photo down the last two. */}
-        <section
-          aria-labelledby="vision-title"
-          className={cn("bg-ink text-surface py-panel full-bleed", sectionEnter)}
-          style={sectionDelay(5)}
+        <Chapter
+          id="problem"
+          step={1}
+          eyebrow={problem.eyebrow}
+          title={problem.title}
+          text={problem.text}
         >
-          <Container className={cn(grid, "gap-y-10")}>
-            <div className="gap-between-subsections flex flex-col justify-between md:col-span-4">
-              <div className="flex flex-col gap-6">
-                <h2 id="vision-title" className="text-section">
-                  {vision.title}
-                </h2>
-                <p className="text-subsection leading-normal text-pretty">
-                  {vision.statement}
-                </p>
-              </div>
-              <div className="md:gap-x-column grid gap-8 md:grid-cols-2">
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-label text-surface-muted">
-                    {vision.principlesTitle}
-                  </h3>
-                  <ul className="text-subsection flex flex-col gap-1">
-                    {vision.principles.map((principle) => (
-                      <li key={principle}>{principle}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <h3 className="text-label text-surface-muted">{vision.searchTitle}</h3>
-                  <div className="grid grid-cols-2 gap-6">
-                    {vision.search.map((group) => (
-                      <div key={group.label} className="flex flex-col gap-3">
-                        <h4 className="text-subsection">{group.label}</h4>
-                        <ul className="text-body flex flex-col gap-1">
-                          {group.items.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+          <ul className="gap-x-column grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+            {problem.stats.map((stat) => (
+              <li
+                key={stat.label}
+                className="bg-surface-control rounded-card flex flex-col gap-1 p-6"
+              >
+                <span className="text-statement text-ink">{stat.value}</span>
+                <span className="text-label text-ink">{stat.label}</span>
+                <span className="text-copy text-ink-muted">{stat.caption}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="gap-x-column grid gap-y-6 md:grid-cols-3">
+            {problem.findings.map((item) => (
+              <li
+                key={item.title}
+                className="border-line flex flex-col gap-2 border-t pt-4"
+              >
+                <h3 className="text-block text-ink">{item.title}</h3>
+                <p className="text-body text-ink-muted text-pretty">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Chapter>
+      </Container>
+
+      {/* The vision, as the one dark moment of the page: the statement, then the two things
+          it was built on. */}
+      <section
+        aria-labelledby="vision-title"
+        className="bg-ink text-surface full-bleed my-32 py-24 max-md:my-20 max-md:py-16"
+      >
+        <Container>
+          <div className="gap-x-column grid gap-y-12 md:grid-cols-6 md:gap-y-20">
+            <div className="flex flex-col gap-4 md:col-span-4">
+              <h2 id="vision-title" className="text-label text-surface-muted">
+                {vision.title}
+              </h2>
+              <p className="text-statement text-balance">{vision.statement}</p>
             </div>
-            <div className="rounded-card relative aspect-[635/900] w-full overflow-hidden md:col-span-2 md:max-w-[20rem] md:self-center md:justify-self-end">
+            <div className="rounded-card relative aspect-[635/900] w-full max-w-[20rem] overflow-hidden md:col-span-2 md:col-start-5 md:row-span-2 md:row-start-1 md:self-center md:justify-self-end xl:aspect-auto xl:max-w-none xl:self-stretch">
               <Image
                 src={vision.image}
                 alt={vision.alt}
                 fill
-                sizes="(min-width: 768px) 440px, 100vw"
+                sizes="(min-width: 1280px) 500px, 320px"
                 className="object-cover object-top"
               />
             </div>
-          </Container>
-        </section>
-
-        <Section id="solution" step={6} rule={false}>
-          <TitledBlock id="solution" title={solution.title}>
-            <div className="gap-figure-gap flex flex-col">
-              <div className={grid}>
-                <h3 className={cn(h3, label)}>{mvp.title}</h3>
-                {mvp.paragraphs.map((paragraph, index) => (
-                  <p key={paragraph} className={cn(copy, index ? right : left)}>
-                    {paragraph}
-                  </p>
-                ))}
+            <div className="gap-x-column grid gap-y-12 md:col-span-4 md:grid-cols-4">
+              <div className="flex flex-col gap-6 md:col-span-2">
+                <h3 className="text-label text-surface-muted">
+                  {vision.principlesTitle}
+                </h3>
+                <ul className="flex flex-col gap-3">
+                  {vision.principles.map((principle) => (
+                    <li key={principle} className="text-subsection">
+                      {principle}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Diagram image={mvp.image} alt={mvp.alt} />
+              <div className="flex flex-col gap-6 md:col-span-2">
+                <h3 className="text-label text-surface-muted">{vision.searchTitle}</h3>
+                <div className="flex flex-col gap-8">
+                  {vision.search.map((group) => (
+                    <div key={group.label} className="flex flex-col gap-3">
+                      <h4 className="text-subsection">{group.label}</h4>
+                      <ul className="flex flex-wrap gap-2">
+                        {group.items.map((item) => (
+                          <li
+                            key={item}
+                            className="bg-surface/10 text-copy rounded-pill px-3 py-1.5"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </TitledBlock>
-          <div className="gap-figure-gap flex flex-col">
-            <div className={grid}>
-              <h3 className={cn(h3, label)}>{plan.title}</h3>
-              <Paragraphs items={plan.paragraphs} className={left} />
-              <Block title={plan.featuresTitle} className={right}>
-                <Bullets items={plan.features} className="block columns-2 gap-x-6" />
-              </Block>
+          </div>
+        </Container>
+      </section>
+
+      <Container className="flex flex-col gap-32 max-md:gap-20">
+        <Chapter
+          id="mvp"
+          step={2}
+          eyebrow={mvp.eyebrow}
+          title={mvp.title}
+          text={mvp.text}
+        >
+          <Wide image={mvp.image} alt={mvp.alt} />
+          <Panel>
+            <div className="flex flex-col gap-6">
+              <h3 className="text-subsection text-ink">{mvp.plan.title}</h3>
+              <Wide image={mvp.plan.image} alt={mvp.plan.alt} />
             </div>
-            <Diagram image={plan.image} alt={plan.alt} />
-          </div>
-        </Section>
+          </Panel>
+        </Chapter>
 
-        <Section id="evolution" step={7}>
-          <div className={grid}>
-            <h2 id="evolution-title" className={cn(h2, label)}>
-              {evolution.title}
-            </h2>
-            <Paragraphs items={evolution.paragraphs} className={left} />
-            <Block title={evolution.flowsTitle} className={right}>
-              <Bullets items={evolution.flows} />
-            </Block>
-          </div>
-
-          <div className="gap-figure-gap flex flex-col">
-            <div className={grid}>
-              <h3 className={cn(h3, label)}>{userSetup.title}</h3>
-              <Paragraphs items={userSetup.paragraphs} className={left} />
-              <Block title={userSetup.goalsTitle} className={right}>
-                <Bullets items={userSetup.goals} />
-              </Block>
-            </div>
-            <Diagram image={userSetup.image} alt={userSetup.alt} />
-          </div>
-
-          <Feature feature={bottomNavigation}>
+        <Chapter
+          id="onboarding"
+          step={3}
+          eyebrow={onboarding.eyebrow}
+          title={onboarding.title}
+          text={onboarding.text}
+          media={
             <Image
-              src={bottomNavigation.image}
-              alt={bottomNavigation.alt}
-              sizes="(min-width: 768px) 440px, 100vw"
+              src={onboarding.screens.image}
+              alt={onboarding.screens.alt}
+              sizes="(min-width: 1440px) 861px, (min-width: 1024px) 65vw, 100vw"
               className="h-auto w-full"
             />
-          </Feature>
-          <Feature feature={homeFeed}>
-            <DevicePrototype {...homeFeed.prototype} />
-          </Feature>
-          <Feature feature={propertyFeedback}>
-            <DevicePrototype {...propertyFeedback.prototype} />
-          </Feature>
-        </Section>
-
-        <Section id="insights" step={8}>
-          <TitledBlock id="insights" title={insights.title}>
-            <div className="flex flex-col gap-6">
-              <h3 className={h3}>{interview.title}</h3>
-              <div className="gap-x-column grid gap-y-6 md:grid-cols-3">
-                {interview.columns.map((column) => (
-                  <Block key={column.title} title={column.title}>
-                    {"body" in column ? (
-                      <p className={copy}>{column.body}</p>
-                    ) : (
-                      <Bullets items={column.list} />
-                    )}
-                  </Block>
-                ))}
-              </div>
-            </div>
-          </TitledBlock>
-          <div className={grid}>
-            <h3 className={cn(h3, label)}>{process.title}</h3>
-            <div
-              className={cn("gap-x-column grid grid-cols-2 gap-y-6 md:grid-cols-4", wide)}
-            >
-              {process.columns.map((column) => (
-                <Block key={column.title} title={column.title}>
-                  <Bullets items={column.list} />
-                </Block>
-              ))}
-            </div>
-          </div>
-          <div className={grid}>
-            <h3 className={cn(h3, label)}>{findings.title}</h3>
-            <div className={cn("gap-x-column grid gap-y-6 md:grid-cols-2", wide)}>
-              {findings.topics.map((topic) => (
-                <Block
+          }
+        >
+          <div className="flex flex-col gap-6">
+            <h3 className="text-subsection text-ink">{onboarding.findings.title}</h3>
+            <ul className="gap-x-column grid gap-y-6 md:grid-cols-4">
+              {onboarding.findings.topics.map((topic) => (
+                <li
                   key={topic.title}
-                  title={topic.title}
-                  className={cn(
-                    "tag" in topic && "bg-surface-control rounded-card relative -m-4 p-4",
-                  )}
+                  className="border-line flex flex-col gap-2 border-t pt-4"
                 >
-                  {"tag" in topic && (
-                    <span className="bg-ink text-surface text-meta rounded-pill absolute -top-3 right-4 px-3 py-1">
-                      {topic.tag}
-                    </span>
-                  )}
-                  <Paragraphs items={topic.body} />
-                </Block>
+                  {/* The tag keeps to the title's line without making it any taller. */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="text-block text-ink">{topic.title}</h4>
+                    {"tag" in topic && (
+                      <span className="bg-surface-control text-copy text-ink rounded-pill -my-0.5 px-2.5 py-0.5">
+                        Went to {topic.tag}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-body text-ink-muted text-pretty">{topic.body}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <div className="gap-figure-gap flex flex-col">
-            <div className={grid}>
-              <h3 className={cn(h3, label)}>{abTest.title}</h3>
-              {abTest.paragraphs.map((paragraph, index) => (
-                <p key={paragraph} className={cn(copy, index ? right : left)}>
-                  {paragraph}
-                </p>
-              ))}
+          {/* The turning point of the case: set apart, with a headline of its own. */}
+          <div className="flex flex-col gap-10 pt-10 md:pt-20">
+            <div className="gap-x-column grid gap-y-4 md:grid-cols-6">
+              <p className="text-label text-ink-muted md:col-span-6">
+                {onboarding.abTest.title}
+              </p>
+              <h3 className="text-statement text-ink text-balance md:col-span-3 min-[85rem]:col-span-2">
+                {onboarding.abTest.headline}
+              </h3>
+              <p className="text-lead text-ink-muted text-pretty md:col-span-3 md:col-start-4 md:self-start">
+                {onboarding.abTest.text}
+              </p>
             </div>
-            <Diagram image={abTest.image} alt={abTest.alt} />
+            <Wide image={onboarding.abTest.image} alt={onboarding.abTest.alt} />
           </div>
-        </Section>
+        </Chapter>
 
-        <Section id="impact" step={9}>
-          <TitledBlock id="impact" title={impact.title}>
-            <div className={grid}>
-              <h3 className={cn(h3, label)}>{impact.product.title}</h3>
-              <Stats
-                items={impact.product.stats}
-                className={cn("md:grid-cols-2", wide)}
-              />
+        <Chapter
+          id="evolution"
+          step={4}
+          eyebrow={evolution.eyebrow}
+          title={evolution.title}
+          align="start"
+          media={
+            <div className="gap-x-column grid gap-y-6 md:grid-cols-2">
+              <Feature title={homeFeed.title} text={homeFeed.text}>
+                <DevicePrototype {...homeFeed.prototype} />
+              </Feature>
+              <Feature title={propertyFeedback.title} text={propertyFeedback.text}>
+                <DevicePrototype {...propertyFeedback.prototype} />
+              </Feature>
             </div>
-          </TitledBlock>
-          <div className={grid}>
-            <h3 className={cn(h3, label)}>{impact.process.title}</h3>
-            <div className={cn("gap-x-column grid gap-y-6 md:grid-cols-2", wide)}>
-              {impact.process.topics.map((topic) => (
-                <Block key={topic.title} title={topic.title}>
-                  <Paragraphs items={topic.body} />
-                </Block>
-              ))}
-            </div>
-          </div>
-        </Section>
+          }
+        />
 
-        <Section id="samples" step={10}>
-          <div className={grid}>
-            <h2 id="samples-title" className={cn(h2, label)}>
-              {content.samples.title}
+        {/* The screens on a dark ground: the title in columns 1–2, the images in 3–6. */}
+        <section
+          aria-labelledby="samples-title"
+          className="bg-ink text-surface full-bleed py-24 max-md:py-16"
+        >
+          <Container className="gap-x-column grid gap-y-8 lg:grid-cols-6">
+            <h2 id="samples-title" className="text-statement text-balance lg:col-span-2">
+              {samples.title}
             </h2>
-            <div className="gap-x-column grid gap-y-8 md:col-span-6 md:col-start-1 md:grid-cols-2">
-              {content.samples.columns.map((shots, index) => (
+            <div className="gap-x-column grid gap-y-8 md:grid-cols-2 lg:col-span-4 lg:col-start-3">
+              {samples.columns.map((shots, index) => (
                 <div key={index} className="flex flex-col gap-8">
                   {shots.map((shot) => (
                     <Image
                       key={shot.alt}
                       src={shot.image}
                       alt={shot.alt}
-                      sizes="(min-width: 768px) 656px, 100vw"
+                      sizes="(min-width: 1440px) 411px, (min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
                       className="rounded-card h-auto w-full"
                     />
                   ))}
                 </div>
               ))}
             </div>
-          </div>
-        </Section>
+          </Container>
+        </section>
 
-        <FilesSection step={11} {...content.files} />
+        <section
+          aria-labelledby="files-title"
+          className={cn("gap-x-column grid gap-y-10 lg:grid-cols-6", sectionEnter)}
+          style={sectionDelay(5)}
+        >
+          <h2
+            id="files-title"
+            className="text-statement text-ink text-balance lg:col-span-2"
+          >
+            {files.title}
+          </h2>
+          <ul className="flex flex-col items-start gap-3 lg:col-span-4 lg:col-start-3">
+            {files.links.map((link) => (
+              <li key={link.href}>
+                <UnderlineLink
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="lead"
+                >
+                  {link.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </UnderlineLink>
+              </li>
+            ))}
+          </ul>
+        </section>
       </Container>
     </div>
   );
 }
 
-/** One feature of the app: its text and goals on the left, what it looks like beside them. */
-function Feature({
-  feature,
+/** A part of the story: what it is about, its point in large type, then the evidence. */
+function Chapter({
+  id,
+  step,
+  eyebrow,
+  title,
+  text,
+  media,
+  align = "center",
   children,
 }: {
-  feature: {
-    title: string;
-    paragraphs: readonly string[];
-    goalsTitle: string;
-    goals: readonly string[];
-  };
-  children: React.ReactNode;
+  id: string;
+  step: number;
+  eyebrow: string;
+  title: string;
+  text?: string;
+  /** An opening picture: the heading and text then stack beside it, in columns 1–2. */
+  media?: ReactNode;
+  /** `start` for media taller than a picture: the heading stays level with its top. */
+  align?: "center" | "start";
+  children?: ReactNode;
 }) {
   return (
-    <div className={cn(grid, "items-start")}>
-      <h3 className={cn(h3, label)}>{feature.title}</h3>
-      <div className={cn("flex flex-col gap-6", left)}>
-        <Paragraphs items={feature.paragraphs} />
-        <Block title={feature.goalsTitle}>
-          <Bullets items={feature.goals} />
-        </Block>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("flex flex-col gap-10", sectionEnter)}
+      style={sectionDelay(step)}
+    >
+      {media ? (
+        <div
+          className={cn(
+            "gap-x-column grid gap-y-10 lg:grid-cols-6",
+            // The pictures have empty space at the foot: what follows comes up into it.
+            align === "center" ? "lg:-mb-8 lg:items-center" : "lg:items-start",
+          )}
+        >
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <p className="text-label text-ink-muted">{eyebrow}</p>
+            <h2 id={`${id}-title`} className="text-statement text-ink text-balance">
+              {title}
+            </h2>
+            {text && <p className="text-lead text-ink-muted text-pretty">{text}</p>}
+          </div>
+          <div className="lg:col-span-4">{media}</div>
+        </div>
+      ) : (
+        <div className="gap-x-column grid gap-y-4 md:grid-cols-6">
+          <p className="text-label text-ink-muted md:col-span-6">{eyebrow}</p>
+          <h2
+            id={`${id}-title`}
+            className="text-statement text-ink text-balance md:col-span-3 min-[85rem]:col-span-2"
+          >
+            {title}
+          </h2>
+          {text && (
+            <p className="text-lead text-ink-muted text-pretty md:col-span-3 md:col-start-4 md:self-start">
+              {text}
+            </p>
+          )}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+/** The grey room a diagram is shown in. */
+function Panel({ children }: { children: ReactNode }) {
+  return <div className="bg-surface-control rounded-card p-4 md:p-10">{children}</div>;
+}
+
+/** A wide diagram, scrolling sideways where it would be too small to read. */
+function Wide({ image, alt }: { image: StaticImageData; alt: string }) {
+  return (
+    <div className="overflow-x-auto">
+      <Image
+        src={image}
+        alt={alt}
+        sizes="(min-width: 1440px) 1312px, (min-width: 896px) 100vw, 896px"
+        className="h-auto w-full min-w-[56rem]"
+      />
+    </div>
+  );
+}
+
+function Feature({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="border-line rounded-card flex flex-col gap-6 border p-6">
+      <div className="flex flex-col gap-2">
+        <h3 className="text-subsection text-ink">{title}</h3>
+        <p className="text-body text-ink-muted text-pretty">{text}</p>
       </div>
-      <div className={right}>{children}</div>
+      <div className="mx-auto flex w-full max-w-[27.5rem] grow items-end">{children}</div>
     </div>
   );
 }

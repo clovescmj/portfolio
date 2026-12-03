@@ -1,32 +1,28 @@
 import abtest from "@/assets/images/loft/abtest.png";
-import bottomNavigation from "@/assets/images/loft/bottom-navigation.webp";
 import citySelectionGif from "@/assets/images/loft/city-selection.gif";
 import fallbackHomeFeed from "@/assets/images/loft/fallback-home-feed.png";
 import fallbackPropertyFeedback from "@/assets/images/loft/fallback-property-feedback.png";
 import homeFeedPhone from "@/assets/images/loft/home-feed-phone.webp";
 import mvp from "@/assets/images/loft/mvp.png";
+import onboardingScreens from "@/assets/images/loft/onboarding-screens.png";
 import productVision from "@/assets/images/loft/product-vision.webp";
 import propertyFeedbackGif from "@/assets/images/loft/property-feedback.gif";
 import propertyFilterOnboarding from "@/assets/images/loft/property-filter-onboarding.webp";
 import releasePlan from "@/assets/images/loft/release-plan.png";
-import userSetupFlow from "@/assets/images/loft/user-setup-flow.webp";
 
 /** The body of the Loft app case study, in reading order. */
 export const loftApp = {
-  context: {
-    title: "Context",
-    paragraphs: [
-      "A real estate technology company that primarily operates in the residential sector to streamline the process of buying and selling properties through technology and data analytics.",
-      "In 2021, Loft was the only company in the real estate sales segment without an app in the stores, relying solely on its website.",
-      "At that time, a team was formed with the challenge of creating a better, more personalized, and effective search experience that would also contribute to the 'lead to schedule' metric and increase the company's market share.",
+  /** Who did what, above the results. */
+  overview: {
+    label: "Overview",
+    facts: [
+      ["My role", "Founding senior product designer"],
+      ["What I did", "Research, strategy, design and mentoring"],
+      ["Team", "With product and engineering managers"],
+      ["Date", "2021—2022"],
     ],
   },
   summary: {
-    title: "Summary",
-    paragraphs: [
-      "We shipped a webview MVP within three months to get Loft into the stores, then replaced it release by release with native flows built around personalization.",
-      "The biggest win came from an A/B test that proved our own onboarding wrong: sending people straight to listings raised lead-to-schedule conversion by 16%.",
-    ],
     stats: [
       {
         value: "+16%",
@@ -49,93 +45,28 @@ export const loftApp = {
       },
     ],
   },
-  role: {
-    title: "My Role",
-    paragraphs: [
-      "I was the founding senior product designer in a multidisciplinary team, working closely with the product manager and engineering manager to define and execute our plan and strategy.",
-      "I was also responsible for mentoring and supporting other designer work, ensuring the quality and visual consistency of the interface and deliverables.",
+  problem: {
+    eyebrow: "The problem",
+    title: "Why mobile wasn’t working",
+    text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. A team was formed to build a more personalized search, raising lead-to-schedule (L2S) conversion and market share.",
+    stats: [
+      { value: "84%", label: "Total visits", caption: "From the mobile site" },
+      { value: "82%", label: "Bounce rate", caption: "66% on Desktop" },
+      { value: "10s", label: "Load time", caption: "2s on Desktop" },
+      { value: "1.4", label: "Avg. pageviews", caption: "2.2 on Desktop" },
     ],
-    responsibilities: [
-      "Lead the overall user experience of the app.",
-      "Design interfaces, flows, and prototypes.",
-      "Contribute to planning, strategy and vision.",
-      "Plan and conduct UX research.",
-      "Analyze data to inform design decisions.",
-      "Influence decisions based on user insights.",
-      "Mentor other designers on the team.",
-    ],
-  },
-  understanding: {
-    title: "Understanding",
-    usage: {
-      title: "Usage Data",
-      paragraphs: [
-        "The numbers showed us that the mobile web experience was not optimized for the user context; users spent less time navigating the site and left sooner compared to desktop.",
-        "However, the majority of the traffic still came from the mobile site.",
-      ],
-      stats: [
-        {
-          value: "82%",
-          label: "Bounce rate",
-          caption: "66% on Desktop",
-        },
-        {
-          value: "10s",
-          label: "Load time",
-          caption: "2s on Desktop",
-        },
-        {
-          value: "1.4",
-          label: "Avg. pageviews",
-          caption: "2.2 on Desktop",
-        },
-        {
-          value: "84%",
-          label: "Total visits",
-        },
-      ],
-    },
-    research: {
-      title: "User Research",
-      paragraphs: [
-        "Previous research showed that users felt frustrated when using the mobile site. They said they preferred the desktop site and only accessed the mobile site when necessary and when they were not at home.",
-      ],
-      findings: [
-        {
-          title: "Convenience",
-          body: "Users complained about needing to select the city and fill in filters each time they accessed the website on mobile.",
-        },
-        {
-          title: "Personalization",
-          body: "They wanted to receive notifications about new properties, changes in property prices, and other updates.",
-        },
-        {
-          title: "Performance",
-          body: "Users said they usually leave the mobile site if the loading time is below expectations, particularly when loading photos.",
-        },
-      ],
-    },
-  },
-  opportunities: {
-    title: "Business Opportunities",
-    items: [
+    findings: [
       {
-        title: "Market Share",
-        body: "Create an additional sales/relationship channel with customers.",
+        title: "Convenience",
+        body: "They had to pick the city and fill in filters on every visit.",
       },
       {
-        title: "Business Impact",
-        list: [
-          "Be the primary channel to contribute to conversion by bringing in qualified leads who are more confident about purchasing a property.",
-          "Increase average session time and DAU/MAU.",
-        ],
+        title: "Personalization",
+        body: "They wanted to hear about new properties and price changes.",
       },
       {
-        title: "Personalized Experience",
-        list: [
-          "Build a database based on usage behavior.",
-          "Personalize the experience by displaying property options that are more accurate based on browsing and search history.",
-        ],
+        title: "Performance",
+        body: "Slow loading, especially of photos, made them leave.",
       },
     ],
   },
@@ -155,98 +86,72 @@ export const loftApp = {
     search: [
       {
         label: "Rational",
-        items: [
-          "Vila Mariana",
-          "2+ beds",
-          "Up to 80m²",
-          "Up to R$ 900k",
-          "1 parking space",
-        ],
+        items: ["Vila Mariana", "2+ beds", "Up to 80m²", "Up to R$ 900k"],
       },
       {
         label: "Emotional",
-        items: ["Morning sun", "Well-lit", "Spacious", "Quiet street", "Cozy balcony"],
+        items: ["Morning sun", "Well-lit", "Spacious", "Quiet street"],
       },
     ],
     image: productVision,
     alt: "Portrait of a woman behind a plant, with a floating property listing card",
   },
-  solution: {
-    title: "Solution",
-    mvp: {
-      title: "MVP",
-      paragraphs: [
-        "To achieve our goal of gaining market share quickly, we developed a Minimum Viable Product strategy that allowed us to be available in the app stores within the first three months after the team was set up.",
-        "The main premise of the MVP was that it didn't need to be perfect; it just needed to work well enough to ensure our presence in the app stores as a first step.",
-      ],
-      image: mvp,
-      alt: "MVP screens: a native splashscreen and welcome screen, plus five webview screens for city selection, property listing, property details, and visit scheduling",
-    },
+  mvp: {
+    eyebrow: "MVP",
+    title: "Getting into the app stores",
+    text: "The main premise of the MVP was that it didn’t need to be perfect, only work well enough to get us into the app stores as a first step. We started with native entry screens around a webview, then moved to native flows release by release.",
+    image: mvp,
+    alt: "MVP screens: a native splashscreen and welcome screen, plus five webview screens for city selection, property listing, property details, and visit scheduling",
     plan: {
       title: "Release Plan",
-      paragraphs: [
-        "During the MVP development, we gathered together to plan the next releases, focusing on the product vision and users' feedback.",
-        "I led the design efforts for each release, ensuring we delivered value to the users and followed our experience principles.",
-      ],
-      featuresTitle: "Native Features & Flows",
-      features: [
-        "Onboarding",
-        "Property listing & search",
-        "Property details",
-        "Bottom navigation",
-        "Recommendation lists",
-        "Push notification",
-        "Favorites",
-        "Login",
-      ],
       image: releasePlan,
       alt: "Release plan timeline, from MVP Alpha and Beta through Release 1 launch to Release 4",
     },
   },
+  onboarding: {
+    eyebrow: "Onboarding",
+    title: "Testing the onboarding",
+    text: "My first step toward personalization was an onboarding that let new users filter by city, neighborhood and property criteria before seeing listings. I then tested it in interviews and usability sessions.",
+    screens: {
+      image: onboardingScreens,
+      alt: "Five phones with the onboarding steps: welcome, buy or sell, city, neighborhoods and property criteria",
+    },
+    findings: {
+      title: "Key Findings",
+      topics: [
+        {
+          title: "Content matters",
+          tag: "A/B Test",
+          body: "People preferred to go straight to the listings after picking a city, and filter later.",
+        },
+        {
+          title: "Search context",
+          body: "Some filter combinations from onboarding returned no results at all.",
+        },
+        {
+          title: "Interactive search",
+          body: "People missed a map to explore a region without choosing neighborhoods.",
+        },
+        {
+          title: "Task success",
+          body: "People were able to complete the onboarding easily.",
+        },
+      ],
+    },
+    abTest: {
+      title: "A/B Test",
+      headline: "Conversion grew 16%",
+      text: "We tested the first finding, showing listings on first use, and lead-to-schedule conversion went up. Then we changed the whole onboarding and removed the steps that no longer mattered.",
+      image: abtest,
+      alt: "A/B test comparison of the onboarding flow, before and after removing the filter-first steps, with a 16% increase in L2S conversion rate",
+    },
+  },
   evolution: {
-    title: "App Evolution",
-    paragraphs: [
-      "For each release, I iterated and evolved the user experience based on research and data analysis to meet their needs and impact our goals, helping the team focus on delivering real value.",
-    ],
-    flowsTitle: "Main Flows & Features",
-    flows: ["User Setup", "Bottom Navigation", "Home Feed", "Property Feedback"],
-    userSetup: {
-      title: "User Setup",
-      paragraphs: [
-        "As the first step in our strategy to develop a personalized experience, I designed an onboarding flow that allowed new users to filter and visualize the most relevant properties based on their preferences.",
-      ],
-      goalsTitle: "Goals",
-      goals: [
-        "Increase the average number of pageviews per user.",
-        "Increase the lead-to-schedule conversion rate.",
-      ],
-      image: userSetupFlow,
-      alt: "User Setup onboarding flow, from welcome screen through city, neighborhood, and property criteria selection",
-    },
-    bottomNavigation: {
-      title: "Bottom Navigation",
-      paragraphs: [
-        "At the time, the main app navigation was through the 'hamburger' menu. As a strategy to increase overall average session time and the number of pageviews, I analyzed the data and designed a bottom navigation that provided users with quick access to some of the most accessed sections in the app.",
-      ],
-      goalsTitle: "Goals",
-      goals: [
-        "Increase the average number of saved properties per user",
-        "Increase the average session time",
-        "Increase the average number of pageviews per user",
-      ],
-      image: bottomNavigation,
-      alt: "The new persistent bottom navigation bar: Explorar, Favoritos, Minha Conta",
-    },
+    eyebrow: "App evolution",
+    title: "Personalizing the experience",
     homeFeed: {
       title: "Home Feed",
-      paragraphs: [
-        "Users shared in interviews that they felt overwhelmed when navigating through many properties. This presented an opportunity to increase average session time and lead-to-schedule rate by displaying an updated and personalized list of property recommendations.",
-      ],
-      goalsTitle: "Goals",
-      goals: [
-        "Increase the average session time",
-        "Increase the lead-to-schedule conversion rate",
-      ],
+      text: "In interviews, people said so many properties felt overwhelming. The feed answered with personalized recommendation lists, kept up to date.",
       prototype: {
         src: "https://embed.figma.com/proto/ybSunSwwHgQMKjleqmU4V1?node-id=2022-9345&t=VmWmKHpo8vPLkJwV-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2022%3A9345&embed-host=share&hide-ui=1",
         title: "Home Feed prototype",
@@ -256,14 +161,7 @@ export const loftApp = {
     },
     propertyFeedback: {
       title: "Property Feedback",
-      paragraphs: [
-        "To continue evolving our product vision of creating a personalized experience, I designed a feedback component to evaluate if our recommendations matched users' needs. This data improved our recommendation engine and helped measure user satisfaction.",
-      ],
-      goalsTitle: "Goals",
-      goals: [
-        "Increase the average session time",
-        "Increase the lead-to-schedule conversion rate",
-      ],
+      text: "A like or dislike prompt told us whether recommendations matched. It fed the recommendation engine and measured satisfaction.",
       prototype: {
         src: "https://embed.figma.com/proto/ybSunSwwHgQMKjleqmU4V1/Loft-App?node-id=8-7737&t=VmWmKHpo8vPLkJwV-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=8%3A7737&embed-host=share&hide-ui=1",
         title: "Property Feedback prototype",
@@ -271,153 +169,6 @@ export const loftApp = {
         caption:
           'Interactive prototype that shows the interaction with "like" and "dislike" buttons of the property feedback banner.',
       },
-    },
-  },
-  insights: {
-    title: "Insights",
-    interview: {
-      title: "Interview & Usability Test",
-      columns: [
-        {
-          title: "Goal",
-          body: "Understand user behavior and app usage during the onboarding steps.",
-        },
-        {
-          title: "Why conduct this research?",
-          list: [
-            "People want to view properties that are ideal for them.",
-            "Therefore, we want to create a personalized experience for them.",
-            "This will help increase engagement and lead-to-schedule conversion rate.",
-          ],
-        },
-        {
-          title: "What needs to be understood?",
-          list: [
-            "How do people search for an apartment and what criteria are most relevant?",
-            "What is the search process like?",
-            "During the onboarding, do people know how to select a city, choose neighborhoods, and use filters to view the property listing?",
-          ],
-        },
-      ],
-    },
-    process: {
-      title: "Research Process",
-      columns: [
-        {
-          title: "Plan",
-          list: ["Research canvas", "Prototype", "Script & Tasks", "Annotation sheet"],
-        },
-        {
-          title: "Recruit",
-          list: ["Hotjar survey", "Contact users", "Schedule interviews"],
-        },
-        {
-          title: "Document",
-          list: ["Synthesize findings", "Share with the team"],
-        },
-        {
-          title: "Iterate",
-          list: ["Prioritization", "Prototype", "A/B Test", "Deliver"],
-        },
-      ],
-    },
-    findings: {
-      title: "Key Findings",
-      topics: [
-        {
-          title: "Content matters",
-          tag: "A/B Test",
-          body: [
-            "People preferred to be taken directly to the property listings after selecting the city, and then apply filters later.",
-          ],
-        },
-        {
-          title: "Search context",
-          body: [
-            "In some cases, the filters applied during the onboarding step did not return any results in the property listings.",
-          ],
-        },
-        {
-          title: "Interactive search",
-          body: [
-            "People missed having a map to navigate and search for properties in their preferred region without needing to select a specific neighborhood.",
-          ],
-        },
-        {
-          title: "Task success",
-          body: ["People were able to complete the onboarding process easily."],
-        },
-      ],
-    },
-    abTest: {
-      title: "A/B Test",
-      paragraphs: [
-        "After reviewing the insights that came from user interviews, we decided to run an A/B Test to evaluate the finding which, in the first time experience, people prefer rather to jump right to the property listing instead of filtering their options.",
-        "We found out that when people go straight to the property listing, we had a 16% increase in the Lead To Schedule (L2S) conversion rate. This discovery resulted in changing the entire onboarding flow, removing now irrelevant steps for the users.",
-      ],
-      image: abtest,
-      alt: "A/B test comparison of the onboarding flow, before and after removing the filter-first steps, with a 16% increase in L2S conversion rate",
-    },
-  },
-  impact: {
-    title: "Impact",
-    product: {
-      title: "Product",
-      stats: [
-        {
-          value: "+16%",
-          label: "L2S rate",
-          caption:
-            "The A/B test removing onboarding steps resulted in a 16% increase in the lead-to-schedule rate.",
-        },
-        {
-          value: "Top 10",
-          label: "Downloaded apps",
-          caption:
-            "The Loft app was ranked among the top downloads in the 'Home Decor' and 'Lifestyle' categories in the app stores.",
-        },
-        {
-          value: "2x higher",
-          label: "L2S rate higher on mobile app",
-          caption:
-            "The lead-to-schedule conversion rate was higher on the mobile app than on the desktop site.",
-        },
-        {
-          value: "4+ stars",
-          label: "Rating on app stores",
-          caption:
-            "The Loft app achieved an average rating of over 4 stars in the app stores.",
-        },
-      ],
-    },
-    process: {
-      title: "Process",
-      topics: [
-        {
-          title: "Effective Team Integration",
-          body: ["Team integration ensured that agreements were very well aligned."],
-        },
-        {
-          title: "Data-Driven Decision Making",
-          body: ["Using data and making rational decisions was crucial."],
-        },
-        {
-          title: "Comprehensive Documentation",
-          body: [
-            "Documentation of the release plan guaranteed value delivery and agreements between the team and stakeholders.",
-          ],
-        },
-        {
-          title: "Impact of User Research",
-          body: ["User research redefined and reinforced the paths we were following."],
-        },
-        {
-          title: "Dual-Track Design and Development",
-          body: [
-            'The "dual-track" design and development process enabled quality and speed of deliveries.',
-          ],
-        },
-      ],
     },
   },
   samples: {

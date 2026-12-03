@@ -15,10 +15,11 @@ import { overlayAnchor } from "./overlay/contract";
  * has its devices (not their shadows) centred in the canvas; one that doesn't will sit
  * off centre.
  *
- * Widths are the Figma sizes ÷ container width, in `cqw` (1% of the nearest
- * `@container`'s width): card 1078 / 1319, header 1078 / 1312. `my-auto` between the two
- * vertical insets splits the overflow in two. On the card the bottom inset is 48, which
- * lifts the devices 24 above that centre.
+ * The width is the Figma size ÷ container width, in `cqw` (1% of the nearest
+ * `@container`'s width), 1078 / 1319. `my-auto` between the two vertical insets splits the
+ * overflow in two, and the bottom inset of 48 lifts the devices 24 above that centre. Card
+ * and header use the same numbers, so the cover keeps its size and its place next to the
+ * title while the card opens.
  *
  * On phones the cover comes first instead, above the title, on the card and on the page
  * alike, and 25% wider than the text column. It is the same size and the same distance
@@ -45,7 +46,7 @@ const cut = {
 
 const placement = {
   card: "max-md:mt-[calc(-3.5rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
-  header: "max-md:mt-[calc(-1rem-15.8cqw)] @3xl:bottom-0 @3xl:[--cover-width:82.16cqw]",
+  header: "max-md:mt-[calc(-1rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
 } as const;
 
 type ProjectCoverProps = {

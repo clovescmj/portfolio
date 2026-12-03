@@ -8,9 +8,9 @@ import { cn } from "@/lib/cn";
  * black and the underline fades out. Exported for what can't be an `UnderlineLink` itself
  * (the router's `Link`).
  */
-export const underlineLink = (size: "meta" | "body" = "meta") =>
+export const underlineLink = (size: "meta" | "body" | "lead" = "meta") =>
   cn(
-    size === "body" ? "text-body" : "text-meta",
+    { meta: "text-meta", body: "text-body", lead: "text-lead" }[size],
     "text-ink-muted ease-in-out hover:text-ink focus-visible:text-ink decoration-surface-card-from underline decoration-from-font underline-offset-1 transition-[color,text-decoration-color] duration-(--duration-color) [text-decoration-skip-ink:none] [text-underline-position:from-font] hover:decoration-transparent focus-visible:decoration-transparent",
   );
 
@@ -19,8 +19,8 @@ export function UnderlineLink({
   size = "meta",
   ...props
 }: ComponentPropsWithRef<"a"> & {
-  /** `body` when the link sits in, or beside, body text. */
-  size?: "meta" | "body";
+  /** `body` when the link sits in, or beside, body text; `lead` beside lead text. */
+  size?: "meta" | "body" | "lead";
 }) {
   return <a className={cn(underlineLink(size), className)} {...props} />;
 }
