@@ -113,6 +113,8 @@
   /* Between the project hero and its content: up to 128; 24 on phones, where the hero's own
      foot is 24 too, so the first section starts 48 under it, like the others. */
   --spacing-hero-gap: clamp(1.5rem, min(-2rem + 13.9vw, 0.6rem + 8.5vw), 8rem);
+  /* Closer under the cover for the story cases, which open with their facts. */
+  --spacing-hero-gap-story: max(1.5rem, calc(var(--spacing-hero-gap) * 0.55));
   --spacing-title-gap: 3rem; /* 48 under "Selected work" */
   --spacing-card-gap: clamp(5rem, 8.5vw, 8rem); /* up to 128 between the project cards */
   /* Between the sections of About and a case: 48 on phones → 72 from 768px up. */

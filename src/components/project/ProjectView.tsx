@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CaseBody } from "@/components/case-study/CaseBody";
 import { Footer } from "@/components/ui/Footer";
+import { cn } from "@/lib/cn";
 import type { Project } from "@/content/projects";
 import { ArticleFold } from "./ArticleFold";
 import { FloatingBack } from "./FloatingBack";
@@ -17,6 +18,7 @@ import { ProjectHeader } from "./ProjectHeader";
 export function ProjectView({ project, back }: { project: Project; back: ReactNode }) {
   // An article has no cover to head it: its writing starts beside the title.
   const article = project.body.layout === "article";
+  const story = ["contract-templates", "loft-app"].includes(project.body.layout);
   const body = <CaseBody body={project.body} />;
 
   return (
@@ -24,7 +26,7 @@ export function ProjectView({ project, back }: { project: Project; back: ReactNo
       // clipping it would leave a white strip there.
       className="bg-surface relative min-h-dvh overflow-x-clip max-md:in-data-growing:overflow-x-visible"
     >
-      <div className="gap-hero-gap flex flex-col">
+      <div className={cn("flex flex-col", story ? "gap-hero-gap-story" : "gap-hero-gap")}>
         <FloatingBack
           fold={
             article ? (
