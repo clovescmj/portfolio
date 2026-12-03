@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import { cn } from "@/lib/cn";
 import { Dots, spotlight, useSnapCarousel } from "./carousel";
 import { ScreenCaption } from "./ScreenCaption";
@@ -68,13 +69,9 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
                 <figcaption className="sr-only">
                   <ScreenCaption title={slide.title} caption={slide.caption} />
                 </figcaption>
-                <Image
+                <PageImage
                   src={slide.image}
                   alt={slide.alt}
-                  // Not lazy: a screen off to the side would only start loading on the
-                  // swipe, leaving a hole. Low priority keeps it behind the rest of the page.
-                  loading="eager"
-                  fetchPriority="low"
                   sizes="(min-width: 960px) 864px, 94vw"
                   className="rounded-card-sm md:rounded-screen outline-surface-outline mt-auto h-auto w-full max-w-[54rem] outline-2"
                 />

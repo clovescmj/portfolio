@@ -1,12 +1,12 @@
 import abtest from "@/assets/images/loft/abtest.webp";
-import citySelectionGif from "@/assets/images/loft/city-selection.gif";
+import citySelection from "@/assets/images/loft/city-selection.webp";
 import fallbackHomeFeed from "@/assets/images/loft/fallback-home-feed.png";
 import fallbackPropertyFeedback from "@/assets/images/loft/fallback-property-feedback.png";
 import homeFeedPhone from "@/assets/images/loft/home-feed-phone.webp";
 import mvp from "@/assets/images/loft/mvp.webp";
 import onboardingScreens from "@/assets/images/loft/onboarding-screens.png";
 import productVision from "@/assets/images/loft/product-vision.webp";
-import propertyFeedbackGif from "@/assets/images/loft/property-feedback.gif";
+import propertyFeedback from "@/assets/images/loft/property-feedback.webp";
 import propertyFilterOnboarding from "@/assets/images/loft/property-filter-onboarding.webp";
 import releasePlan from "@/assets/images/loft/release-plan.png";
 
@@ -225,7 +225,7 @@ export const loftApp = {
     columns: [
       [
         {
-          image: citySelectionGif,
+          image: citySelection,
           alt: "Recording of the city selection step, tilted in 3D",
         },
         {
@@ -239,7 +239,7 @@ export const loftApp = {
           alt: "Home Feed screen with personalized property recommendation lists",
         },
         {
-          image: propertyFeedbackGif,
+          image: propertyFeedback,
           alt: "Recording of the property feedback banner: tapping like or dislike, then the schedule-a-visit button",
         },
       ],

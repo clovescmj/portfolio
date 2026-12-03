@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import type { ReactNode } from "react";
 import type { LoftAppBody as Content } from "@/content/case-studies/loft-app";
 import { cn } from "@/lib/cn";
@@ -67,7 +67,7 @@ export function LoftAppBody({ content }: { content: Content }) {
             <p className="text-statement text-balance">{vision.statement}</p>
           </div>
           <div className="rounded-card relative aspect-[635/900] w-full max-w-[20rem] overflow-hidden md:col-span-2 md:col-start-5 md:row-span-2 md:row-start-1 md:self-center md:justify-self-end xl:aspect-auto xl:max-w-none xl:self-stretch">
-            <Image
+            <PageImage
               src={vision.image}
               alt={vision.alt}
               fill
@@ -223,7 +223,7 @@ export function LoftAppBody({ content }: { content: Content }) {
             {samples.columns.map((shots, index) => (
               <div key={index} className="flex flex-col gap-8">
                 {shots.map((shot) => (
-                  <Image
+                  <PageImage
                     key={shot.alt}
                     src={shot.image}
                     alt={shot.alt}

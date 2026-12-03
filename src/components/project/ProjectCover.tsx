@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import { overlayAnchor } from "./overlay/contract";
@@ -69,7 +69,7 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
         placement[variant],
       )}
     >
-      <Image
+      <PageImage
         src={project.cover}
         alt={project.coverAlt ?? ""}
         priority={priority}

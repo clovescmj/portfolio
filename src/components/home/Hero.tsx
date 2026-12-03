@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import portrait from "@/assets/images/hero-portrait-full.jpg";
 import { overlayAnchor } from "@/components/project/overlay/contract";
 import { Container } from "@/components/ui/Container";
@@ -145,7 +145,7 @@ export function Hero({
                 779 of its pixels, from 268 down (just above the cap), and the person, 816
                 from the left, is in the middle. In the small frame it closes in on the
                 face and shoulders: 609 pixels, from 260 down, centred on 790. */}
-            <Image
+            <PageImage
               src={portrait}
               alt={site.hero.portraitAlt}
               priority

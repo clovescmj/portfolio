@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import type { ReactNode } from "react";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
 import { cn } from "@/lib/cn";
@@ -89,7 +90,7 @@ export function Diagram({ image, alt }: { image: StaticImageData; alt: string })
     <div className="max-lg:full-bleed overflow-x-auto">
       {/* The margins sit inside the scrolling box, so the one at the end is kept. */}
       <div className="max-lg:px-gutter max-lg:w-max max-lg:min-w-full">
-        <Image
+        <PageImage
           src={image}
           alt={alt}
           // Never narrower than 56rem (896), so a phone must not be sent a phone-wide file.

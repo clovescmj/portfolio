@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 
 /**
  * A Figma phone prototype, cropped to the phone. Figma's player keeps a fixed margin around
@@ -23,7 +24,7 @@ export function DevicePrototype({
   return (
     <figure className="flex w-full flex-col gap-3">
       <div className="relative aspect-[312/630] w-full overflow-hidden">
-        <Image
+        <PageImage
           src={fallback}
           alt={title}
           fill

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import quoteMark from "@/assets/images/about/quote.svg";
 import { Container } from "@/components/ui/Container";
 import type { ThirdPartyClaimsBody as Content } from "@/content/case-studies/third-party-claims";
@@ -103,7 +103,7 @@ export function ThirdPartyClaimsBody({ content }: { content: Content }) {
                   <h3 className={h3}>{mapping.title}</h3>
                   <p className={copy}>{mapping.body}</p>
                 </div>
-                <Image
+                <PageImage
                   src={mapping.image}
                   alt={mapping.alt}
                   sizes="(min-width: 768px) 448px, 100vw"
@@ -158,7 +158,7 @@ export function ThirdPartyClaimsBody({ content }: { content: Content }) {
                 {test.images.map((item) => (
                   <figure key={item.alt} className="flex flex-col gap-3">
                     <div className="bg-surface-control rounded-card px-4 pt-4 md:px-6 md:pt-6">
-                      <Image
+                      <PageImage
                         src={item.image}
                         alt={item.alt}
                         sizes="(min-width: 768px) 608px, 100vw"
@@ -185,7 +185,7 @@ export function ThirdPartyClaimsBody({ content }: { content: Content }) {
               ))}
             </ul>
             <figure className={cn("relative isolate flex flex-col gap-3", right)}>
-              <Image
+              <PageImage
                 src={quoteMark}
                 alt=""
                 width={90}

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import { Chapter, DarkBand, StoryColumn } from "@/components/case-study/story";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
 import { about } from "@/content/about";
@@ -98,7 +98,7 @@ export function AboutContent() {
 
       <StoryColumn>
         <figure className="relative isolate flex flex-col items-center gap-4 text-center">
-          <Image src={quote.mark} alt="" width={90} height={78} />
+          <PageImage src={quote.mark} alt="" width={90} height={78} />
           <blockquote className="text-statement text-ink max-w-[44rem] text-balance">
             <p>{quote.text}</p>
           </blockquote>

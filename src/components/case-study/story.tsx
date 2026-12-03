@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
@@ -267,7 +268,7 @@ export function DarkBand({
 /** The picture beside a chapter's heading (columns 3–6). */
 export function MediaImage({ image, alt }: { image: StaticImageData; alt: string }) {
   return (
-    <Image
+    <PageImage
       src={image}
       alt={alt}
       sizes="(min-width: 1440px) 861px, (min-width: 1024px) 65vw, 100vw"
@@ -280,7 +281,7 @@ export function MediaImage({ image, alt }: { image: StaticImageData; alt: string
 export function WideImage({ image, alt }: { image: StaticImageData; alt: string }) {
   return (
     <div className="overflow-x-auto">
-      <Image
+      <PageImage
         src={image}
         alt={alt}
         sizes="(min-width: 1440px) 1312px, (min-width: 896px) 100vw, 896px"

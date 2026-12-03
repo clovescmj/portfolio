@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PageImage } from "@/components/ui/PageImage";
 import type { ArticleBlock, ArticleContent } from "@/content/articles/types";
 import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
@@ -53,7 +53,7 @@ function Block({ block }: { block: ArticleBlock }) {
       );
     case "image":
       return (
-        <Image
+        <PageImage
           src={block.image}
           alt={block.alt}
           sizes="(min-width: 1440px) 864px, (min-width: 1024px) 65vw, 100vw"
