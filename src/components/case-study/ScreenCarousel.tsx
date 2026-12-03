@@ -72,7 +72,7 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
                   src={slide.image}
                   alt={slide.alt}
                   sizes="(min-width: 960px) 864px, 94vw"
-                  className="md:rounded-card outline-surface-outline mt-auto h-auto w-full max-w-[54rem] outline-2"
+                  className="rounded-card-sm md:rounded-card outline-surface-outline mt-auto h-auto w-full max-w-[54rem] outline-2"
                 />
               </figure>
             </li>
