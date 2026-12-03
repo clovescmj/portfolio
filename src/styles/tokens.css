@@ -26,6 +26,8 @@
   --color-scrim: #000000; /* what an overlay lays over the page (its opacity is animated) */
   --color-surface-control: #f5f5f5; /* round buttons and the grey boxes of a case */
   --color-surface-muted: rgb(255 255 255 / 0.7); /* secondary text on an ink surface */
+  --color-surface-tint: rgb(255 255 255 / 0.1); /* chips and the dots' pill on ink */
+  --color-surface-outline: rgb(255 255 255 / 0.2); /* the edge of a screen shown on ink */
 
   /* ── Typography ──────────────────────────────────────────────── */
   --font-sans: var(--font-sans-loaded), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -122,6 +124,10 @@
   --spacing-panel: 2.5rem; /* 40 at the top of a screen card or an edge-to-edge band (and under it, in the Loft vision) */
   --spacing-page-bottom: 8rem; /* 128 under the end of a page, above its footer */
   --spacing-column: 2.5rem; /* 40 between the page grid's columns */
+  /* The story cases: between two chapters, and above and under a dark band's content.
+     Wider from 768px up (below). */
+  --spacing-chapter: 5rem; /* 80 → 128 */
+  --spacing-band: 4rem; /* 64 → 96 */
   --spacing-back-reveal: 85dvh; /* scrolled this far, the floating close button comes in */
 
   /* ── Shape ───────────────────────────────────────────────────── */
@@ -141,6 +147,7 @@
   --duration-hover: 300ms; /* hover feedback in and out */
   --duration-color: 400ms; /* hover colour change of the pill button and underlined links */
   --duration-slide: 400ms; /* a bar sliding in or out of the screen */
+  --duration-fade: 700ms; /* a carousel screen coming into the spotlight, and its dot */
   --delay-overlay-enter: 350ms; /* sections wait for an overlay to open before they come in */
 
   /* Page-load entrance: content rises a little and fades in. Applied with `motion-safe:animate-enter`
@@ -200,6 +207,14 @@
   /* ── Layout ──────────────────────────────────────────────────── */
   --container-page: 90rem; /* page never stretches past 1440px, the designed width */
   --container-info: 26.3125rem; /* 421: width of a project's text column */
+}
+
+/* The tokens that step up at the md breakpoint. */
+@media (min-width: 48rem) {
+  :root {
+    --spacing-chapter: 8rem;
+    --spacing-band: 6rem;
+  }
 }
 
 /* Gradients reference tokens, so they live as utilities, not in @theme. */

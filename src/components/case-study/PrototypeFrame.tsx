@@ -13,11 +13,14 @@ export function PrototypeFrame({
   src,
   title,
   hintTarget,
+  small = false,
 }: {
   src: string;
   title: string;
   /** CSS selector, inside the prototype, of the field the cursor points at. */
   hintTarget: string;
+  /** Drawn at 70% instead, for a narrower box. */
+  small?: boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
@@ -98,7 +101,10 @@ export function PrototypeFrame({
         src={src}
         title={title}
         loading="lazy"
-        className="absolute top-0 left-0 h-[125%] w-[125%] origin-top-left scale-80 border-0"
+        className={cn(
+          "absolute top-0 left-0 origin-top-left border-0",
+          small ? "h-[142.857%] w-[142.857%] scale-70" : "h-[125%] w-[125%] scale-80",
+        )}
       />
       {point && seen && !faded && (
         <span

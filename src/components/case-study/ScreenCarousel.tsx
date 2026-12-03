@@ -16,6 +16,30 @@ type Slide = {
 const positionOf = (el: HTMLElement, card: HTMLElement) =>
   card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2;
 
+/** The two looks: grey cards on a light page, or bare screens in a spotlight on a dark band. */
+const looks = {
+  cards: {
+    gap: "gap-8",
+    figure: "rounded-card pt-panel bg-surface-control pb-8",
+    image: "max-w-[46rem]",
+    dots: "bg-surface-control",
+    dot: "ease-snappy duration-(--duration-hover)",
+    dotOn: "bg-ink",
+    dotOff: "bg-ink-muted/40",
+  },
+  spotlight: {
+    // With the 2px each figure keeps for the outline: 24px to the caption and the dots.
+    gap: "gap-[1.375rem]",
+    figure:
+      "ease-emphasized py-0.5 transition-[opacity,scale,translate] duration-(--duration-fade)",
+    image: "rounded-card outline-surface-outline max-w-[54rem] outline-2",
+    dots: "bg-surface-tint",
+    dot: "ease-emphasized duration-(--duration-fade)",
+    dotOn: "bg-surface",
+    dotOff: "bg-surface/40",
+  },
+} as const;
+
 /**
  * Screens in large cards that scroll sideways and snap one at a time, with a headline over
  * each image and a row of dots that follows the scroll and jumps to a card. The cards run
@@ -23,8 +47,18 @@ const positionOf = (el: HTMLElement, card: HTMLElement) =>
  * and the last included. Widths are measured against the nearest `@container`, which must
  * be as wide as the page (so a scrollbar never adds sideways scroll). The scroller is a
  * labelled, focusable region, so the arrow keys scroll it too.
+ *
+ * With `spotlight` (for a dark band) there are no cards: one caption stays in place and
+ * fades from screen to screen, and the screens waiting at the sides are faded and smaller.
  */
-export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
+export function ScreenCarousel({
+  slides,
+  spotlight = false,
+}: {
+  slides: readonly Slide[];
+  spotlight?: boolean;
+}) {
+  const look = looks[spotlight ? "spotlight" : "cards"];
   const scroller = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -64,7 +98,27 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-8">
+    <div className={cn("flex flex-col items-center", look.gap)}>
+      {/* All the captions share a cell, so its height never jumps. Screen readers get
+          each card's own caption instead. */}
+      {spotlight && (
+        <div aria-hidden="true" className="grid max-w-[34rem] text-center">
+          {slides.map((slide, index) => (
+            <span
+              key={slide.image.src}
+              className={cn(
+                "ease-emphasized text-label text-surface-muted text-balance transition-opacity [grid-area:1/1]",
+                index === active
+                  ? "duration-500 motion-safe:delay-200"
+                  : "opacity-0 duration-(--duration-press)",
+              )}
+            >
+              {slide.caption}
+            </span>
+          ))}
+        </div>
+      )}
+
       <div
         ref={scroller}
         role="region"
@@ -73,20 +127,34 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
         className="full-bleed relative snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto px-[calc((100cqw-min(88cqw,60rem))/2)] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-5">
-          {slides.map((slide) => (
+          {slides.map((slide, index) => (
             <li
               key={slide.image.src}
               className="w-[min(88cqw,60rem)] shrink-0 snap-center"
             >
-              <figure className="bg-surface-control rounded-card pt-panel flex h-full flex-col items-center gap-6 px-6 pb-8 text-center md:px-12">
-                <figcaption className="flex max-w-[34rem] flex-col gap-2">
+              {/* The figure is what fades and shrinks, never the li: scroll snapping
+                  measures the li, and moving it would pull the scroll around mid-way.
+                  The 5% slide gives back what shrinking takes, so the room beside the
+                  middle screen stays. */}
+              <figure
+                className={cn(
+                  "flex h-full flex-col items-center gap-6 px-6 text-center md:px-12",
+                  look.figure,
+                  spotlight && index !== active && "scale-90 opacity-40",
+                  spotlight && index < active && "translate-x-[5%]",
+                  spotlight && index > active && "-translate-x-[5%]",
+                )}
+              >
+                <figcaption
+                  className={spotlight ? "sr-only" : "flex max-w-[34rem] flex-col gap-2"}
+                >
                   <ScreenCaption title={slide.title} caption={slide.caption} />
                 </figcaption>
                 <Image
                   src={slide.image}
                   alt={slide.alt}
-                  sizes="(min-width: 960px) 840px, 88vw"
-                  className="mt-auto h-auto w-full max-w-[46rem]"
+                  sizes={`(min-width: 960px) ${spotlight ? 864 : 840}px, 88vw`}
+                  className={cn("mt-auto h-auto w-full", look.image)}
                 />
               </figure>
             </li>
@@ -94,7 +162,7 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
         </ul>
       </div>
 
-      <div className="bg-surface-control rounded-pill flex items-center gap-2 px-4 py-3">
+      <div className={cn("rounded-pill flex items-center px-3", look.dots)}>
         {slides.map((slide, index) => (
           <button
             key={slide.image.src}
@@ -102,12 +170,15 @@ export function ScreenCarousel({ slides }: { slides: readonly Slide[] }) {
             aria-label={`Show screen ${index + 1} of ${slides.length}`}
             aria-current={index === active}
             onClick={() => show(index)}
-            className="cursor-pointer p-1"
+            // The padding is the click area: the whole height of the pill, and
+            // up to the next dot on each side.
+            className="cursor-pointer px-2 py-4"
           >
             <span
               className={cn(
-                "rounded-pill ease-snappy block h-2 transition-[width,background-color] duration-(--duration-hover)",
-                index === active ? "bg-ink w-6" : "bg-ink-muted/40 w-2",
+                "rounded-pill block h-2 transition-[width,background-color]",
+                look.dot,
+                index === active ? cn("w-6", look.dotOn) : cn("w-2", look.dotOff),
               )}
             />
           </button>
