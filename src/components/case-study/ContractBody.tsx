@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import {
   BigStats,
   Chapter,
@@ -14,8 +13,6 @@ import {
   WideImage,
 } from "./story";
 import type { CaseStudyBody } from "@/content/case-studies/contract-template-management";
-import { cn } from "@/lib/cn";
-import { sectionDelay, sectionEnter } from "@/lib/enter";
 import { PrototypeFrame } from "./PrototypeFrame";
 import { ScreenCarousel } from "./ScreenCarousel";
 
@@ -45,14 +42,15 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           eyebrow={problem.eyebrow}
           title={problem.title}
           text={problem.text}
-          aside={problem.processes.map((item) => (
-            <div key={item.title} className="flex flex-col gap-2">
-              <h3 className="text-block text-ink">{item.title}</h3>
-              <p className="text-body text-ink-muted text-pretty">{item.body}</p>
-            </div>
-          ))}
           align="start"
-          media={<MediaImage image={problem.image} alt={problem.alt} />}
+          // On a phone the diagram keeps a readable size and scrolls sideways.
+          media={
+            <div className="max-md:overflow-x-auto">
+              <div className="max-md:w-[56rem]">
+                <MediaImage image={problem.image} alt={problem.alt} />
+              </div>
+            </div>
+          }
         >
           <Group title={problem.painPoints.title}>
             <Points items={problem.painPoints.topics} columns={3} level="h4" />
@@ -129,35 +127,20 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           }
         />
 
-        {/* The payoff: the title on its own line and each result in a card, in large type. */}
-        <section
-          aria-labelledby="impact-title"
-          className={cn("flex flex-col gap-10", sectionEnter)}
-          style={sectionDelay(4)}
-        >
-          <h2 id="impact-title" className="text-statement text-ink">
-            {impact.title}
-          </h2>
-          <ul className="gap-x-column grid gap-y-6 md:grid-cols-3">
-            {impact.results.map((item) => (
-              <li
-                key={item.title}
-                className="bg-surface-control rounded-card flex flex-col gap-4 p-8"
-              >
-                <h3 className="text-section text-ink text-pretty">
-                  {/* A hyphenated word stays in one piece. */}
-                  {item.title.split(" ").map((word, index) => (
-                    <Fragment key={index}>
-                      {index > 0 && " "}
-                      <span className="whitespace-nowrap">{word}</span>
-                    </Fragment>
-                  ))}
-                </h3>
-                <p className="text-lead text-ink-muted text-pretty">{item.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {/* The close, headed like the Loft one. */}
+        <Chapter
+          id="impact"
+          step={4}
+          eyebrow={impact.eyebrow}
+          title={impact.title}
+          text={impact.text}
+          align="start"
+          media={
+            <Group title={impact.resultsTitle}>
+              <Points items={impact.results} columns={3} level="h4" />
+            </Group>
+          }
+        />
 
         <StoryFiles step={5} title={files.title} links={files.links} ruled />
       </StoryColumn>

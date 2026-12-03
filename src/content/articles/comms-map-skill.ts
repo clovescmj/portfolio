@@ -17,7 +17,7 @@ export const commsMapSkill: ArticleContent = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Early on, I was on Comms System, the team responsible for this system, and we had a plan to give the rest of the company real visibility. The first tool we shipped let people browse templates by channel. The second was a journey-level view showing what fires for whom, in what sequence, and with what fallback. It got deprioritized as other work took over, and I moved to a different team before it shipped.",
+          text: "Early on, I was on Comms System, the team responsible for this system, and we had a plan to give the rest of the company real visibility. The first tool we shipped let people browse templates by channel. The second was a journey-level view showing what fires for whom, in what sequence, and with what fallback. Other work took priority, and I moved to a different team before it shipped.",
         },
         {
           kind: "paragraph",
@@ -30,7 +30,7 @@ export const commsMapSkill: ArticleContent = {
       blocks: [
         {
           kind: "paragraph",
-          text: "By then AI coding tools were available and encouraged across the company, so I built a skill that pulls from real, correlated data. Given a specific property, proposal, contract, and user, it queries the rules and dispatch service directly and returns only the communications tied to that exact case. The output is an interactive page with a visual timeline. Each communication shows up as a card with its template context, channel, send time, and a link to the actual template used.",
+          text: "By then the company offered AI coding tools and encouraged everyone to use them, so I built a skill that pulls from real, correlated data. Given a specific property, proposal, contract, and user, it queries the rules and dispatch service directly and returns only the communications tied to that exact case. The output is an interactive page with a visual timeline. Each communication shows up as a card with its template context, channel, send time, and a link to the actual template used.",
         },
         {
           kind: "paragraph",

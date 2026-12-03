@@ -16,7 +16,7 @@ export const thirdPartyClaims = {
   problem: {
     title: "Problem",
     columns: [
-      "It was already possible for a Youse customer to file a claim in the app, but not for the third party, the other driver involved in the accident. To formalize their side of it, a third party had no option but to call Youse's support line and go through the whole process over the phone.",
+      "Youse customers could already file a claim in the app, but the third party, the other driver involved in the accident, couldn’t. To formalize their side of it, a third party had no option but to call Youse's support line and go through the whole process over the phone.",
       "That call volume was a growing source of support tickets and operational cost, at odds with Youse's core strategy of being a digital-first insurer.",
     ],
   },
@@ -70,7 +70,7 @@ export const thirdPartyClaims = {
     title: "Strategy & Goals",
     columns: [
       "Let customers report a third-party accident in the app, and give third parties a web-based experience to file the claim.",
-      "The existing third-party claim experience was far from what Youse desired to offer to its customers and other people involved. We wanted to make it easier and offer a digital self-service experience. It was already possible to file a claim using the app, but not yet for the third-party coverage.",
+      "The existing third-party claim experience was far from what Youse desired to offer to its customers and other people involved. We wanted to make it easier and offer a digital self-service experience. Customers could already file a claim in the app, but not yet for third-party coverage.",
     ],
   },
   solution: {
@@ -149,7 +149,7 @@ export const thirdPartyClaims = {
       steps: [
         {
           title: "Step 1: Driver and car information",
-          body: "It wasn't clear to the users, the third parties, whether the information requested was about them or about the insured person.",
+          body: "Users, the third parties, couldn't tell whether we were asking about them or about the insured person.",
         },
         {
           title: "Step 2: Date and address",
@@ -157,7 +157,7 @@ export const thirdPartyClaims = {
         },
         {
           title: "Success screen: Claim filed",
-          body: "It wasn't clear to users what would happen next. Most said they'd still call support to find out, and some took a screenshot of the confirmation just to keep a record.",
+          body: "Users didn't know what would happen next. Most said they'd still call support to find out, and some took a screenshot of the confirmation just to keep a record.",
         },
       ],
     },
@@ -165,7 +165,7 @@ export const thirdPartyClaims = {
   impact: {
     title: "Impact",
     headline:
-      "Within the first four weeks after launch, 40% of third-party claims were filed through the new digital self-service journey instead of by phone.",
+      "Within the first four weeks after launch, 40% of third-party claims came in through the new digital self-service journey instead of by phone.",
     body: "Support ticket volume and operational cost for third-party claims dropped as a direct result of removing the phone call requirement, though we didn't track those two as a hard percentage.",
     stats: [
       {

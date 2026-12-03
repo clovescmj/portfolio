@@ -34,7 +34,7 @@ export const about = {
         value: "40%",
         label: "Claims filed online",
         company: "Youse Seguros",
-        body: "I led the discovery and design of a new third-party claim filing experience. Within the first month, 40% of third-party claims were filed through the new digital self-service journey, reducing support ticket volume and operational cost that used to come from every claim requiring a phone call.",
+        body: "I led the discovery and design of a new third-party claim filing experience. Within the first month, 40% of third-party claims came in through the new digital self-service journey, reducing support ticket volume and operational cost that used to come from every claim requiring a phone call.",
       },
     ],
   },

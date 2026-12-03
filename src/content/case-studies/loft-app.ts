@@ -48,7 +48,7 @@ export const loftApp = {
   problem: {
     eyebrow: "The problem",
     title: "Why mobile wasn’t working",
-    text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. Most visits came from its mobile website, which did much worse than desktop. A team was formed to build an app with a more personalized search, to raise lead-to-schedule (L2S) conversion and win market share.",
+    text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. Most visits came from its mobile website, which did much worse than desktop. Loft put together a team to build an app with a more personalized search, to raise lead-to-schedule (L2S) conversion and win market share.",
     stats: [
       { value: "84%", label: "Total visits", caption: "From the mobile site" },
       { value: "82%", label: "Bounce rate", caption: "66% on Desktop" },
