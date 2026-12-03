@@ -1,8 +1,6 @@
 import Image from "next/image";
-import { SiteLink } from "@/components/ui/SiteLink";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
 import { about } from "@/content/about";
-import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
 
@@ -11,9 +9,6 @@ const sectionTitle = "text-section text-ink";
 const subsectionTitle = "text-subsection text-ink"; // the case's h3
 const itemTitle = "text-block text-ink";
 const copy = "text-body text-ink text-pretty";
-const contactLinks = ["Contact", "LinkedIn", "Resumé"].flatMap((label) =>
-  site.links.filter((link) => link.label === label),
-);
 
 /**
  * The introduction, under the hero's description: what Clóves does, titled like the
@@ -93,8 +88,10 @@ export function AboutContent() {
             ))}
           </ul>
         </section>
-        <figure className="relative isolate flex flex-col gap-3 md:col-span-3 md:col-start-4">
-          <blockquote className="text-statement text-ink text-balance md:w-full md:max-w-[33.125rem] md:self-end md:text-right">
+        {/* Stacked on phones, it stands apart: 80 on each side (the grid's 32 above and the
+            page's 48 below, plus these). */}
+        <figure className="relative isolate flex flex-col gap-3 max-md:mt-12 max-md:mb-8 md:col-span-3 md:col-start-4">
+          <blockquote className="text-statement max-md:text-title text-ink text-balance md:w-full md:max-w-[33.125rem] md:self-end md:text-right">
             <p>
               {/* The mark hangs on the first word, behind it, wherever the lines break. */}
               <span className="relative">
@@ -124,8 +121,11 @@ export function AboutContent() {
         <h2 id="about-recommendations" className={sectionTitle}>
           {recommendations.title}
         </h2>
-        {/* A grid of eight, two each; on narrow screens they scroll sideways. */}
-        <ul className="gap-column flex snap-x overflow-x-auto pb-1 md:grid md:grid-cols-8">
+        {/* A grid of eight, two each. On narrow screens they scroll sideways, edge to edge,
+            and settle one at a time on the page's margin. The empty room after the last one
+            (`after`, with the padding and the gap: a quarter plus the margin) lets it get
+            there too. */}
+        <ul className="gap-column max-md:-mx-gutter max-md:px-gutter max-md:scroll-px-gutter flex snap-x snap-mandatory overflow-x-auto pb-1 max-md:[scrollbar-width:none] max-md:after:w-[calc(25%-var(--spacing-column))] max-md:after:shrink-0 max-md:after:content-[''] md:grid md:grid-cols-8">
           {recommendations.items.map((item) => (
             <li
               key={item.name}
@@ -137,8 +137,12 @@ export function AboutContent() {
                 </blockquote>
                 <figcaption className="flex flex-col items-start">
                   <span className={itemTitle}>{item.name}</span>
-                  <span className="text-meta text-ink">{item.role}</span>
+                  {/* On phones, 14, as the links of the hero and footer. */}
+                  <span className="text-meta text-ink max-md:mb-1 max-md:text-(length:--text-button)">
+                    {item.role}
+                  </span>
                   <UnderlineLink
+                    className="max-md:text-(length:--text-button)"
                     href={item.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -192,16 +196,6 @@ export function AboutContent() {
               creates a new playlist every day.
             </p>
           </div>
-          {/* The ways to get in touch, down the right edge in columns 5–6. */}
-          <nav aria-label="Contact" className="md:col-span-2 md:col-start-5">
-            <ul className="flex flex-col items-start gap-2 md:items-end">
-              {contactLinks.map((link) => (
-                <li key={link.label}>
-                  <SiteLink link={link} size="body" />
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </section>
     </div>

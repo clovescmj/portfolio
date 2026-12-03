@@ -4,18 +4,22 @@ import { animate } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import {
+  isPhone,
   OVERLAY_CLOSE_DURATION,
   OVERLAY_EASE,
   OVERLAY_OPEN_DURATION,
+  PHONE_CARD_SPRING,
   prefersReducedMotion,
   REWOUND_CLOSE_DURATION,
 } from "@/lib/motion";
+import { cn } from "@/lib/cn";
 import { projectOpening } from "@/lib/open-project";
 import { anchorSelector, cardSelector, cssVar } from "./contract";
 import { frameAt, measureGeometry, type Geometry } from "./geometry";
 import { OverlayProvider } from "./OverlayContext";
 import { hideAll, paintFrame, placeCopy, type OverlayParts } from "./paint";
 import { rewind } from "./rewind";
+import { placeScrim, scrimClass } from "./scrim";
 import { useModalBehavior } from "./useModalBehavior";
 
 /**
@@ -27,6 +31,9 @@ import { useModalBehavior } from "./useModalBehavior";
  * its natural position. So growing the frame reveals content that was already
  * there, instead of fading it in. Nothing extra is rendered on the home: this
  * only mounts when a project is opened.
+ *
+ * On phones it moves as an App Store card does, with its own spring: the card shrinks
+ * under the finger (ProjectCardLink) and grows from that size into the page.
  *
  * This component owns the lifecycle (open, close, hand-over to the card). The
  * maths is in `geometry.ts`, the DOM writes in `paint.ts`, the modal behaviour
@@ -57,9 +64,10 @@ export function ProjectOverlay({
 
   const paint = useCallback((progress: number) => {
     if (!parts.current) return;
+    // The same height `measure` and the clip use (see paint.ts).
     const view = {
       width: document.documentElement.clientWidth,
-      height: document.documentElement.clientHeight,
+      height: parts.current.layer.offsetHeight,
     };
     paintFrame(frameAt(progress, geometry.current, view), parts.current);
   }, []);
@@ -68,7 +76,7 @@ export function ProjectOverlay({
   const measure = useCallback(() => {
     const el = content.current;
     const card = hiddenCard.current;
-    const measured = el && card && measureGeometry(card, el);
+    const measured = el && card && measureGeometry(card, el, layer.current?.offsetHeight);
     geometry.current = measured ? measured.geometry : null;
     if (el && measured) {
       el.style.setProperty(cssVar.cardOffset, `${measured.anchor.offset}px`);
@@ -104,6 +112,8 @@ export function ProjectOverlay({
         ? clicked
         : document.querySelector<HTMLElement>(cardSelector(slug));
 
+    placeScrim(scrim.current);
+
     // Start from the untouched layout: in dev, React runs this effect twice and
     // the second run would otherwise measure the page while still shifted.
     geometry.current = null;
@@ -127,15 +137,21 @@ export function ProjectOverlay({
       g && !prefersReducedMotion()
         ? (paint(0),
           animate(0, 1, {
-            duration: OVERLAY_OPEN_DURATION,
-            ease: OVERLAY_EASE,
+            ...(isPhone()
+              ? PHONE_CARD_SPRING
+              : { duration: OVERLAY_OPEN_DURATION, ease: OVERLAY_EASE }),
             onUpdate: paint,
           }))
         : null;
 
     return () => {
       controls?.stop();
-      if (hiddenCard.current) hiddenCard.current.style.visibility = "";
+      const card = hiddenCard.current;
+      if (card) {
+        card.style.visibility = card.style.scale = card.style.transition = "";
+        // Out of its pressed size, also when the page was left by the browser's Back.
+        projectOpening.release(card);
+      }
       bleedEl.replaceChildren();
       parts.current = null;
     };
@@ -153,9 +169,22 @@ export function ProjectOverlay({
       (await rewind(el, content.current, ...(bleed.current ? [bleed.current] : [])));
     const duration = rewound ? REWOUND_CLOSE_DURATION : OVERLAY_CLOSE_DURATION;
 
+    // A card pressed on a phone has stayed small under the page: it goes back to its
+    // size unseen, before being measured.
+    const card = hiddenCard.current;
+    if (card && isPhone()) {
+      card.style.transition = "none";
+      card.style.scale = "1";
+      projectOpening.release(card);
+    }
+
+    placeScrim(scrim.current);
     const g = measure();
     if (g && parts.current && !prefersReducedMotion()) {
-      await animate(1, 0, { duration, ease: OVERLAY_EASE, onUpdate: paint });
+      await animate(1, 0, {
+        ...(isPhone() ? PHONE_CARD_SPRING : { duration, ease: OVERLAY_EASE }),
+        onUpdate: paint,
+      });
 
       // Hand over to the real card with no crossfade (a fade draws the laptop twice and
       // flashes). The copy was moved by transforms, which the compositor resamples; set
@@ -178,7 +207,7 @@ export function ProjectOverlay({
         ref={scrim}
         aria-hidden
         onClick={() => void close()}
-        className="z-scrim bg-scrim fixed inset-0 opacity-0"
+        className={cn("z-scrim", scrimClass)}
       />
       <div
         ref={shadow}
@@ -191,7 +220,7 @@ export function ProjectOverlay({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="z-overlay bg-surface fixed inset-0 overflow-y-auto overscroll-contain outline-none [--enter-wait:var(--delay-overlay-enter)]"
+        className="z-overlay bg-surface fixed inset-0 overflow-y-auto overscroll-contain outline-none max-md:[--animate-section:none] md:[--enter-wait:var(--delay-overlay-enter)]"
       >
         <div ref={content}>{children}</div>
       </div>

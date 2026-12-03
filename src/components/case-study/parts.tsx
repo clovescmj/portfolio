@@ -78,17 +78,24 @@ export function TitledBlock({
   );
 }
 
-/** A wide diagram: it scrolls sideways on small screens to stay readable. */
+/**
+ * A wide diagram: it scrolls sideways on small screens to stay readable. There it runs to
+ * the screen's edges, starting in line with the text and keeping that margin only at its
+ * ends. (Needs a `@container` around the page's body, for `full-bleed`.)
+ */
 export function Diagram({ image, alt }: { image: StaticImageData; alt: string }) {
   return (
-    <div className="overflow-x-auto">
-      <Image
-        src={image}
-        alt={alt}
-        // Never narrower than 56rem (896), so a phone must not be sent a phone-wide file.
-        sizes="(min-width: 1440px) 1312px, (min-width: 896px) 100vw, 896px"
-        className="h-auto w-full min-w-[56rem]"
-      />
+    <div className="max-lg:full-bleed overflow-x-auto">
+      {/* The margins sit inside the scrolling box, so the one at the end is kept. */}
+      <div className="max-lg:px-gutter max-lg:w-max max-lg:min-w-full">
+        <Image
+          src={image}
+          alt={alt}
+          // Never narrower than 56rem (896), so a phone must not be sent a phone-wide file.
+          sizes="(min-width: 1440px) 1312px, (min-width: 896px) 100vw, 896px"
+          className="h-auto w-full min-w-[56rem] max-lg:w-[56rem] max-lg:min-w-full"
+        />
+      </div>
     </div>
   );
 }

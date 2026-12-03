@@ -17,12 +17,16 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 export default function RootLayout({
   children,
   modal,
+  sheet,
 }: {
   children: React.ReactNode;
   modal: React.ReactNode;
+  sheet: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={sans.variable}>
+    // Chrome on iPhone adds an attribute of its own to <html> before React loads. This
+    // silences that mismatch, on this element's attributes only.
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <a
           href="#main"
@@ -33,6 +37,8 @@ export default function RootLayout({
         <EntranceLatch />
         {children}
         {modal}
+        {/* After `modal`, so About opens on top of a project. */}
+        {sheet}
         {/* Visit counts (Umami). Only on the real domain: dev and preview addresses
             stay out of the numbers. */}
         <Script

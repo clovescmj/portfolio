@@ -20,6 +20,13 @@ const g: Geometry = {
 };
 
 describe("frameAt", () => {
+  it("starts as small as a pressed card, contents included", () => {
+    const f = frameAt(0, { ...g, press: { scale: 0.5, x: 100, y: 200 } }, view);
+    // The card's title shift (56, 40), halved about (100, 200).
+    expect(f.content).toEqual({ x: 78, y: 120, scale: 0.5 });
+    expect(f.cover.scale).toBeCloseTo(0.45);
+  });
+
   it("grows a card without a cover like any other", () => {
     const f = frameAt(0, { ...g, cover: null }, view);
     expect(f.clip).toMatchObject({ x: 64, y: 300, width: 1312, height: 434 });

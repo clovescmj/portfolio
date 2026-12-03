@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 export const underlineLink = (size: "meta" | "body" = "meta") =>
   cn(
     size === "body" ? "text-body" : "text-meta",
-    "text-ink-muted ease-snappy hover:text-ink focus-visible:text-ink decoration-surface-card-from underline decoration-from-font underline-offset-1 transition-[color,text-decoration-color] duration-(--duration-hover) [text-decoration-skip-ink:none] [text-underline-position:from-font] hover:decoration-transparent focus-visible:decoration-transparent",
+    "text-ink-muted ease-in-out hover:text-ink focus-visible:text-ink decoration-surface-card-from underline decoration-from-font underline-offset-1 transition-[color,text-decoration-color] duration-(--duration-color) [text-decoration-skip-ink:none] [text-underline-position:from-font] hover:decoration-transparent focus-visible:decoration-transparent",
   );
 
 export function UnderlineLink({

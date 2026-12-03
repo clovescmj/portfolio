@@ -11,16 +11,22 @@ import {
   paintFrame,
   type OverlayParts,
 } from "@/components/project/overlay/paint";
+import { TUNING } from "@/components/project/overlay/geometry";
 import { rewind } from "@/components/project/overlay/rewind";
+import { placeScrim, scrimClass } from "@/components/project/overlay/scrim";
 import { useModalBehavior } from "@/components/project/overlay/useModalBehavior";
 import {
+  isPhone,
   OVERLAY_CLOSE_DURATION,
   OVERLAY_EASE,
   OVERLAY_OPEN_DURATION,
+  PHONE_CARD_SPRING,
   prefersReducedMotion,
   REWOUND_CLOSE_DURATION,
 } from "@/lib/motion";
+import { cn } from "@/lib/cn";
 import { aboutFrame, measureHero, type HeroGeometry } from "./hero-frame";
+import { useSheetDrag } from "./useSheetDrag";
 
 /**
  * The About page as a frame that grows out of the home's hero.
@@ -29,7 +35,11 @@ import { aboutFrame, measureHero, type HeroGeometry } from "./hero-frame";
  * writes: the page is real and laid out at full size, and a clip-path opens from around
  * the hero to the whole window. The page's hero starts exactly over the home's, so it
  * seems to stay while its links fade and the rest of the page comes in under it. When the
- * hero is mostly out of sight (opened from the footer), the page simply fades in.
+ * hero is mostly out of sight (opened from the footer), the page simply fades in and out.
+ *
+ * On phones it is a sheet, as iOS has them: a window that slides up over the dimmed home,
+ * leaving a strip of it in sight, and that can be pulled back down (`useSheetDrag`). Inside, the close button sits where it does on a case, and
+ * the page opens more compactly (`data-sheet`, see AboutView and Hero).
  */
 export function AboutOverlay({
   title,
@@ -48,10 +58,21 @@ export function AboutOverlay({
   const parts = useRef<OverlayParts | null>(null);
   const geometry = useRef<HeroGeometry | null>(null);
   const closing = useRef(false);
+  /** Whether a project is open over the home, hiding its hero (read as About opens). */
+  const covered = useRef(false);
+  const painted = useRef(1);
 
   const paint = useCallback((progress: number) => {
     const p = parts.current;
     if (!p) return;
+    painted.current = progress;
+    // On phones: no frame, the sheet slides and the scrim comes with it.
+    if (isPhone()) {
+      p.layer.style.transform =
+        progress < 1 ? `translateY(${(1 - progress) * 100}%)` : "";
+      p.scrim.style.opacity = String(progress * TUNING.scrimOpacity);
+      return;
+    }
     const view = {
       width: document.documentElement.clientWidth,
       height: document.documentElement.clientHeight,
@@ -96,7 +117,10 @@ export function AboutOverlay({
   const measure = useCallback(() => {
     const home = document.getElementById(HERO_ID);
     const page = content.current?.querySelector<HTMLElement>(anchorSelector("hero"));
-    geometry.current = home && page ? measureHero(home, page) : null;
+    // No geometry on phones (the sheet slides, see `paint`), nor over a project: there is
+    // no hero in sight to grow from, so the page only fades.
+    geometry.current =
+      home && page && !isPhone() && !covered.current ? measureHero(home, page) : null;
   }, []);
 
   useLayoutEffect(() => {
@@ -113,6 +137,10 @@ export function AboutOverlay({
       back: page.querySelector<HTMLElement>(anchorSelector("back")),
     };
     ownParts.current = [scrim.current, shadow.current, layer.current];
+
+    placeScrim(scrim.current);
+    // Before this overlay makes the page inert itself (`useModalBehavior`).
+    covered.current = !!document.getElementById(HERO_ID)?.closest("[inert]");
 
     // Start from the untouched layout (React runs this twice in development).
     geometry.current = null;
@@ -135,8 +163,9 @@ export function AboutOverlay({
       ? null
       : (paint(0),
         animate(0, 1, {
-          duration: OVERLAY_OPEN_DURATION,
-          ease: OVERLAY_EASE,
+          ...(isPhone()
+            ? PHONE_CARD_SPRING
+            : { duration: OVERLAY_OPEN_DURATION, ease: OVERLAY_EASE }),
           onUpdate: paint,
         }));
 
@@ -156,7 +185,8 @@ export function AboutOverlay({
     // The links come back at rest.
     el?.querySelector(anchorSelector("actions"))?.removeAttribute("data-held");
     // Only a frame going back into the hero needs the page at its top. With no hero to
-    // shrink into, the page fades out from where it is.
+    // shrink into (and on phones) the page leaves from where it is.
+    placeScrim(scrim.current);
     measure();
     const rewound =
       !!geometry.current &&
@@ -170,7 +200,11 @@ export function AboutOverlay({
     if (parts.current && !prefersReducedMotion()) {
       const hero = document.getElementById(HERO_ID);
       if (hero) hero.style.visibility = geometry.current ? "hidden" : "";
-      await animate(1, 0, { duration, ease: OVERLAY_EASE, onUpdate: paint });
+      // A sheet let go part way down leaves from there.
+      await animate(isPhone() ? painted.current : 1, 0, {
+        ...(isPhone() ? PHONE_CARD_SPRING : { duration, ease: OVERLAY_EASE }),
+        onUpdate: paint,
+      });
       // Hand over to the real hero in the same frame.
       const home = document.getElementById(HERO_ID);
       if (home) home.style.visibility = "";
@@ -182,19 +216,22 @@ export function AboutOverlay({
   }, [measure, paint, router]);
 
   useModalBehavior(layer, ownParts, () => void close());
+  const dismiss = useCallback(() => void close(), [close]);
+  useSheetDrag(layer, { paint, progress: painted, closing, onDismiss: dismiss });
 
   return (
     <OverlayProvider value={{ close }}>
+      {/* All at the overlays' own level: coming after a project's, they cover it. */}
       <div
         ref={scrim}
         aria-hidden
         onClick={() => void close()}
-        className="z-scrim bg-scrim fixed inset-0 opacity-0"
+        className={cn("z-overlay", scrimClass)}
       />
       <div
         ref={shadow}
         aria-hidden
-        className="shadow-overlay z-overlay-shadow pointer-events-none fixed opacity-0"
+        className="shadow-overlay z-overlay pointer-events-none fixed opacity-0"
       />
       <div
         ref={layer}
@@ -202,9 +239,11 @@ export function AboutOverlay({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="z-overlay bg-surface fixed inset-0 overflow-y-auto overscroll-contain outline-none [--enter-wait:var(--delay-overlay-enter)]"
+        className="z-overlay bg-surface max-md:rounded-t-card fixed inset-0 overflow-y-auto overscroll-contain outline-none max-md:top-10 max-md:[--animate-section:none] md:[--enter-wait:var(--delay-overlay-enter)]"
       >
-        <div ref={content}>{children}</div>
+        <div ref={content} data-sheet>
+          {children}
+        </div>
       </div>
     </OverlayProvider>
   );

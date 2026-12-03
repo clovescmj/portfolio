@@ -67,8 +67,10 @@ export function measureHero(home: HTMLElement, page: HTMLElement): HeroGeometry 
   const box = home.firstElementChild;
   const gutter = box ? parseFloat(getComputedStyle(box).paddingLeft) : 0;
   const content = box?.getBoundingClientRect() ?? from;
+  // On a phone the portrait sits above the hero's own box: the frame has to take it in.
+  const above = Math.min(0, was?.top ?? 0);
   const insets = {
-    top: Math.max(0, from.top - ROOM),
+    top: Math.max(0, from.top + above - ROOM),
     left: Math.max(0, content.left + gutter - ROOM),
     right: Math.max(0, width - content.right + gutter - ROOM),
     bottom: Math.max(0, height - from.bottom - ROOM),

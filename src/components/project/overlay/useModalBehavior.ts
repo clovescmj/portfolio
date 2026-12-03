@@ -6,7 +6,7 @@ import { useEffect, type RefObject } from "react";
  * What makes the overlay a real modal, independent of how it animates:
  *  - the page behind stops scrolling,
  *  - focus moves in, and can't reach the page behind (it is made `inert`),
- *  - Escape closes it,
+ *  - Escape closes it (only the one on top),
  *  - on the way out, focus goes back to whatever opened it.
  */
 export function useModalBehavior(
@@ -44,9 +44,10 @@ export function useModalBehavior(
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      // Under another overlay (it makes this one inert), the key is that one's.
+      if (event.key === "Escape" && !dialog.current?.inert) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [dialog, onClose]);
 }

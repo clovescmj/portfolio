@@ -20,7 +20,10 @@ export function ProjectView({ project, back }: { project: Project; back: ReactNo
   const body = <CaseBody body={project.body} />;
 
   return (
-    <article className="bg-surface relative min-h-dvh overflow-x-clip">
+    <article // While a phone's card grows the page sits to the right of the card's edge, and
+      // clipping it would leave a white strip there.
+      className="bg-surface relative min-h-dvh overflow-x-clip max-md:in-data-growing:overflow-x-visible"
+    >
       <div className="gap-hero-gap flex flex-col">
         <FloatingBack
           fold={

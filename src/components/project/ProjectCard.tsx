@@ -33,7 +33,8 @@ export function ProjectCard({
   const id = `project-${project.slug}`;
   const textOnly = !project.cover;
   return (
-    <article className={cn("@container", textOnly && "h-full")}>
+    // On phones the cover pokes out of the card's top: the article keeps that room.
+    <article className={cn("@container", textOnly ? "h-full" : "max-md:pt-4")}>
       <ProjectCardLink
         href={`/work/${project.slug}`}
         slug={project.slug}
@@ -41,7 +42,9 @@ export function ProjectCard({
         aria-describedby={`${id}-summary ${id}-meta`}
         className={cn(
           "rounded-card relative isolate px-8 py-10",
-          textOnly ? "flex h-full flex-col lg:p-14" : "block @3xl:p-14",
+          textOnly
+            ? "flex h-full flex-col lg:p-14"
+            : "block max-md:flex max-md:flex-col @3xl:p-14",
         )}
       >
         <ProjectCardSurface />

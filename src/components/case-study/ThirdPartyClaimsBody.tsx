@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import quoteMark from "@/assets/images/about/quote.svg";
 import { Container } from "@/components/ui/Container";
@@ -29,6 +30,8 @@ import { ScreenCaption } from "./ScreenCaption";
  * Cuts the prototype's frame to the foot of the laptop it draws. Figma paints the frame's
  * backdrop in the band's grey, which would show as a box where the base spills past the
  * band. Measured on the embed, which scales as one piece, so percentages hold at any width.
+ * Touch devices don't get it: there the embed draws the screen alone, without the laptop,
+ * so nothing is cut and nothing spills out of the band.
  */
 const LAPTOP_OUTLINE =
   "polygon(0 0, 100% 0, 100% 94%, 99.6% 95.4%, 98.9% 96.3%, 97.8% 96.8%, 94.6% 96.8%, 94% 97.8%, 88.7% 97.8%, 88.1% 96.8%, 11.9% 96.8%, 11.3% 97.8%, 6% 97.8%, 5.4% 96.8%, 2.2% 96.8%, 1.1% 96.3%, 0.4% 95.4%, 0 94%)";
@@ -114,23 +117,25 @@ export function ThirdPartyClaimsBody({ content }: { content: Content }) {
               band from edge to edge. The band stops partway down the laptop's base, which
               spills into the page below it (3.5% of the laptop's width, pulled up inside the
               band and given back under it). */}
-          <div className="pb-[calc(min(100%,64rem)*0.035)]">
-            <div className="bg-surface-control full-bleed pt-panel">
+          <div className="pointer-fine:pb-[calc(min(100%,64rem)*0.035)]">
+            <div className="bg-surface-control full-bleed pt-panel pointer-coarse:pb-panel">
               <Container className="flex flex-col items-center gap-6">
                 <h3 className="flex max-w-[34rem] flex-col gap-2 text-center">
                   <ScreenCaption title={prototype.title} caption={prototype.caption} />
                 </h3>
                 <div className="w-full max-w-[64rem]">
-                  <div className="relative -mb-[3.5%] aspect-[584/372] w-full">
+                  <div className="relative aspect-[584/372] w-full pointer-fine:-mb-[3.5%]">
                     <p className="text-meta text-ink-muted absolute inset-0 flex items-center justify-center">
                       Loading prototype
                     </p>
                     <iframe
+                      // Chrome on iOS writes its own attribute on iframes before React loads.
+                      suppressHydrationWarning
                       src={prototype.src}
                       title={prototype.frameTitle}
                       loading="lazy"
-                      className="relative h-full w-full border-0"
-                      style={{ clipPath: LAPTOP_OUTLINE }}
+                      className="relative h-full w-full border-0 pointer-fine:[clip-path:var(--outline)]"
+                      style={{ "--outline": LAPTOP_OUTLINE } as CSSProperties}
                     />
                   </div>
                 </div>

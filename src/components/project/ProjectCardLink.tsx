@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { projectOpening, useIsResting } from "@/lib/open-project";
 
+const press =
+  "ease-snappy motion-safe:max-md:transition-[scale] motion-safe:max-md:duration-(--duration-press) motion-safe:max-md:data-[pressed]:scale-[0.97] motion-safe:max-md:data-[opening]:scale-[0.97]";
+
+const unpress = (card: HTMLElement, after: number) =>
+  window.setTimeout(() => delete card.dataset.pressed, after);
+
 type ProjectCardLinkProps = {
   href: string;
   /** Lets the project overlay find this card to grow out of it. */
@@ -23,6 +29,11 @@ type ProjectCardLinkProps = {
  * at that moment and settles to the rest size). It stays at rest until the pointer
  * leaves, so it doesn't spring back to its hover size under the opening page.
  * `scroll={false}` keeps the home where it is.
+ *
+ * On phones the whole card shrinks a little under the finger, and stays small after the
+ * click until the overlay grows the page out of it, so it never bounces back first. The
+ * press is `data-pressed`, not `:active`: Safari drops `:active` before the click comes,
+ * and the card would jump to full size for a moment.
  */
 export function ProjectCardLink({ slug, className, ...props }: ProjectCardLinkProps) {
   // The element itself (a callback ref in state, so the card re-renders once it is mounted).
@@ -48,7 +59,16 @@ export function ProjectCardLink({ slug, className, ...props }: ProjectCardLinkPr
       scroll={false}
       onClick={onClick}
       onMouseLeave={(event) => projectOpening.release(event.currentTarget)}
-      className={`group ${className ?? ""}`}
+      onPointerDown={(event) => {
+        if (event.pointerType === "mouse") return;
+        projectOpening.release(event.currentTarget);
+        event.currentTarget.dataset.pressed = "";
+      }}
+      // The finger is up: leave time for the click, which takes over (`data-opening`).
+      onPointerUp={(event) => unpress(event.currentTarget, 150)}
+      // The touch turned into a scroll.
+      onPointerCancel={(event) => unpress(event.currentTarget, 0)}
+      className={`group ${press} ${className ?? ""}`}
     />
   );
 }

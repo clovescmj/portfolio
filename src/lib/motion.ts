@@ -16,3 +16,19 @@ export const REWOUND_CLOSE_DURATION = 0.8;
 
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Phones: below Tailwind's `md`. */
+export const isPhone = () => window.matchMedia("(width < 48rem)").matches;
+
+/**
+ * On phones a card expands as in the App Store, and About comes up as a sheet (both timed
+ * from recordings of iOS): a spring with no bounce, there in about 0.3s both ways.
+ */
+export const PHONE_CARD_SPRING = {
+  type: "spring",
+  visualDuration: 0.3,
+  bounce: 0,
+  // Done once within 1%: the unseen tail would only hold the screen.
+  restDelta: 0.01,
+  restSpeed: 0.1,
+} as const;

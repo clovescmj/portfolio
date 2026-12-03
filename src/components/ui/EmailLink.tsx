@@ -11,7 +11,7 @@ import { UnderlineLink } from "./UnderlineLink";
  */
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
-export function EmailLink({ label, size }: { label: string; size?: "meta" | "body" }) {
+export function EmailLink({ label }: { label: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -19,9 +19,5 @@ export function EmailLink({ label, size }: { label: string; size?: "meta" | "bod
   }, []);
 
   if (!EMAIL) return null;
-  return (
-    <UnderlineLink ref={ref} size={size}>
-      {label}
-    </UnderlineLink>
-  );
+  return <UnderlineLink ref={ref}>{label}</UnderlineLink>;
 }

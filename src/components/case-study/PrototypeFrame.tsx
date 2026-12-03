@@ -92,6 +92,8 @@ export function PrototypeFrame({
   return (
     <>
       <iframe
+        // Chrome on iOS writes its own attribute on iframes before React loads.
+        suppressHydrationWarning
         ref={frame}
         src={src}
         title={title}

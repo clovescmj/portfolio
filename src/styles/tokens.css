@@ -14,8 +14,8 @@
 
 @theme {
   /* ── Color: text ─────────────────────────────────────────────── */
-  --color-ink: #212121; /* the black: headings, primary text, hover fills */
-  --color-ink-muted: #5f5f5f; /* the grey: lead paragraph, meta lines, underlined links */
+  --color-ink: #212121; /* the black: headings, primary text, hover fills, the pill button */
+  --color-ink-muted: #5f5f5f; /* the grey: lead paragraph, meta lines, underlined links, the pill button on hover */
 
   /* ── Color: surfaces ─────────────────────────────────────────── */
   --color-surface: #ffffff;
@@ -24,7 +24,7 @@
   --color-surface-card-to: #f7f7f7; /* project card gradient end, hero gradient middle */
   --color-line: rgb(0 0 0 / 0.12); /* hairline dividers in long-form pages */
   --color-scrim: #000000; /* what an overlay lays over the page (its opacity is animated) */
-  --color-surface-control: #f5f5f5; /* buttons (pill and round) and the grey boxes of a case */
+  --color-surface-control: #f5f5f5; /* round buttons and the grey boxes of a case */
   --color-surface-muted: rgb(255 255 255 / 0.7); /* secondary text on an ink surface */
 
   /* ── Typography ──────────────────────────────────────────────── */
@@ -108,15 +108,15 @@
      width keeps it small. */
   --spacing-section: clamp(4rem, min(18svh, 3rem + 14vw), 12rem);
   --spacing-page-top: clamp(4rem, 0.5rem + 9vw, 8.5rem); /* 136 above the hero */
-  --spacing-hero-gap: clamp(
-    4rem,
-    0.6rem + 8.5vw,
-    8rem
-  ); /* 128 between the project hero and its content */
+  /* Between the project hero and its content: up to 128; 24 on phones, where the hero's own
+     foot is 24 too, so the first section starts 48 under it, like the others. */
+  --spacing-hero-gap: clamp(1.5rem, min(-2rem + 13.9vw, 0.6rem + 8.5vw), 8rem);
   --spacing-title-gap: 3rem; /* 48 under "Selected work" */
   --spacing-card-gap: clamp(5rem, 8.5vw, 8rem); /* up to 128 between the project cards */
-  --spacing-between-sections: 4.5rem; /* 72 between the sections of About and a case */
-  --spacing-between-subsections: 4rem; /* 64 between the blocks inside a case section */
+  /* Between the sections of About and a case: 48 on phones → 72 from 768px up. */
+  --spacing-between-sections: clamp(3rem, 1.35rem + 6.55vw, 4.5rem);
+  /* Between the blocks inside a case section: 40 on phones → 64 from 768px up. */
+  --spacing-between-subsections: clamp(2.5rem, 0.85rem + 6.55vw, 4rem);
   --spacing-heading-gap: 2rem; /* 32 under a section title that has its own line */
   --spacing-figure-gap: 2.5rem; /* 40 between a case's text and its diagram or columns */
   --spacing-panel: 2.5rem; /* 40 at the top of a screen card or an edge-to-edge band (and under it, in the Loft vision) */
@@ -139,12 +139,9 @@
      own constants next to the code (the overlays). */
   --duration-press: 200ms; /* a press returning to rest, quick colour changes */
   --duration-hover: 300ms; /* hover feedback in and out */
-  --duration-roll: 350ms; /* label roll on buttons */
+  --duration-color: 400ms; /* hover colour change of the pill button and underlined links */
   --duration-slide: 400ms; /* a bar sliding in or out of the screen */
   --delay-overlay-enter: 350ms; /* sections wait for an overlay to open before they come in */
-
-  /* Label roll on buttons: an even, symmetric ease-in-out (the curve of Motion's rolling-text button). */
-  --ease-roll: cubic-bezier(0.338, 0.015, 0.395, 0.959);
 
   /* Page-load entrance: content rises a little and fades in. Applied with `motion-safe:animate-enter`
      and staggered with `enterDelay(n)` (src/lib/enter.ts). `backwards` fill: nothing lingers after it ends. */
@@ -255,6 +252,9 @@
  * element that has no other animation. Used on the hero only: on a list of cards it would
  * leave the last ones faded at the end of the page. To drop the effect, remove this
  * utility and its use in Hero's <section>.
+ *
+ * Mouse only: on touch screens the hero just scrolls away. In Chrome on iPhone it showed
+ * up and then vanished, leaving its room blank.
  */
 @keyframes scroll-exit-move {
   to {
@@ -268,7 +268,7 @@
 }
 @utility scroll-fade-out {
   --scroll-exit-shift: 10rem; /* how far it has sunk by the time it is gone: the size of the move */
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     @supports (animation-timeline: view()) {
       /* Two animations on the same timeline, each with its own range, so the move and the
          fade can be tuned apart: both run to the end of the way out (130%), where the element

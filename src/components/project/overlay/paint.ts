@@ -23,7 +23,6 @@ export type OverlayParts = {
 export function paintFrame(frame: Frame, p: OverlayParts) {
   p.scrim.style.opacity = String(frame.scrimOpacity);
   const { content, copy, cover, back } = p;
-
   if (back) {
     // The back button starts just above the card's top edge, where a sliver of it
     // would peek out, so it fades in once the frame has opened up.
@@ -36,6 +35,9 @@ export function paintFrame(frame: Frame, p: OverlayParts) {
     below.style.opacity = frame.below === null ? "" : String(frame.below.opacity);
     below.style.transform = frame.below === null ? "" : `translateY(${frame.below.y}px)`;
   }
+
+  // Lets the page drop its sideways clip while it is shifted (ProjectView).
+  content.toggleAttribute("data-growing", !frame.settled);
 
   if (frame.settled) {
     // Plain layout, no transforms: a lingering transform or will-change makes the
@@ -50,15 +52,21 @@ export function paintFrame(frame: Frame, p: OverlayParts) {
   }
 
   content.style.willChange = "transform";
-  content.style.transform = `translate(${frame.content.x}px, ${frame.content.y}px)`;
+  content.style.transformOrigin = "0 0";
+  content.style.transform = `translate(${frame.content.x}px, ${frame.content.y}px) scale(${frame.content.scale ?? 1})`;
   if (copy) {
     copy.style.display = "block";
+    // The phone's covers are cut at the card's sides (ProjectCover): the copy follows.
+    copy.style.setProperty(cssVar.cardMix, String(frame.cardMix));
     copy.style.transform = `translate(${frame.cover.x}px, ${frame.cover.y}px) scale(${frame.cover.scale})`;
   }
   if (cover) cover.style.visibility = "hidden";
 
   const { x, y, width, height, radius } = frame.clip;
-  const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+  // The layer's own height: in iOS Safari it is taller than the document's client height
+  // (it reaches behind the toolbar), and the clip is measured from the layer's bottom.
+  const vw = document.documentElement.clientWidth;
+  const vh = p.layer.offsetHeight;
   p.layer.style.clipPath = `inset(${y}px ${vw - x - width}px ${vh - y - height}px ${x}px round ${radius}px)`;
 
   // The shadow is its own element, since the clip would cut one on the frame.

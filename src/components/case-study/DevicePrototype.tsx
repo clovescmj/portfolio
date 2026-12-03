@@ -31,6 +31,8 @@ export function DevicePrototype({
           className="hidden object-contain pointer-coarse:block"
         />
         <iframe
+          // Chrome on iOS writes its own attribute on iframes before React loads.
+          suppressHydrationWarning
           src={src}
           title={title}
           loading="lazy"

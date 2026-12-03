@@ -10,7 +10,12 @@ const articles = projects.filter((project) => !project.cover);
 
 export function SelectedWork() {
   return (
-    <section id={SELECTED_WORK_ID} aria-labelledby="selected-work-title">
+    // On phones the covers are wider than the page's margins (transparent at the sides).
+    <section
+      id={SELECTED_WORK_ID}
+      aria-labelledby="selected-work-title"
+      className="max-md:overflow-x-clip"
+    >
       <Container className="gap-title-gap flex flex-col">
         <h2
           id="selected-work-title"
@@ -21,7 +26,8 @@ export function SelectedWork() {
         </h2>
         {/* Cases take a row each; the articles sit two to a row, under a rule. */}
         <div className="gap-between-sections flex flex-col">
-          <ul className="gap-card-gap flex flex-col">
+          {/* On phones 64, which with each card's room for its cover makes 80. */}
+          <ul className="gap-card-gap flex flex-col max-md:gap-16">
             {cases.map((project, index) => (
               <Item key={project.slug} project={project} index={index} />
             ))}

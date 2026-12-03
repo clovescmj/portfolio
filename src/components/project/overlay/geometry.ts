@@ -41,6 +41,11 @@ export type Geometry = Insets & {
    * (`Insets` above) while it begins to grow, so the card never snaps.
    */
   from: Insets;
+  /**
+   * Set when the card is shrunk under a finger (phones): by how much, and about which
+   * point. Its contents start that small too and grow back as `from` eases to rest.
+   */
+  press?: { scale: number; x: number; y: number };
   /** Shift that puts the page's title exactly over the card's title. */
   dx: number;
   dy: number;
@@ -65,8 +70,8 @@ export type Frame = {
   /** Fully open: plain layout, nothing transformed or clipped. */
   settled: boolean;
   scrimOpacity: number;
-  /** Translation of the page content. */
-  content: { x: number; y: number };
+  /** Translation of the page content, and its scale (about the window's corner). */
+  content: { x: number; y: number; scale?: number };
   /** Transform of the laptop copy. */
   cover: { x: number; y: number; scale: number };
   /** The visible frame, in window coordinates. */
@@ -124,17 +129,34 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
   const radius = Math.min(CARD_RADIUS * (1 - straighten), width / 2, height / 2);
   const rise = smoothstep(clamp01(progress / TUNING.shadowRiseUntil));
 
+  const content: Frame["content"] = { x: g.dx * k, y: g.dy * k };
+  const laptop = g.cover
+    ? {
+        x: (g.dx + g.cover.ex) * k,
+        y: (g.dy + g.cover.ey) * k,
+        scale: 1 + (g.cover.scale - 1) * k,
+      }
+    : { x: 0, y: 0, scale: 1 };
+  if (g.press) {
+    // Shrink both about the pressed card's centre, easing out with the rest of the press.
+    const s = mix(g.press.scale, 1);
+    const { x: cx, y: cy } = g.press;
+    content.scale = s;
+    content.x = cx * (1 - s) + s * content.x;
+    content.y = cy * (1 - s) + s * content.y;
+    if (g.cover) {
+      // The laptop scales about its own corner, not the window's.
+      laptop.x = (cx - g.cover.natural.left) * (1 - s) + s * laptop.x;
+      laptop.y = (cy - g.cover.natural.top) * (1 - s) + s * laptop.y;
+      laptop.scale *= s;
+    }
+  }
+
   return {
     settled: false,
     scrimOpacity: progress * TUNING.scrimOpacity,
-    content: { x: g.dx * k, y: g.dy * k },
-    cover: g.cover
-      ? {
-          x: (g.dx + g.cover.ex) * k,
-          y: (g.dy + g.cover.ey) * k,
-          scale: 1 + (g.cover.scale - 1) * k,
-        }
-      : { x: 0, y: 0, scale: 1 },
+    content,
+    cover: laptop,
     clip: { x, y, width, height, radius },
     shadowOpacity: (1 - ramp(coverage, TUNING.shadowFade)) * rise,
     back: {
@@ -159,6 +181,8 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
 export function measureGeometry(
   card: HTMLElement,
   page: HTMLElement,
+  /** Height of the box the frame is clipped in, when it isn't the document's. */
+  viewHeight?: number,
 ): { geometry: Geometry; anchor: CardAnchor } | null {
   const find = (root: HTMLElement, name: Parameters<typeof anchorSelector>[0]) =>
     root.querySelector<HTMLElement>(anchorSelector(name));
@@ -171,25 +195,49 @@ export function measureGeometry(
   if (!surface || !cardTitle || !pageTitle) return null;
 
   const shown = surface.getBoundingClientRect();
+  // A pressed card is measured at its full size; `press` brings the shrinking back.
+  const pressed = parseFloat(getComputedStyle(card).scale) || 1;
+  let press: Geometry["press"];
+  if (pressed !== 1) {
+    const box = card.getBoundingClientRect();
+    press = {
+      scale: pressed,
+      x: box.left + box.width / 2,
+      y: box.top + box.height / 2,
+    };
+    card.style.transition = "none";
+    card.style.scale = "1";
+  }
+  const atRest = surface.getBoundingClientRect();
   // A hovered card is scaled about its centre; undo that to get its rest rectangle.
   const scale = parseFloat(getComputedStyle(surface).scale) || 1;
-  const cx = shown.left + shown.width / 2;
-  const cy = shown.top + shown.height / 2;
+  const cx = atRest.left + atRest.width / 2;
+  const cy = atRest.top + atRest.height / 2;
   const rect = {
-    left: cx - shown.width / scale / 2,
-    right: cx + shown.width / scale / 2,
-    top: cy - shown.height / scale / 2,
-    bottom: cy + shown.height / scale / 2,
-    height: shown.height / scale,
+    left: cx - atRest.width / scale / 2,
+    right: cx + atRest.width / scale / 2,
+    top: cy - atRest.height / scale / 2,
+    bottom: cy + atRest.height / scale / 2,
+    height: atRest.height / scale,
   };
   const from = cardTitle.getBoundingClientRect();
   const to = pageTitle.getBoundingClientRect();
   const dx = from.left - to.left;
   const dy = from.top - to.top;
-  const { clientWidth, clientHeight } = document.documentElement;
+  const { clientWidth } = document.documentElement;
+  const clientHeight = viewHeight ?? document.documentElement.clientHeight;
+
+  const cover = cardCover && pageCover ? pairCovers(cardCover, pageCover, dx, dy) : null;
+  if (press) {
+    card.style.scale = "";
+    // Read once so the size is back before transitions are.
+    void card.offsetWidth;
+    card.style.transition = "";
+  }
 
   return {
     geometry: {
+      press,
       from: {
         top: shown.top,
         left: shown.left,
@@ -202,7 +250,7 @@ export function measureGeometry(
       bottom: clientHeight - rect.bottom,
       dx,
       dy,
-      cover: cardCover && pageCover ? pairCovers(cardCover, pageCover, dx, dy) : null,
+      cover,
     },
     anchor: {
       offset: to.top - page.getBoundingClientRect().top - (from.top - rect.top),

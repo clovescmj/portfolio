@@ -13,10 +13,27 @@ import { cn } from "@/lib/cn";
  * is out of the tab order. The page must be `relative`: the distance is measured from its
  * top.
  *
+ * It slides in solid from past the top edge (7rem up clears the lowest of the places it
+ * stops at), and leaves the same way. On phones it takes longer, on an even curve: the
+ * snappy one covers most of the way at once, too quick to be seen on a small screen.
+ *
+ * `in-[[inert]]:*`: with another overlay on top (About over a case), the button
+ * underneath would show above the sheet, so it fades out, and back in afterwards.
+ *
  * `in-data-closing:hidden`: the overlay scrolls back to the top and animates away when it
  * closes, and the floating copy must not linger over that (see the overlays' `close`).
  */
-export function FloatingBack({ fold, back }: { fold: ReactNode; back: ReactNode }) {
+export function FloatingBack({
+  fold,
+  back,
+  top = "top-4 md:top-12",
+}: {
+  fold: ReactNode;
+  back: ReactNode;
+  /** The floating copy's distance from the top of the window: the same as `fold`'s
+      control, so it comes back where it was. The default is a project's (ProjectHeader). */
+  top?: string;
+}) {
   const reach = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -41,14 +58,19 @@ export function FloatingBack({ fold, back }: { fold: ReactNode; back: ReactNode 
         className="h-back-reveal pointer-events-none invisible absolute inset-x-0 top-0"
       />
       {fold}
-      <div className="z-floating pointer-events-none fixed inset-x-0 top-6 in-data-closing:hidden">
+      <div
+        className={cn(
+          "z-floating ease-snappy pointer-events-none fixed inset-x-0 transition-[opacity,visibility] duration-(--duration-slide) in-data-closing:hidden in-[[inert]]:invisible in-[[inert]]:opacity-0 motion-reduce:transition-none",
+          top,
+        )}
+      >
         <Container>
           <div
             data-floating-back
             className={cn(
-              "ease-snappy w-fit transition-[opacity,translate,visibility] duration-(--duration-slide) motion-reduce:transition-none",
+              "ease-snappy w-fit transition-[opacity,translate,visibility] duration-(--duration-slide) motion-reduce:transition-none max-md:duration-700 max-md:ease-in-out",
               floatingShadow,
-              shown ? "pointer-events-auto" : "invisible -translate-y-3 opacity-0",
+              shown ? "pointer-events-auto" : "invisible -translate-y-28",
             )}
           >
             {back}

@@ -19,13 +19,33 @@ import { overlayAnchor } from "./overlay/contract";
  * `@container`'s width): card 1078 / 1319, header 1078 / 1312. `my-auto` between the two
  * vertical insets splits the overflow in two. On the card the bottom inset is 48, which
  * lifts the devices 24 above that centre.
+ *
+ * On phones the cover comes first instead, above the title, on the card and on the page
+ * alike, and 25% wider than the text column. It is the same size and the same distance
+ * from the title on both, so it travels with the title when the card opens. Every cover
+ * file has 19% of its height transparent above and below the devices (15.8cqw at this
+ * width, at 3:2): the margins take that back, so the devices sit 32 above the title,
+ * and on the card poke 16 out of its top.
  */
 const area =
   "@3xl:left-[calc((3.5rem+min(var(--container-info),36cqw)+100cqw-var(--cover-width))/2)] @3xl:w-(--cover-width)";
 
+const phone =
+  "max-md:order-first max-md:mb-[calc(2rem-15.8cqw)] max-md:w-[125cqw] max-md:max-w-none max-md:shrink-0 max-md:self-center";
+
+/*
+ * The devices' soft shadow reaches past the card on phones: it is cut at the card's sides
+ * (10% of the image on each). The page's cover isn't, but the overlay's copy of it is
+ * while it is still on the card (`--card-mix`, see paint.ts).
+ */
+const cut = {
+  card: "max-md:[clip-path:inset(0_10%)]",
+  header: "max-md:[clip-path:inset(0_calc(var(--card-mix,0)*10%))]",
+} as const;
+
 const placement = {
-  card: "@3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
-  header: "@3xl:bottom-0 @3xl:[--cover-width:82.16cqw]",
+  card: "max-md:mt-[calc(-3.5rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
+  header: "max-md:mt-[calc(-1rem-15.8cqw)] @3xl:bottom-0 @3xl:[--cover-width:82.16cqw]",
 } as const;
 
 type ProjectCoverProps = {
@@ -43,6 +63,7 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
       className={cn(
         "pointer-events-none mt-8 w-full @3xl:absolute @3xl:top-0 @3xl:my-auto @3xl:h-fit @3xl:max-w-none",
         area,
+        phone,
         placement[variant],
       )}
     >
@@ -50,8 +71,8 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
         src={project.cover}
         alt={project.coverAlt ?? ""}
         priority={priority}
-        sizes="(min-width: 768px) 1100px, 100vw"
-        className="h-auto w-full"
+        sizes="(min-width: 768px) 1100px, 125vw"
+        className={cn("h-auto w-full", cut[variant])}
       />
     </div>
   );

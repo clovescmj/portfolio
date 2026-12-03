@@ -7,8 +7,9 @@ import { useSyncExternalStore } from "react";
  * - `card`: the card that was clicked. The same project can be listed more than once, so
  *   the overlay can't find "its" card by slug alone. Kept after the overlay closes so a
  *   re-run of its effect (React Strict Mode in dev) finds the same card.
- * - `resting`: the card held at its resting size, i.e. not showing its hover, from the
- *   click until the pointer leaves it (so it doesn't spring back under the opening page).
+ * - `resting`: the card held from the click until the pointer leaves it (so it doesn't
+ *   spring back under the opening page): at its resting size where it hovers, at its
+ *   pressed size on phones, where the overlay lets it go.
  *
  * Client-only state: it is only written from event handlers, and every hook reads a
  * constant on the server.

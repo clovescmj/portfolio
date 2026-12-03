@@ -14,23 +14,27 @@ import { AboutContent, AboutIntro } from "./AboutContent";
  */
 export function AboutView({ back }: { back: ReactNode }) {
   return (
-    <article className="bg-page-fade pt-page-top relative min-h-dvh overflow-x-clip">
+    <article className="bg-page-fade pt-page-top relative min-h-dvh overflow-x-clip max-md:in-data-sheet:bg-none max-md:in-data-sheet:pt-0">
       <FloatingBack
         fold={
           <>
-            <Container className="absolute inset-x-0 top-3 lg:top-12">{back}</Container>
+            <Container className="absolute inset-x-0 top-3 max-md:in-data-sheet:top-4 max-md:in-data-sheet:z-10 lg:top-12">
+              {back}
+            </Container>
             <Hero variant="page">
               <AboutIntro />
             </Hero>
           </>
         }
         back={back}
+        // As the one above, in each case. The phone's sheet starts 40 down the window.
+        top="top-3 max-md:in-data-sheet:top-14 lg:top-12"
       />
       <div {...overlayAnchor("below")} className="mt-between-sections">
         <Container>
           <AboutContent />
         </Container>
-        <Footer links={false} />
+        <Footer about={false} />
       </div>
     </article>
   );
