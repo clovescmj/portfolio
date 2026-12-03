@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { EntranceLatch } from "@/components/ui/EntranceLatch";
 import { site } from "@/content/site";
 import { sans } from "./fonts";
@@ -32,6 +33,13 @@ export default function RootLayout({
         <EntranceLatch />
         {children}
         {modal}
+        {/* Visit counts (Umami). Only on the real domain: dev and preview addresses
+            stay out of the numbers. */}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="78a29146-a745-4f41-9ed0-9c6aab5ea570"
+          data-domains="cloves.work,www.cloves.work"
+        />
       </body>
     </html>
   );
