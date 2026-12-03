@@ -49,7 +49,7 @@ const placement = {
 } as const;
 
 type ProjectCoverProps = {
-  project: Pick<Project, "slug" | "cover" | "coverAlt">;
+  project: Pick<Project, "slug" | "cover" | "coverAlt" | "coverClass">;
   variant: keyof typeof placement;
   priority?: boolean;
 };
@@ -74,7 +74,7 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
         // The cover changes hands with the overlay's copy within one frame, both ways.
         decoding="sync"
         sizes="(min-width: 768px) 1100px, 125vw"
-        className={cn("h-auto w-full", cut[variant])}
+        className={cn("h-auto w-full", cut[variant], project.coverClass)}
       />
     </div>
   );

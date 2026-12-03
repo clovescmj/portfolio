@@ -3,7 +3,7 @@ import { careerDevelopmentPlan } from "./articles/career-development-plan";
 import { commsMapSkill } from "./articles/comms-map-skill";
 import type { ArticleContent } from "./articles/types";
 import contractTemplatesCover from "@/assets/images/cover-contract-templates.webp";
-import loftCover from "@/assets/images/cover-loft-app.webp";
+import loftCover from "@/assets/images/cover-loft-app.png";
 import thirdPartyClaimsCover from "@/assets/images/cover-third-party-claims.webp";
 import {
   contractTemplateManagement,
@@ -18,7 +18,14 @@ import {
 /** What the card and the page hero need. */
 export type ProjectSummary = Pick<
   Project,
-  "slug" | "title" | "summary" | "company" | "disciplines" | "cover" | "coverAlt"
+  | "slug"
+  | "title"
+  | "summary"
+  | "company"
+  | "disciplines"
+  | "cover"
+  | "coverAlt"
+  | "coverClass"
 >;
 
 export type Project = {
@@ -30,6 +37,8 @@ export type Project = {
   /** The devices on the card and the hero. Articles have none. */
   cover?: StaticImageData;
   coverAlt?: string;
+  /** Nudges a cover whose canvas doesn't frame like the others. Card and hero alike. */
+  coverClass?: string;
   /** What is written under the hero, and which layout draws it. */
   body:
     | { layout: "contract-templates"; content: CaseStudyBody }
@@ -58,7 +67,9 @@ export const projects: readonly Project[] = [
     company: "Loft",
     disciplines: ["Mobile App", "Product Strategy", "A/B Testing"],
     cover: loftCover,
-    coverAlt: "Welcome screen of the Loft app on a phone",
+    coverAlt: "The Loft app on two phones: the welcome screen and the home feed",
+    // Slightly smaller and higher: at full size its floor shadow hangs below the card.
+    coverClass: "@3xl:-translate-y-[0.7%] @3xl:scale-95",
     body: { layout: "loft-app", content: loftApp },
   },
   {
@@ -70,6 +81,8 @@ export const projects: readonly Project[] = [
     disciplines: ["Service Design", "Usability Testing"],
     cover: thirdPartyClaimsCover,
     coverAlt: "Youse's online claim form for third parties on a laptop and a phone",
+    // Higher and shorter than the frame gives it.
+    coverClass: "@3xl:-translate-y-1 @3xl:scale-[0.961]",
     body: { layout: "third-party-claims", content: thirdPartyClaims },
   },
   {
