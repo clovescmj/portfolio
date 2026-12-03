@@ -28,7 +28,11 @@ export function ProjectInfo({
     <div
       className={cn(
         "relative z-10 flex w-full flex-col gap-8",
-        "max-w-info @3xl:max-w-[min(var(--container-info),42cqw)]",
+        "max-w-info",
+        // Beside a cover the text leaves it more room (ProjectCover centres on the rest).
+        project.cover
+          ? "@3xl:max-w-[min(var(--container-info),36cqw)]"
+          : "@3xl:max-w-[min(var(--container-info),42cqw)]",
         className,
       )}
     >
