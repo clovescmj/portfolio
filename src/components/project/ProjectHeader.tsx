@@ -51,7 +51,7 @@ export function ProjectHeader({
     >
       <Container className="flex flex-col gap-14">
         {back}
-        <div className="@container relative max-md:flex max-md:flex-col">
+        <div className="@container relative flex flex-col">
           <ProjectInfo
             project={project}
             as="h1"

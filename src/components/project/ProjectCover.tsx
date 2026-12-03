@@ -5,8 +5,8 @@ import { overlayAnchor } from "./overlay/contract";
 
 /**
  * The laptop mockup. On wide containers it is pulled out of the card, centred on its
- * height, so it bleeds above and below it by the same amount; on narrow ones it simply
- * sits under the text.
+ * height, so it bleeds above and below it by the same amount; on narrow ones (under
+ * `@3xl`, 768) there is no room beside the text, and it sits above it.
  *
  * Horizontally it is centred on the free space beside the text: from the text column's
  * right edge (the card's 3.5rem padding + the text, see ProjectInfo) to the container's
@@ -21,7 +21,7 @@ import { overlayAnchor } from "./overlay/contract";
  * and header use the same numbers, so the cover keeps its size and its place next to the
  * title while the card opens.
  *
- * On phones the cover comes first instead, above the title, on the card and on the page
+ * Narrow containers: the cover comes first, above the title, on the card and on the page
  * alike, and 25% wider than the text column. It is the same size and the same distance
  * from the title on both, so it travels with the title when the card opens. Every cover
  * file has 19% of its height transparent above and below the devices (15.8cqw at this
@@ -31,22 +31,23 @@ import { overlayAnchor } from "./overlay/contract";
 const area =
   "@3xl:left-[calc((3.5rem+min(var(--container-info),36cqw)+100cqw-var(--cover-width))/2)] @3xl:w-(--cover-width)";
 
-const phone =
-  "max-md:order-first max-md:mb-[calc(2rem-15.8cqw)] max-md:w-[125cqw] max-md:max-w-none max-md:shrink-0 max-md:self-center";
+const stacked =
+  "@max-3xl:order-first @max-3xl:mb-[calc(2rem-15.8cqw)] @max-3xl:w-[125cqw] @max-3xl:max-w-none @max-3xl:shrink-0 @max-3xl:self-center";
 
 /*
- * The devices' soft shadow reaches past the card on phones: it is cut at the card's sides
+ * The devices' soft shadow reaches past the card when stacked: it is cut at the card's sides
  * (10% of the image on each). The page's cover isn't, but the overlay's copy of it is
  * while it is still on the card (`--card-mix`, see paint.ts).
  */
 const cut = {
-  card: "max-md:[clip-path:inset(0_10%)]",
-  header: "max-md:[clip-path:inset(0_calc(var(--card-mix,0)*10%))]",
+  card: "@max-3xl:[clip-path:inset(0_10%)]",
+  header: "@max-3xl:[clip-path:inset(0_calc(var(--card-mix,0)*10%))]",
 } as const;
 
 const placement = {
-  card: "max-md:mt-[calc(-3.5rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
-  header: "max-md:mt-[calc(-1rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
+  card: "@max-3xl:mt-[calc(-3.5rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
+  header:
+    "@max-3xl:mt-[calc(-1rem-15.8cqw)] @3xl:bottom-12 @3xl:[--cover-width:81.73cqw]",
 } as const;
 
 type ProjectCoverProps = {
@@ -62,9 +63,9 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
     <div
       {...overlayAnchor("cover")}
       className={cn(
-        "pointer-events-none mt-8 w-full @3xl:absolute @3xl:top-0 @3xl:my-auto @3xl:h-fit @3xl:max-w-none",
+        "pointer-events-none w-full @3xl:absolute @3xl:top-0 @3xl:my-auto @3xl:h-fit @3xl:max-w-none",
         area,
-        phone,
+        stacked,
         placement[variant],
       )}
     >
