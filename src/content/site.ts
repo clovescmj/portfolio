@@ -1,6 +1,6 @@
 export const site = {
-  name: "Clóves",
-  title: "Clóves — Staff Product Designer",
+  name: "Clóves Cardoso",
+  title: "Clóves Cardoso — Staff Product Designer",
   description:
     "A Staff Product Designer with over 12 years of experience designing digital products, bridging high-quality design craft and strategic business impact.",
   hero: {
