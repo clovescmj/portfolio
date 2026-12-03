@@ -149,7 +149,7 @@
   --duration-hover: 300ms; /* hover feedback in and out */
   --duration-color: 400ms; /* hover colour change of the pill button and underlined links */
   --duration-slide: 400ms; /* a bar sliding in or out of the screen */
-  --duration-fade: 700ms; /* a carousel screen coming into the spotlight, and its dot */
+  --duration-fade: 700ms; /* a carousel slide coming into the spotlight, where it can't follow the scroll */
   --delay-overlay-enter: 350ms; /* sections wait for an overlay to open before they come in */
 
   /* Page-load entrance: content rises a little and fades in. Applied with `motion-safe:animate-enter`
@@ -299,6 +299,46 @@
       animation-range:
         exit 0% exit 130%,
         exit 0% exit 130%;
+    }
+  }
+}
+
+/*
+ * The carousels' spotlight, tied to the scroll: a slide grows and clears as it nears the
+ * middle, as far along as the scroller is, instead of switching halfway. `spotlight-track`
+ * goes on the `li`, which is not moved, so snapping still measures it; `spotlight-follow`
+ * on its child. The scroller declares `--slide-room`, its side padding: what is left of it
+ * after the gap between slides is trimmed from the timeline, so that the full effect spans
+ * exactly one slide to the next. Mouse only, like `scroll-fade-out`; elsewhere the classes
+ * of `spotlight()` switch with a transition.
+ */
+@keyframes spotlight {
+  0% {
+    opacity: 0.4;
+    scale: 0.9;
+    translate: -5%;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    translate: 0%;
+  }
+  100% {
+    opacity: 0.4;
+    scale: 0.9;
+    translate: 5%;
+  }
+}
+@utility spotlight-track {
+  view-timeline-name: --spotlight;
+  view-timeline-axis: inline;
+  view-timeline-inset: calc(var(--slide-room) - 1.25rem);
+}
+@utility spotlight-follow {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    @supports (animation-timeline: view()) {
+      animation: spotlight linear both;
+      animation-timeline: --spotlight;
     }
   }
 }

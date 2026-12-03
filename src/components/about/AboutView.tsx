@@ -30,10 +30,9 @@ export function AboutView({ back }: { back: ReactNode }) {
         // As the one above, in each case. The phone's sheet starts 40 down the window.
         top="top-3 max-md:in-data-sheet:top-14 lg:top-12"
       />
-      <div {...overlayAnchor("below")} className="mt-between-sections">
-        <Container>
-          <AboutContent />
-        </Container>
+      {/* Less than a chapter under the hero, which already ends with room. */}
+      <div {...overlayAnchor("below")} className="@container mt-14 md:mt-20">
+        <AboutContent />
         <Footer about={false} />
       </div>
     </article>

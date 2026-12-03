@@ -1,8 +1,5 @@
 import quoteMark from "@/assets/images/about/quote.svg";
 
-/** A paragraph as runs of text; the ones in `[bold, "…"]` form are emphasised. */
-export type RichText = readonly (string | readonly ["bold", string])[];
-
 /** The "About me" page, in reading order. */
 export const about = {
   title: "About me",
@@ -11,53 +8,35 @@ export const about = {
   expertise: {
     title: "Expertise",
     items: [
-      "Lead design initiatives across multiple products and teams.",
-      "Partner directly with product and engineering to turn ambiguous problems into a plan the team can execute.",
+      "Lead design across teams and products, with product and engineering.",
+      "Craft interfaces and prototypes backed by research, testing and data.",
       "Bring AI into design workflows to make production repeatable at scale.",
-      "Craft visually compelling interfaces and high-fidelity prototypes.",
-      "Apply UX research, usability testing and data analysis to build intuitive, goal-driven products.",
       "Mentor designers to develop their craft and advance their career.",
     ],
   },
   achievements: {
     title: "Achievements",
+    /** Each one leads with its number and what the number counts. */
     items: [
       {
+        value: "Top 10",
+        label: "Downloaded apps",
         company: "Loft",
-        body: [
-          "I led the design of the Loft app from the ground up (0-1), achieving a ",
-          ["bold", "4-star rating"],
-          " and ranking among the ",
-          ["bold", "top 10 downloaded apps"],
-          " in the “Lifestyle” and “Home Decor” categories on both the App Store and Play Store within the ",
-          ["bold", "first three months after launch"],
-          ".",
-        ],
+        body: "I led the design of the Loft app from the ground up (0-1), achieving a 4-star rating and ranking among the top 10 downloaded apps in the “Lifestyle” and “Home Decor” categories on both the App Store and Play Store within the first three months after launch.",
       },
       {
+        value: "5/5",
+        label: "Performance ratings",
         company: "unico IDtech",
-        body: [
-          "I planned a career development strategy for a team member, focused on improving technical skills and increasing the visibility of their work with stakeholders. Over two six-month performance review cycles, they received ",
-          ["bold", "5/5 ratings"],
-          " and ",
-          ["bold", "approval for salary increases"],
-          ", and in the most recent cycle, the ",
-          ["bold", "performance committee approved their promotion to a senior position"],
-          ".",
-        ],
+        body: "I planned a career development strategy for a team member, focused on improving technical skills and increasing the visibility of their work with stakeholders. Over two six-month performance review cycles, they received 5/5 ratings and approval for salary increases, and in the most recent cycle, the performance committee approved their promotion to a senior position.",
       },
       {
+        value: "40%",
+        label: "Claims filed online",
         company: "Youse Seguros",
-        body: [
-          "I led the discovery and design of a new third-party claim filing experience. Within the first month, ",
-          [
-            "bold",
-            "40% of third-party claims were filed through the new digital self-service journey",
-          ],
-          ", reducing support ticket volume and operational cost that used to come from every claim requiring a phone call.",
-        ],
+        body: "I led the discovery and design of a new third-party claim filing experience. Within the first month, 40% of third-party claims were filed through the new digital self-service journey, reducing support ticket volume and operational cost that used to come from every claim requiring a phone call.",
       },
-    ] satisfies readonly { company: string; body: RichText }[],
+    ],
   },
   experience: {
     title: "Latest Experiences",

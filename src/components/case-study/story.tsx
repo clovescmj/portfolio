@@ -80,7 +80,8 @@ export function Headline({
   text,
   children,
 }: {
-  eyebrow: string;
+  /** The part's name over its headline. Left out where the headline is the name. */
+  eyebrow?: string;
   title: string;
   titleId?: string;
   level?: "h2" | "h3";
@@ -94,7 +95,7 @@ export function Headline({
 
   return (
     <div className="gap-x-column grid gap-y-4 md:grid-cols-6">
-      <p className="text-label text-ink-muted md:col-span-6">{eyebrow}</p>
+      {eyebrow && <p className="text-label text-ink-muted md:col-span-6">{eyebrow}</p>}
       <Title
         id={titleId}
         className={cn(
@@ -131,7 +132,8 @@ export function Chapter({
   id: string;
   /** Its place in the page's entrance. */
   step: number;
-  eyebrow: string;
+  /** See `Headline`. */
+  eyebrow?: string;
   title: string;
   text?: string;
   /** See `Headline`. Only without media. */
@@ -159,7 +161,7 @@ export function Chapter({
           )}
         >
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <p className="text-label text-ink-muted">{eyebrow}</p>
+            {eyebrow && <p className="text-label text-ink-muted">{eyebrow}</p>}
             <h2 id={`${id}-title`} className="text-statement text-ink text-balance">
               {title}
             </h2>
