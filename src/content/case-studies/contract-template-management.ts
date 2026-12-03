@@ -133,7 +133,6 @@ export const contractTemplateManagement = {
     eyebrow: "Highlights",
     title: "What changed",
     text: "What is different now for Legal and Operations.",
-    resultsTitle: "Results",
     results: [
       {
         title: "No more hand-coded HTML",

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   BigStats,
   Chapter,
@@ -136,9 +137,25 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           text={impact.text}
           align="start"
           media={
-            <Group title={impact.resultsTitle}>
-              <Points items={impact.results} columns={3} level="h4" />
-            </Group>
+            <ul className="gap-x-column grid gap-y-6 md:grid-cols-3">
+              {impact.results.map((item) => (
+                <li
+                  key={item.title}
+                  className="bg-surface-control rounded-card flex flex-col gap-3 p-6"
+                >
+                  <h3 className="text-subsection text-ink text-pretty">
+                    {/* A hyphenated word stays in one piece. */}
+                    {item.title.split(" ").map((word, index) => (
+                      <Fragment key={index}>
+                        {index > 0 && " "}
+                        <span className="whitespace-nowrap">{word}</span>
+                      </Fragment>
+                    ))}
+                  </h3>
+                  <p className="text-body text-ink-muted text-pretty">{item.body}</p>
+                </li>
+              ))}
+            </ul>
           }
         />
 
