@@ -55,7 +55,7 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           media={<MediaImage image={problem.image} alt={problem.alt} />}
         >
           <Group title={problem.painPoints.title}>
-            <Points items={problem.painPoints.topics} columns={3} level="h4" />
+            <Points items={problem.painPoints.topics} columns={2} level="h4" />
           </Group>
           {/* What the interviews turned up that shaped the design. */}
           <SetApart>
@@ -82,6 +82,7 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
               {solution.eyebrow}
             </h2>
             <p className="text-statement text-pretty">{solution.title}</p>
+            <p className="text-lead text-surface-muted text-pretty">{solution.text}</p>
           </div>
         </div>
         <ScreenCarousel slides={solution.screens} />
