@@ -206,7 +206,7 @@ export function Points({
   level: Title = "h3",
 }: {
   items: readonly { title: string; body: string; tag?: string }[];
-  columns: 2 | 3 | 4;
+  columns: 3 | 4;
   /** `h4` inside a `Group`, which has the `h3`. */
   level?: "h3" | "h4";
 }) {
@@ -214,7 +214,7 @@ export function Points({
     <ul
       className={cn(
         "gap-x-column grid gap-y-6",
-        { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" }[columns],
+        columns === 3 ? "md:grid-cols-3" : "md:grid-cols-4",
       )}
     >
       {items.map((item) => (

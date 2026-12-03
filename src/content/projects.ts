@@ -52,7 +52,7 @@ export const projects: readonly Project[] = [
     slug: "contract-template-management",
     title: "Contract Template Management",
     summary:
-      "At QuintoAndar, I designed a system that gives legal team direct control over contract templates, closing a compliance risk ahead of the company's IPO.",
+      "At QuintoAndar, I designed a system that gives the legal team direct control over contract templates, closing a compliance risk ahead of the company's IPO.",
     company: "QuintoAndar",
     disciplines: ["Internal Tools", "Systems Design", "AI Prototyping"],
     cover: contractTemplatesCover,

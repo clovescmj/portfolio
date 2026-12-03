@@ -36,7 +36,7 @@ export const contractTemplateManagement = {
   problem: {
     eyebrow: "The problem",
     title: "Legal’s lack of control was a compliance risk",
-    text: "In 2026, QuintoAndar was preparing for its IPO and needed to eliminate compliance risks built up over the years. My team, FR Transact, handled rentals from offer to contract signing, and one of the risks we owned was how contract templates were managed.",
+    text: "In 2026, QuintoAndar was preparing for its IPO and needed to eliminate compliance risks built up over the years. This project was one of eight initiatives to do that. My team, FR Transact, handled rentals from offer to contract signing.",
     image: processOld,
     alt: "The old contract and attachment version creation process, from a Google Docs edit through hand-coded HTML to rollout",
     /** What the diagram shows, one entry per column and under the same names. */
@@ -54,6 +54,10 @@ export const contractTemplateManagement = {
       title: "Pain Points",
       topics: [
         {
+          title: "Legal depends on engineering",
+          body: "Legal owns the content, but every change needs an engineer to rewrite the HTML.",
+        },
+        {
           title: "Open editing",
           body: "Analysts could rewrite attachment clauses, with no permissions.",
         },
@@ -66,17 +70,17 @@ export const contractTemplateManagement = {
     interviews: {
       eyebrow: "From the interviews",
       title: "Analysts needed to edit attachments",
-      lead: "In interviews, analysts said they needed to edit attachments, because every negotiation has details a standard template can’t cover.",
+      lead: "I interviewed five Operations analysts and three people from Legal. The analysts said they needed to edit attachments, because every negotiation has details a standard template can’t cover.",
       paragraphs: [
         "That freedom was exactly what created the risk. Work done by hand across parallel tools could put errors into the contract, and Legal feared an edit could expose the company.",
-        "So the design lets them edit the variables, never the legal text. The few cases a template can’t cover will get their own open field, which is easier to control.",
+        "So the design lets them edit the variables, never the standard legal text. The few cases a template can’t cover will get their own open field, which is easier to control.",
       ],
     },
   },
   solution: {
     eyebrow: "Solution",
     title: "One place for Legal to manage every template",
-    text: "I designed the full journey, from Legal registering a template to Operations using it in a real contract, and aligned new structure and components with the MagicLink design team before building.",
+    text: "I owned the information architecture, flows, components and interface, from Legal registering a template to Operations using it in a contract. I aligned them with the design team of MagicLink, the company’s internal tools platform.",
     screens: [
       {
         image: contractsList,
@@ -119,17 +123,17 @@ export const contractTemplateManagement = {
   newProcess: {
     eyebrow: "New process",
     title: "Legal now owns the process",
-    text: "Legal keeps its own way of writing and reviewing a template, then uploads it. For now, engineering only checks that the tool is working. That step is temporary, and then Legal does it all on its own.",
+    text: "Legal keeps its own way of writing and reviewing a template, then adds its Google Sheets link. A backend service reads the document and turns it into HTML. For now, engineering only checks that the tool is working. That step is temporary, and then Legal does it all on its own.",
     image: creationProcess,
     alt: "The new contract and attachment version creation process, from template upload through review to publication",
   },
   attachments: {
     eyebrow: "For Operations",
     title: "Analysts only fill in the variables",
-    text: "On the contract page, the analyst picks an approved template, fills in the variables, previews the final document and adds it to the contract. The legal text stays locked. Try it here.",
+    text: "On the contract page, the analyst picks an approved template, fills in the variables, previews the final document and adds it to the contract. The standard legal text stays locked. Try it here.",
     ai: {
       title: "AI saved building each drawer by hand",
-      body: "With about 15 attachment templates to cover, I used an internal AI design tool, built by the platform team, that turns each legal spec into a Figma screen using the design system. I took the property improvements one further, into working HTML, so the backend team could start building against it.",
+      body: "With about 15 attachment templates to cover, I used an internal AI design tool, built by the platform team, that turns each legal spec into a drawer in Figma, a panel that slides in from the side, using the design system. I took the property improvements drawer further, into working HTML, so the backend team could start building against it.",
     },
     prototype: {
       src: "/files/add-attachment.html",
@@ -141,15 +145,15 @@ export const contractTemplateManagement = {
     results: [
       {
         title: "No more hand-coded HTML",
-        body: "Legal uploads the document, with no code to write.",
+        body: "Legal adds a link and a service builds the HTML.",
       },
       {
         title: "Attachments are locked down",
-        body: "Analysts can no longer rewrite the legal text.",
+        body: "Analysts can no longer rewrite the standard legal text.",
       },
       {
-        title: "Ready for in-product signing",
-        body: "Templates are now structured data.",
+        title: "Every version is on record",
+        body: "The template list shows who created each version and when it was approved.",
       },
     ],
   },
