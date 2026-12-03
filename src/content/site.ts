@@ -13,12 +13,12 @@ export const site = {
   about: "About me",
   /** The e-mail address is not here: it comes from the environment (`EmailLink`). */
   links: [
+    { label: "Contact", kind: "email" },
     {
       label: "LinkedIn",
       kind: "external",
       href: "https://linkedin.com/in/clovescardoso",
     },
     { label: "Resumé", kind: "download", href: "/files/Cloves%20Resume.pdf" },
-    { label: "Contact", kind: "email" },
   ],
 } as const;

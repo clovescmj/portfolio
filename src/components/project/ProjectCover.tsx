@@ -28,6 +28,8 @@ type ProjectCoverProps = {
 };
 
 export function ProjectCover({ project, variant, priority = false }: ProjectCoverProps) {
+  if (!project.cover) return null;
+
   return (
     <div
       {...overlayAnchor("cover")}
@@ -38,7 +40,7 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
     >
       <Image
         src={project.cover}
-        alt={project.coverAlt}
+        alt={project.coverAlt ?? ""}
         priority={priority}
         sizes="(min-width: 768px) 1100px, 100vw"
         className="h-auto w-full"

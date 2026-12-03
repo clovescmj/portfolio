@@ -20,6 +20,12 @@ const g: Geometry = {
 };
 
 describe("frameAt", () => {
+  it("grows a card without a cover like any other", () => {
+    const f = frameAt(0, { ...g, cover: null }, view);
+    expect(f.clip).toMatchObject({ x: 64, y: 300, width: 1312, height: 434 });
+    expect(f.cover).toEqual({ x: 0, y: 0, scale: 1 });
+  });
+
   it("starts as exactly the card's rectangle", () => {
     const f = frameAt(0, g, view);
     expect(f.settled).toBe(false);

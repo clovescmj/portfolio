@@ -1,11 +1,14 @@
 import type { Project } from "@/content/projects";
+import { ArticleBody } from "./ArticleBody";
 import { ColumnsBody } from "./ColumnsBody";
 import { LoftAppBody } from "./LoftAppBody";
 import { ThirdPartyClaimsBody } from "./ThirdPartyClaimsBody";
 
-/** Draws a project's case study with its own layout. */
+/** Draws what is written about a project (a case study or an article) with its own layout. */
 export function CaseBody({ body }: { body: Project["body"] }) {
   switch (body.layout) {
+    case "article":
+      return <ArticleBody content={body.content} />;
     case "contract-templates":
       return <ColumnsBody content={body.content} />;
     case "loft-app":

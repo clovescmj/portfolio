@@ -20,7 +20,6 @@ export type HeroGeometry = Geometry & {
   portrait: { from: Portrait; to: Portrait } | null;
 };
 
-const NOTHING = { left: 0, top: 0, width: 0, height: 0 };
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -82,7 +81,7 @@ export function measureHero(home: HTMLElement, page: HTMLElement): HeroGeometry 
     portrait: was && is ? { from: was, to: is } : null,
     fade: parseFloat(getComputedStyle(home).opacity),
     // The portrait is carried across on its own (`portrait` above), not as a cover.
-    cover: { ex: 0, ey: 0, scale: 1, natural: NOTHING, target: NOTHING },
+    cover: null,
   };
 }
 

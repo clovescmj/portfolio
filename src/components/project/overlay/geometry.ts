@@ -53,7 +53,7 @@ export type Geometry = Insets & {
     natural: Rect;
     /** The card laptop's box as the browser paints it (snapped to device pixels). */
     target: Rect;
-  };
+  } | null;
 };
 
 /** What the page needs to know to lay the card's gradient over its header. */
@@ -128,11 +128,13 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
     settled: false,
     scrimOpacity: progress * TUNING.scrimOpacity,
     content: { x: g.dx * k, y: g.dy * k },
-    cover: {
-      x: (g.dx + g.cover.ex) * k,
-      y: (g.dy + g.cover.ey) * k,
-      scale: 1 + (g.cover.scale - 1) * k,
-    },
+    cover: g.cover
+      ? {
+          x: (g.dx + g.cover.ex) * k,
+          y: (g.dy + g.cover.ey) * k,
+          scale: 1 + (g.cover.scale - 1) * k,
+        }
+      : { x: 0, y: 0, scale: 1 },
     clip: { x, y, width, height, radius },
     shadowOpacity: (1 - ramp(coverage, TUNING.shadowFade)) * rise,
     back: {
@@ -151,7 +153,8 @@ export function frameAt(progress: number, g: Geometry | null, view: Viewport): F
 
 /**
  * Measures the home card and the (already laid out) page, once, before the
- * animation. Returns null when something to pair up isn't there.
+ * animation. Returns null when something to pair up isn't there; the cover is only
+ * paired when both sides have one (an article has none).
  */
 export function measureGeometry(
   card: HTMLElement,
@@ -165,7 +168,7 @@ export function measureGeometry(
   const pageTitle = find(page, "title");
   const cardCover = find(card, "cover")?.querySelector("img");
   const pageCover = find(page, "cover")?.querySelector("img");
-  if (!surface || !cardTitle || !pageTitle || !cardCover || !pageCover) return null;
+  if (!surface || !cardTitle || !pageTitle) return null;
 
   const shown = surface.getBoundingClientRect();
   // A hovered card is scaled about its centre; undo that to get its rest rectangle.
@@ -181,17 +184,6 @@ export function measureGeometry(
   };
   const from = cardTitle.getBoundingClientRect();
   const to = pageTitle.getBoundingClientRect();
-  const pc = pageCover.getBoundingClientRect();
-  const raw = cardCover.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
-  const snap = (v: number) => snapToDevicePixel(v, dpr);
-  const target: Rect = {
-    left: snap(raw.left),
-    top: snap(raw.top),
-    width: snap(raw.right) - snap(raw.left),
-    height: snap(raw.bottom) - snap(raw.top),
-  };
-
   const dx = from.left - to.left;
   const dy = from.top - to.top;
   const { clientWidth, clientHeight } = document.documentElement;
@@ -210,17 +202,37 @@ export function measureGeometry(
       bottom: clientHeight - rect.bottom,
       dx,
       dy,
-      cover: {
-        ex: target.left - pc.left - dx,
-        ey: target.top - pc.top - dy,
-        scale: target.width / pc.width,
-        natural: { left: pc.left, top: pc.top, width: pc.width, height: pc.height },
-        target,
-      },
+      cover: cardCover && pageCover ? pairCovers(cardCover, pageCover, dx, dy) : null,
     },
     anchor: {
       offset: to.top - page.getBoundingClientRect().top - (from.top - rect.top),
       height: rect.height,
     },
+  };
+}
+
+/** How the page's laptop is laid over the card's. */
+function pairCovers(
+  cardCover: Element,
+  pageCover: Element,
+  dx: number,
+  dy: number,
+): NonNullable<Geometry["cover"]> {
+  const pc = pageCover.getBoundingClientRect();
+  const raw = cardCover.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const snap = (v: number) => snapToDevicePixel(v, dpr);
+  const target: Rect = {
+    left: snap(raw.left),
+    top: snap(raw.top),
+    width: snap(raw.right) - snap(raw.left),
+    height: snap(raw.bottom) - snap(raw.top),
+  };
+  return {
+    ex: target.left - pc.left - dx,
+    ey: target.top - pc.top - dy,
+    scale: target.width / pc.width,
+    natural: { left: pc.left, top: pc.top, width: pc.width, height: pc.height },
+    target,
   };
 }

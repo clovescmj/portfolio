@@ -57,6 +57,11 @@
   --text-title--line-height: var(--leading-tight);
   --text-title--font-weight: 500;
 
+  /* The title of a project without a cover (an article), on its card and its page. */
+  --text-title-sm: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem); /* 36 */
+  --text-title-sm--line-height: var(--leading-tight);
+  --text-title-sm--font-weight: 500;
+
   --text-lead: 1.25rem; /* 20 */
   --text-lead--line-height: var(--leading-normal);
 
@@ -99,7 +104,9 @@
   /* ── Spacing ─────────────────────────────────────────────────── */
   /* Page side padding: 20px on phones → 64px designed value. */
   --spacing-gutter: clamp(1.25rem, 0.1rem + 4.4vw, 4rem);
-  --spacing-section: clamp(6rem, 3rem + 14vw, 14.5rem); /* 232 between hero & work */
+  /* Between hero & work: follows the window's height (18%), up to 192; on phones the
+     width keeps it small. */
+  --spacing-section: clamp(4rem, min(18svh, 3rem + 14vw), 12rem);
   --spacing-page-top: clamp(4rem, 0.5rem + 9vw, 8.5rem); /* 136 above the hero */
   --spacing-hero-gap: clamp(
     4rem,
@@ -114,7 +121,7 @@
   --spacing-figure-gap: 2.5rem; /* 40 between a case's text and its diagram or columns */
   --spacing-panel: 2.5rem; /* 40 at the top of a screen card or an edge-to-edge band (and under it, in the Loft vision) */
   --spacing-page-bottom: 8rem; /* 128 under the end of a page, above its footer */
-  --spacing-column: 2rem; /* 32 between the page grid's columns */
+  --spacing-column: 2.5rem; /* 40 between the page grid's columns */
   --spacing-back-reveal: 85dvh; /* scrolled this far, the floating close button comes in */
 
   /* ── Shape ───────────────────────────────────────────────────── */

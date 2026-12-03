@@ -27,7 +27,8 @@ export function ProjectInfo({
   return (
     <div
       className={cn(
-        "max-w-info relative z-10 flex w-full flex-col gap-8 @3xl:max-w-[min(var(--container-info),42cqw)]",
+        "relative z-10 flex w-full flex-col gap-8",
+        "max-w-info @3xl:max-w-[min(var(--container-info),42cqw)]",
         className,
       )}
     >
@@ -35,9 +36,21 @@ export function ProjectInfo({
         <Heading
           id={idPrefix && `${idPrefix}-title`}
           {...overlayAnchor("title")}
-          className="text-title text-ink text-balance"
+          className={cn(
+            "text-ink text-balance",
+            project.cover ? "text-title" : "text-title-sm",
+          )}
         >
-          {project.title}
+          {/* A hyphenated word stays on one line. */}
+          {project.title.split(/(\S+-\S+)/).map((part, index) =>
+            index % 2 ? (
+              <span key={part} className="whitespace-nowrap">
+                {part}
+              </span>
+            ) : (
+              part
+            ),
+          )}
         </Heading>
         <p id={idPrefix && `${idPrefix}-summary`} className="text-body text-ink flex-1">
           {project.summary}

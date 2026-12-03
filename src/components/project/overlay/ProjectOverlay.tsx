@@ -110,7 +110,7 @@ export function ProjectOverlay({
     paint(1);
     const g = measure();
 
-    if (g && source) {
+    if (g?.cover && source) {
       const n = g.cover.natural;
       const copy = source.cloneNode(true) as HTMLImageElement;
       copy.alt = "";
@@ -161,7 +161,7 @@ export function ProjectOverlay({
       // flashes). The copy was moved by transforms, which the compositor resamples; set
       // it to the card laptop's own box instead, so it paints the same pixels, then
       // reveal the card and drop the frame in the same frame.
-      if (parts.current?.copy) placeCopy(parts.current.copy, g.cover.target);
+      if (parts.current?.copy && g.cover) placeCopy(parts.current.copy, g.cover.target);
       if (hiddenCard.current) hiddenCard.current.style.visibility = "";
       hideAll(ownParts.current);
     }

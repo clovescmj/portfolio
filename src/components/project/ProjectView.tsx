@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CaseBody } from "@/components/case-study/CaseBody";
 import { Footer } from "@/components/ui/Footer";
 import type { Project } from "@/content/projects";
+import { ArticleFold } from "./ArticleFold";
 import { FloatingBack } from "./FloatingBack";
 import { overlayAnchor } from "./overlay/contract";
 import { ProjectHeader } from "./ProjectHeader";
@@ -14,15 +15,27 @@ import { ProjectHeader } from "./ProjectHeader";
  * header and never a page-level banner, in the standalone page or inside the overlay dialog.
  */
 export function ProjectView({ project, back }: { project: Project; back: ReactNode }) {
+  // An article has no cover to head it: its writing starts beside the title.
+  const article = project.body.layout === "article";
+  const body = <CaseBody body={project.body} />;
+
   return (
     <article className="bg-surface relative min-h-dvh overflow-x-clip">
       <div className="gap-hero-gap flex flex-col">
         <FloatingBack
-          fold={<ProjectHeader project={project} back={back} />}
+          fold={
+            article ? (
+              <ArticleFold project={project} back={back}>
+                {body}
+              </ArticleFold>
+            ) : (
+              <ProjectHeader project={project} back={back} />
+            )
+          }
           back={back}
         />
         <div {...overlayAnchor("below")}>
-          <CaseBody body={project.body} />
+          {!article && body}
           <Footer />
         </div>
       </div>

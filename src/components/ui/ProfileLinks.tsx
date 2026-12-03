@@ -3,7 +3,7 @@ import { SiteLink } from "@/components/ui/SiteLink";
 import { site } from "@/content/site";
 
 /**
- * "About me" button plus the profile links (LinkedIn, Resumé, Contact). The hero and the
+ * "About me" button plus the profile links (in the order of `site.links`). The hero and the
  * footer both render this, so a change here (spacing included) changes both.
  */
 export function ProfileLinks({
