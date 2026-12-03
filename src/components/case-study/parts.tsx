@@ -5,9 +5,10 @@ import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
 
 /**
- * What every case study is built from: a six-column grid where the section title sits on
- * the left (columns 1–2) and the content in two columns on the right (3–4 and 5–6), a rule
- * between sections, and one type scale. A new case composes these, so they all look alike.
+ * What the column case studies and articles are built from: a six-column grid where the
+ * section title sits on the left (columns 1–2) and the content in two columns on the right
+ * (3–4 and 5–6), a rule between sections, and one type scale. The Loft and contract cases
+ * use `story.tsx` instead.
  */
 export const columns = "grid md:grid-cols-6 md:gap-x-column";
 export const grid = `${columns} gap-y-6`;

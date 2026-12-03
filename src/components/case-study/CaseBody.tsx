@@ -1,6 +1,6 @@
 import type { Project } from "@/content/projects";
 import { ArticleBody } from "./ArticleBody";
-import { ColumnsBody } from "./ColumnsBody";
+import { ContractBody } from "./ContractBody";
 import { LoftAppBody } from "./LoftAppBody";
 import { ThirdPartyClaimsBody } from "./ThirdPartyClaimsBody";
 
@@ -10,7 +10,7 @@ export function CaseBody({ body }: { body: Project["body"] }) {
     case "article":
       return <ArticleBody content={body.content} />;
     case "contract-templates":
-      return <ColumnsBody content={body.content} />;
+      return <ContractBody content={body.content} />;
     case "loft-app":
       return <LoftAppBody content={body.content} />;
     case "third-party-claims":

@@ -1,6 +1,4 @@
 import { Fragment } from "react";
-import { PrototypeFrame } from "@/components/case-study/PrototypeFrame";
-import { ScreenCarousel } from "@/components/case-study/ScreenCarousel";
 import {
   BigStats,
   Chapter,
@@ -14,13 +12,15 @@ import {
   StoryColumn,
   StoryFiles,
   WideImage,
-} from "@/components/case-study/story";
-import type { ContractStory } from "@/content/case-studies/contract-story";
+} from "./story";
+import type { CaseStudyBody } from "@/content/case-studies/contract-template-management";
 import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
+import { PrototypeFrame } from "./PrototypeFrame";
+import { ScreenCarousel } from "./ScreenCarousel";
 
-/** The contract case in the manner of the Loft one: much less text, the work shown large. */
-export function Variation({ content }: { content: ContractStory }) {
+/** The body of the contract case: told like the Loft one, with little text and the work shown large. */
+export function ContractBody({ content }: { content: CaseStudyBody }) {
   const { overview, before, problem, solution, newProcess, attachments } = content;
   const { impact, files } = content;
   const { interviews } = problem;
@@ -84,7 +84,7 @@ export function Variation({ content }: { content: ContractStory }) {
             <p className="text-statement text-pretty">{solution.title}</p>
           </div>
         </div>
-        <ScreenCarousel slides={solution.screens} spotlight />
+        <ScreenCarousel slides={solution.screens} />
       </DarkBand>
 
       <StoryColumn>
@@ -123,7 +123,6 @@ export function Variation({ content }: { content: ContractStory }) {
                 src={attachments.prototype.src}
                 title={attachments.prototype.title}
                 hintTarget="#template"
-                small
               />
             </div>
           }

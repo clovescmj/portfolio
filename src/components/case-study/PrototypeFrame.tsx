@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * A live prototype drawn at 80% so more of it shows at once, with a tagged cursor resting
+ * A live prototype drawn at 70% so more of it shows at once, with a tagged cursor resting
  * on one of its fields to say it can be used. The cursor comes in once, when the prototype
  * is on screen, and fades away for good as soon as the visitor touches the prototype. `src` must be on this site: the field is found, and
  * the first interaction heard, inside the frame's own document.
@@ -13,14 +13,11 @@ export function PrototypeFrame({
   src,
   title,
   hintTarget,
-  small = false,
 }: {
   src: string;
   title: string;
   /** CSS selector, inside the prototype, of the field the cursor points at. */
   hintTarget: string;
-  /** Drawn at 70% instead, for a narrower box. */
-  small?: boolean;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
@@ -101,10 +98,7 @@ export function PrototypeFrame({
         src={src}
         title={title}
         loading="lazy"
-        className={cn(
-          "absolute top-0 left-0 origin-top-left border-0",
-          small ? "h-[142.857%] w-[142.857%] scale-70" : "h-[125%] w-[125%] scale-80",
-        )}
+        className="absolute top-0 left-0 h-[142.857%] w-[142.857%] origin-top-left scale-70 border-0"
       />
       {point && seen && !faded && (
         <span

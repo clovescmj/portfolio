@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
 
 /**
- * What the "story" case studies are built from (Loft, and the contract case on trial):
+ * What the "story" case studies are built from (Loft and contracts):
  * facts and numbers up front, then parts that say their point in a large headline and show
  * it, with dark bands for the big moments. The other cases use `parts.tsx`.
  *
