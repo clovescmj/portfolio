@@ -124,6 +124,10 @@ export function ProjectOverlay({
       const n = g.cover.natural;
       const copy = source.cloneNode(true) as HTMLImageElement;
       copy.alt = "";
+      // Painted in the very frame the card is hidden: a clone left to load lazily, or to
+      // decode when it can, shows an empty box for a moment.
+      copy.loading = "eager";
+      copy.decoding = "sync";
       copy.setAttribute("aria-hidden", "true");
       copy.style.cssText = `position:absolute;display:none;max-width:none;margin:0;left:${n.left}px;top:${n.top}px;width:${n.width}px;height:${n.height}px;transform-origin:0 0;`;
       bleedEl.replaceChildren(copy);

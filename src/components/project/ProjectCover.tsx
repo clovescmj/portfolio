@@ -71,6 +71,8 @@ export function ProjectCover({ project, variant, priority = false }: ProjectCove
         src={project.cover}
         alt={project.coverAlt ?? ""}
         priority={priority}
+        // The cover changes hands with the overlay's copy within one frame, both ways.
+        decoding="sync"
         sizes="(min-width: 768px) 1100px, 125vw"
         className={cn("h-auto w-full", cut[variant])}
       />
