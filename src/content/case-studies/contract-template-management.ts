@@ -35,7 +35,7 @@ export const contractTemplateManagement = {
   },
   problem: {
     eyebrow: "The problem",
-    title: "Analysts could edit what Legal couldn’t",
+    title: "Legal’s lack of control was a compliance risk",
     text: "In 2026, QuintoAndar was preparing for its IPO and needed to eliminate compliance risks built up over the years.",
     image: processOld,
     alt: "The old contract and attachment version creation process, from a Google Docs edit through hand-coded HTML to rollout",
