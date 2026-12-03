@@ -45,7 +45,7 @@ export const projects: readonly Project[] = [
     summary:
       "At QuintoAndar, I designed a system that gives legal team direct control over contract templates, closing a compliance risk ahead of the company's IPO.",
     company: "QuintoAndar",
-    disciplines: ["UI Design", "Systems Thinking", "Product Strategy"],
+    disciplines: ["Internal Tools", "Systems Design", "AI Prototyping"],
     cover: contractTemplatesCover,
     coverAlt: "Contract versions table shown on a laptop",
     body: { layout: "contract-templates", content: contractTemplateManagement },
@@ -56,7 +56,7 @@ export const projects: readonly Project[] = [
     summary:
       "Loft had no mobile app, only a slow, high-bounce mobile site. As founding product designer, I led the app from MVP to a personalized native experience, raising lead-to-schedule conversion 16% and ranking top 10 in its App Store category.",
     company: "Loft",
-    disciplines: ["UI Design", "UX Design", "User Research", "Product Strategy"],
+    disciplines: ["Mobile App", "Product Strategy", "A/B Testing"],
     cover: loftCover,
     coverAlt: "Welcome screen of the Loft app on a phone",
     body: { layout: "loft-app", content: loftApp },
@@ -67,7 +67,7 @@ export const projects: readonly Project[] = [
     summary:
       "Third parties in a car accident had to call support to file a claim, driving cost and frustration. I designed and validated a digital self-service journey that moved 40% of claims off the phone within a month of launch.",
     company: "Youse Seguros",
-    disciplines: ["UI Design", "UX Design", "User Research", "Usability Testing"],
+    disciplines: ["Service Design", "Usability Testing"],
     cover: thirdPartyClaimsCover,
     coverAlt: "Youse's online claim form for third parties on a laptop and a phone",
     body: { layout: "third-party-claims", content: thirdPartyClaims },
@@ -78,7 +78,7 @@ export const projects: readonly Project[] = [
     summary:
       "QuintoAndar's messaging system had grown to 500+ rules and 2,500+ templates with no unified view of what a customer actually received. I built an AI agent skill that maps any communication journey on demand, no ticket to engineering needed.",
     company: "QuintoAndar",
-    disciplines: ["AI Tooling", "Internal Tools", "Workflow Automation"],
+    disciplines: ["AI Tooling", "Internal Tools"],
     body: { layout: "article", content: commsMapSkill },
   },
   {
@@ -87,7 +87,7 @@ export const projects: readonly Project[] = [
     summary:
       "As design manager, I built a concrete development plan with a mid-level designer to close specific skill gaps and make her impact visible to the promotion committee. She earned 5/5 ratings and was promoted to senior.",
     company: "unico IDtech",
-    disciplines: ["Team Mentorship", "People Management", "Career Development"],
+    disciplines: ["Design Management", "Career Growth"],
     body: { layout: "article", content: careerDevelopmentPlan },
   },
 ];

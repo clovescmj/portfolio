@@ -8,9 +8,11 @@ import { ProjectInfo } from "./ProjectInfo";
 /*
  * An article's card is half the page, and its text takes two of the page's six columns, as
  * its page's hero does. Two columns, from the card's own width (100cqw), is
- * (2 × card − one gap) ÷ 3. Stacked cards (under `lg`) keep the usual text width.
+ * (2 × card − one gap) ÷ 3. Stacked cards (under `lg`) keep the usual text width. The tags
+ * follow the summary at the same distance as on the page, so the text isn't stretched to
+ * the foot of the card.
  */
-const twoColumns = "flex-1 lg:max-w-[calc((200cqw-var(--spacing-column))/3)]";
+const twoColumns = "lg:max-w-[calc((200cqw-var(--spacing-column))/3)]";
 
 /**
  * Home-page project card: the whole card is one link.
@@ -19,7 +21,7 @@ const twoColumns = "flex-1 lg:max-w-[calc((200cqw-var(--spacing-column))/3)]";
  * without scaling the text or the cover. Opening it is handled by the
  * intercepted route (see src/app/@modal): the project page grows out of this
  * card's rectangle. A project without a cover (an article) is a card of text only, which
- * fills the height of its row.
+ * fills the height of its row (its text stays at the top).
  */
 export function ProjectCard({
   project,
