@@ -3,8 +3,11 @@ import Image, { type StaticImageData } from "next/image";
 /**
  * A Figma phone prototype, cropped to the phone. Figma's player keeps a fixed margin around
  * the device (48px at the sides, 60px above and below) inside its own document, so the
- * frame is drawn that much bigger and the box cuts it off. On touch screens a still image
- * takes its place, where a prototype would get in the way of scrolling the page.
+ * frame is drawn that much bigger and the box cuts it off.
+ *
+ * A still image of the phone holds the place while Figma loads: it sits under the frame,
+ * with a "Loading prototype" tag, and Figma's page covers both as it paints. On touch
+ * screens the image is all there is, since a prototype would get in the way of scrolling.
  */
 export function DevicePrototype({
   src,
@@ -20,16 +23,16 @@ export function DevicePrototype({
   return (
     <figure className="flex w-full flex-col gap-3">
       <div className="relative aspect-[312/630] w-full overflow-hidden">
-        <p className="text-meta text-ink-muted absolute inset-0 flex items-center justify-center pointer-coarse:hidden">
-          Loading prototype
-        </p>
         <Image
           src={fallback}
           alt={title}
           fill
           sizes="(min-width: 768px) 440px, 100vw"
-          className="hidden object-contain pointer-coarse:block"
+          className="object-contain"
         />
+        <p className="bg-ink text-meta text-surface rounded-pill absolute bottom-12 left-1/2 -translate-x-1/2 px-3 py-1.5 whitespace-nowrap pointer-coarse:hidden">
+          Loading prototype
+        </p>
         <iframe
           // Chrome on iOS writes its own attribute on iframes before React loads.
           suppressHydrationWarning
