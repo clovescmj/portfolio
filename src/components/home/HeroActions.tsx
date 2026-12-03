@@ -22,7 +22,7 @@ export function HeroActions({
       onClick={(event) => {
         // A click that opens a new tab leaves this page as it is.
         const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-        // On phones the page only fades, so the button isn't held in its hover state under it.
+        // On phones About slides up as a sheet and there is no hover to hold.
         if (newTab || isPhone() || !(event.target as Element).closest('a[href="/about"]'))
           return;
         event.currentTarget.setAttribute("data-held", "");

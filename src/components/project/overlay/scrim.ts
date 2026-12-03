@@ -14,7 +14,8 @@ export const scrimClass = cn(
 /**
  * Phones: puts the scrim over the part of the page in view, with 12rem to spare above
  * and below for what shows behind the browser's own bars. The scroll is locked meanwhile.
+ * Wider than a phone (it may have been turned since), the scrim goes back to the window.
  */
 export function placeScrim(scrim: HTMLElement | null) {
-  if (scrim && isPhone()) scrim.style.top = `calc(${window.scrollY}px - 12rem)`;
+  if (scrim) scrim.style.top = isPhone() ? `calc(${window.scrollY}px - 12rem)` : "";
 }

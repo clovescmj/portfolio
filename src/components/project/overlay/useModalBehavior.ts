@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { lockScroll } from "./scrollLock";
 
 /**
  * What makes the overlay a real modal, independent of how it animates:
@@ -16,9 +17,7 @@ export function useModalBehavior(
   onClose: () => void,
 ) {
   useEffect(() => {
-    const root = document.documentElement;
-    const previousOverflow = root.style.overflow;
-    root.style.overflow = "hidden";
+    const unlockScroll = lockScroll(document.documentElement);
 
     const opener =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -36,7 +35,7 @@ export function useModalBehavior(
     }
 
     return () => {
-      root.style.overflow = previousOverflow;
+      unlockScroll();
       for (const el of inerted) el.inert = false;
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };

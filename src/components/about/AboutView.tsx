@@ -9,8 +9,8 @@ import { AboutContent, AboutIntro } from "./AboutContent";
 /**
  * The whole About me page: the home's hero, without its links and with the introduction
  * under its description, and the rest of the About content below. Shown as the standalone
- * route (/about) or inside the overlay that grows out of the home's hero (`AboutOverlay`). The hero sits where it does on the home, so opening
- * the page doesn't move it; `back` goes in the room above it.
+ * route (/about) or inside `AboutOverlay`, over the home or a case. The hero sits where it
+ * does on the home, so growing out of it doesn't move it; `back` goes in the room above it.
  */
 export function AboutView({ back }: { back: ReactNode }) {
   return (

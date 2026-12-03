@@ -29,17 +29,19 @@ import { aboutFrame, measureHero, type HeroGeometry } from "./hero-frame";
 import { useSheetDrag } from "./useSheetDrag";
 
 /**
- * The About page as a frame that grows out of the home's hero.
+ * The About page, over the home or over a case.
  *
- * It works like a project growing out of its card, with the same frame maths and DOM
- * writes: the page is real and laid out at full size, and a clip-path opens from around
- * the hero to the whole window. The page's hero starts exactly over the home's, so it
- * seems to stay while its links fade and the rest of the page comes in under it. When the
- * hero is mostly out of sight (opened from the footer), the page simply fades in and out.
+ * Opened from the home's hero it is a frame that grows out of it, with the same frame maths
+ * and DOM writes as a project growing out of its card: the page is real and laid out at full
+ * size, and a clip-path opens from around the hero to the whole window. The page's hero
+ * starts exactly over the home's, so it seems to stay while its links fade and the rest of
+ * the page comes in under it. With no hero to grow from (opened from the footer, where it is
+ * mostly out of sight, or over a case) the page simply fades in and out.
  *
- * On phones it is a sheet, as iOS has them: a window that slides up over the dimmed home,
- * leaving a strip of it in sight, and that can be pulled back down (`useSheetDrag`). Inside, the close button sits where it does on a case, and
- * the page opens more compactly (`data-sheet`, see AboutView and Hero).
+ * On phones it is a sheet, as iOS has them: a window that slides up over the dimmed page,
+ * leaving a strip of it in sight, and that can be pulled back down (`useSheetDrag`). Inside,
+ * the close button sits where it does on a case, and the page opens more compactly
+ * (`data-sheet`, see AboutView and Hero).
  */
 export function AboutOverlay({
   title,

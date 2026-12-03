@@ -13,7 +13,8 @@ const REST_MS = 100;
 /**
  * The phone sheet's drag to close, as on iOS: with its content at the top, pulling down
  * moves the sheet with the finger (`paint`, 1 open → 0 gone). Let go far or fast enough
- * and `onDismiss` takes it from there; otherwise it springs back.
+ * and `onDismiss` takes it from there; otherwise it springs back, and can be caught again
+ * on the way.
  *
  * Touch events, not pointer events: a scrolling box takes the pointer away, and only
  * cancelling the first `touchmove` keeps the browser from scrolling instead.
@@ -37,7 +38,8 @@ export function useSheetDrag(
     const el = sheet.current;
     if (!el) return;
 
-    let start: { x: number; y: number } | null = null;
+    /** Where the finger came down, and how open the sheet was then. */
+    let start: { x: number; y: number; from: number } | null = null;
     let dragging = false;
     let last = { y: 0, time: 0 };
     let velocity = 0;
@@ -66,10 +68,14 @@ export function useSheetDrag(
       const touch = event.touches[0];
       // A second finger ends the drag.
       if (event.touches.length > 1 || !touch) return release(false);
-      if (!isPhone() || closing.current || progress.current < 1 || el.scrollTop > 0)
-        return;
+      if (!isPhone() || closing.current || el.scrollTop > 0) return;
+      // Part way and not springing back: it is still on its way in.
+      const caught = progress.current < 1;
+      if (caught && !settling) return;
       settling?.stop();
-      start = { x: touch.clientX, y: touch.clientY };
+      // A sheet caught on its way back is already in the finger's hand.
+      dragging = caught;
+      start = { x: touch.clientX, y: touch.clientY, from: progress.current };
       last = { y: touch.clientY, time: event.timeStamp };
       velocity = 0;
     };
@@ -91,12 +97,14 @@ export function useSheetDrag(
       const elapsed = event.timeStamp - last.time;
       if (elapsed > 0) velocity = (touch.clientY - last.y) / elapsed;
       last = { y: touch.clientY, time: event.timeStamp };
-      paint(1 - Math.max(y, 0) / el.offsetHeight);
+      paint(Math.min(start.from - y / el.offsetHeight, 1));
     };
 
     const onEnd = (event: TouchEvent) => {
       const speed = event.timeStamp - last.time > REST_MS ? 0 : velocity;
-      const far = 1 - progress.current > DISMISS_DISTANCE;
+      // A touch that never moved the sheet doesn't close it.
+      const moved = start !== null && last.y !== start.y;
+      const far = moved && 1 - progress.current > DISMISS_DISTANCE;
       // Flicked back up: stay, however far it had come.
       release(speed > DISMISS_VELOCITY || (far && speed >= 0));
     };

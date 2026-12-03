@@ -126,8 +126,9 @@ export function Hero({
         </div>
         {/* The room the portrait takes; what is inside is what the overlay moves. Below `md`
             it is a small upright frame in the top right corner, up in the room above the hero,
-            clear of the heading's second line. On the page from `xl`, where the frame is taller, its last 40px don't count
-            (`-mb-10`), so it doesn't push what comes after the text further down. */}
+            clear of the heading's second line. On the page from `xl`, where the frame is
+            taller, its last 40px don't count (`-mb-10`), so it doesn't push what comes after
+            the text further down. */}
         <div
           {...overlayAnchor("portrait")}
           className={cn(
