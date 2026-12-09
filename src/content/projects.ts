@@ -63,7 +63,7 @@ export const projects: readonly Project[] = [
     slug: "loft-app",
     title: "Loft App",
     summary:
-      "Loft had no mobile app, only a slow, high-bounce mobile site. As founding product designer, I led the app from MVP to a personalized native experience, raising lead-to-schedule conversion 16% and ranking top 10 in its App Store category.",
+      "Loft had no mobile app, only a slow, high-bounce mobile site. As founding senior product designer, I led the app from MVP to a personalized native experience, doubling lead-to-schedule conversion compared with desktop and ranking top 10 in its App Store category.",
     company: "Loft",
     disciplines: ["Mobile App", "Product Strategy", "A/B Testing"],
     cover: loftCover,

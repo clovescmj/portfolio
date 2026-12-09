@@ -52,9 +52,9 @@ export const loftApp = {
     text: "In 2021, Loft, a real estate technology company, was the only one in its sales segment without an app. Most visits came from its mobile website, which did much worse than desktop. Loft put together a team to build an app with a more personalized search, to raise lead-to-schedule (L2S) conversion and win market share.",
     stats: [
       { value: "84%", label: "Total visits", caption: "From the mobile site" },
-      { value: "82%", label: "Bounce rate", caption: "66% on Desktop" },
-      { value: "10s", label: "Load time", caption: "2s on Desktop" },
-      { value: "1.4", label: "Avg. pageviews", caption: "2.2 on Desktop" },
+      { value: "82%", label: "Bounce rate", caption: "66% on desktop" },
+      { value: "10s", label: "Load time", caption: "2s on desktop" },
+      { value: "1.4", label: "Avg. pageviews", caption: "2.2 on desktop" },
     ],
     research: "What users said",
     findings: [
@@ -129,16 +129,16 @@ export const loftApp = {
       title: "Key Findings",
       topics: [
         {
-          title: "Content matters",
+          title: "Listings matter most",
           tag: "A/B Test",
           body: "People preferred to go straight to the listings after picking a city, and filter later.",
         },
         {
-          title: "Search context",
+          title: "Search filters",
           body: "Some filter combinations from onboarding returned no results at all.",
         },
         {
-          title: "Interactive search",
+          title: "Exploration",
           body: "People missed a map to explore a region without choosing neighborhoods.",
         },
         {
@@ -150,7 +150,7 @@ export const loftApp = {
     abTest: {
       title: "A/B Test",
       headline: "Conversion grew 16%",
-      text: "We tested the first finding. Version B removed two steps, neighborhoods and property filters, and led to 16% more visit bookings than version A. We then changed the onboarding.",
+      text: "We tested the first finding. Version B removed two steps, neighborhoods and property filters, and raised the L2S rate 16% over version A. We then changed the onboarding.",
       image: abtest,
       alt: "A/B test comparison of the onboarding flow, before and after removing the filter-first steps, with a 16% increase in L2S conversion rate",
     },
@@ -171,7 +171,7 @@ export const loftApp = {
     },
     propertyFeedback: {
       title: "Property Feedback",
-      text: "A like or dislike goes back into the recommendation engine, which uses that property as a reference for what to show next. It also measured satisfaction.",
+      text: "A like or dislike goes back into the recommendation engine, which uses that property as a reference for what to show next. It also measures satisfaction.",
       prototype: {
         src: "https://embed.figma.com/proto/ybSunSwwHgQMKjleqmU4V1/Loft-App?node-id=8-7737&t=VmWmKHpo8vPLkJwV-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=8%3A7737&embed-host=share&hide-ui=1",
         title: "Property Feedback prototype",
@@ -203,7 +203,7 @@ export const loftApp = {
       topics: [
         {
           title: "Team integration",
-          body: "Working closely together kept our agreements well aligned.",
+          body: "Working closely with product and engineering kept everyone aligned on what we agreed.",
         },
         {
           title: "Documentation",
@@ -215,11 +215,11 @@ export const loftApp = {
         },
         {
           title: "Data",
-          body: "We used data to make our decisions.",
+          body: "Data guided our decisions, like the A/B test that cut two onboarding steps.",
         },
         {
           title: "User research",
-          body: "It changed some of our paths and confirmed others.",
+          body: "Research changed some of our paths, like the onboarding, and confirmed others.",
         },
       ],
     },
