@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
 import { cn } from "@/lib/cn";
+import { Diagram } from "./parts";
 import { sectionDelay, sectionEnter } from "@/lib/enter";
 
 /**
@@ -277,8 +278,21 @@ export function MediaImage({ image, alt }: { image: StaticImageData; alt: string
   );
 }
 
-/** A wide diagram, scrolling sideways where it would be too small to read. */
-export function WideImage({ image, alt }: { image: StaticImageData; alt: string }) {
+/**
+ * A wide diagram, scrolling sideways where it would be too small to read. By default it runs
+ * edge to edge on small screens (see `Diagram`); `bleed={false}` keeps it inside its box, for
+ * one that sits in a panel.
+ */
+export function WideImage({
+  image,
+  alt,
+  bleed = true,
+}: {
+  image: StaticImageData;
+  alt: string;
+  bleed?: boolean;
+}) {
+  if (bleed) return <Diagram image={image} alt={alt} />;
   return (
     <div className="overflow-x-auto">
       <PageImage

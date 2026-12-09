@@ -46,9 +46,12 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           align="start"
           // On a phone the diagram keeps a readable size and scrolls sideways.
           media={
-            <div className="max-md:overflow-x-auto">
-              <div className="max-md:w-[56rem]">
-                <MediaImage image={problem.image} alt={problem.alt} />
+            <div className="max-md:full-bleed max-md:overflow-x-auto">
+              {/* The margins sit inside the scrolling box, so the one at the end is kept. */}
+              <div className="max-md:px-gutter max-md:w-max">
+                <div className="max-md:w-[40rem]">
+                  <MediaImage image={problem.image} alt={problem.alt} />
+                </div>
               </div>
             </div>
           }

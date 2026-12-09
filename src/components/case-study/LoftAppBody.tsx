@@ -132,7 +132,7 @@ export function LoftAppBody({ content }: { content: Content }) {
           <Subsection>
             <Panel>
               <Group title={mvp.plan.title}>
-                <WideImage image={mvp.plan.image} alt={mvp.plan.alt} />
+                <WideImage image={mvp.plan.image} alt={mvp.plan.alt} bleed={false} />
               </Group>
             </Panel>
           </Subsection>
