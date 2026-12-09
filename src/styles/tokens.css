@@ -152,6 +152,7 @@
   --duration-hover: 300ms; /* hover feedback in and out */
   --duration-color: 400ms; /* hover colour change of the pill button and underlined links */
   --duration-slide: 400ms; /* a bar sliding in or out of the screen */
+  --duration-lift: 600ms; /* a picture rising off the page under the pointer, and settling back */
   --duration-fade: 700ms; /* a carousel slide coming into the spotlight, where it can't follow the scroll */
   --delay-overlay-enter: 350ms; /* sections wait for an overlay to open before they come in */
 
@@ -197,6 +198,10 @@
   /* A button floating over the page: resting just above it, and lifted higher on hover. */
   --shadow-float: 0 1px 4px rgb(0 0 0 / 0.05);
   --shadow-float-hover: 0 4px 12px rgb(0 0 0 / 0.09);
+  /* A screenshot lying on the page: just lifted off it, soft all round. */
+  --shadow-picture: 0 2px 16px rgb(0 0 0 / 0.1);
+  /* …and lifted higher under the pointer, as it opens larger on a click. */
+  --shadow-picture-hover: 0 14px 36px rgb(0 0 0 / 0.16);
   /* An overlay's frame while it grows over the page: soft and wide, never harsh. */
   --shadow-overlay: 0 14px 40px -8px rgb(0 0 0 / 0.14), 0 3px 12px rgb(0 0 0 / 0.05);
 

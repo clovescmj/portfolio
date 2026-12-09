@@ -21,6 +21,22 @@ export const prefersReducedMotion = () =>
 export const isPhone = () => window.matchMedia("(width < 48rem)").matches;
 
 /**
+ * A picture growing out of the page to be seen larger, and back (ZoomableImage): as Apple
+ * opens a photo, a spring with no bounce, as it follows a click, not a throw.
+ */
+export const ZOOM_SPRING = {
+  type: "spring",
+  visualDuration: 0.4,
+  bounce: 0,
+  // Finer than the card's: the picture moves hundreds of pixels, 1% of that would show.
+  restDelta: 0.001,
+  restSpeed: 0.01,
+} as const;
+
+/** The page behind a zoomed picture darkens, and clears, quicker than the picture moves. */
+export const ZOOM_DIM_DURATION = 0.2;
+
+/**
  * On phones a card expands as in the App Store, and About comes up as a sheet (both timed
  * from recordings of iOS): a spring with no bounce, there in about 0.3s both ways.
  */

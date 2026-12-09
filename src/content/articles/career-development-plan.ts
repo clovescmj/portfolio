@@ -7,7 +7,7 @@ export const careerDevelopmentPlan: ArticleContent = {
       blocks: [
         {
           kind: "paragraph",
-          text: "At Unico I was the line manager for a team of four product designers working across B2B and B2C products. One designer on the team was solid on craft and delivery, and two things were holding her back from the next level. Her work wasn't visible to the stakeholders and the committee who decide promotions. And a few specific technical gaps limited the kind of problems she could take on alone.",
+          text: "At unico I was the line manager for a team of four product designers working across B2B and B2C products. One designer on the team was solid on craft and delivery, and two things were holding her back from the next level. Her work wasn't visible to the stakeholders and the committee who decide promotions. And a few specific technical gaps limited the kind of problems she could take on alone.",
         },
         {
           kind: "paragraph",
@@ -20,11 +20,11 @@ export const careerDevelopmentPlan: ArticleContent = {
       blocks: [
         {
           kind: "paragraph",
-          text: "We built an Individual Development Plan (IDP) together. For each growth area, we defined concrete activities within a set timeframe, so she had a list she could actually execute and we could both check against.",
+          text: "We built an Individual Development Plan (IDP) together, around three growth areas: influence on the team, visibility with stakeholders, and technical skills. For each one, we defined concrete activities within a set timeframe, so she had a list she could actually execute and we could both check against.",
         },
         {
           kind: "paragraph",
-          text: "For example, visibility started with her influence on the team, and under “Increase influence on the team” we listed:",
+          text: "For example, under “Increase influence on the team” we listed:",
         },
         {
           kind: "list",
@@ -37,7 +37,7 @@ export const careerDevelopmentPlan: ArticleContent = {
         },
         {
           kind: "paragraph",
-          text: "The technical skills and stakeholder visibility got the same treatment, each one broken into activities with a timeframe.",
+          text: "The other two areas got the same treatment, each one broken into activities with a timeframe.",
         },
         {
           kind: "paragraph",
@@ -51,6 +51,16 @@ export const careerDevelopmentPlan: ArticleContent = {
         {
           kind: "paragraph",
           text: "She received 5/5 performance ratings and approved salary increases in both cycles. In the second one, the performance committee approved her promotion to senior.",
+        },
+        {
+          kind: "timeline",
+          items: [
+            { label: "Cycle 1", points: ["5/5 performance rating", "Salary increase"] },
+            {
+              label: "Cycle 2",
+              points: ["5/5 performance rating", "Salary increase", "Promoted to senior"],
+            },
+          ],
         },
       ],
     },

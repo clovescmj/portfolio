@@ -2,22 +2,21 @@ import commsMap from "@/assets/images/articles/comms-map.png";
 import type { ArticleContent } from "./types";
 
 export const commsMapSkill: ArticleContent = {
+  opening: {
+    image: commsMap,
+    alt: "The Comms Map skill's visual timeline of a communication journey, grouped by step, with each message linked to its template",
+  },
   sections: [
     {
-      heading: "Rules Nobody Could See",
+      heading: "Context",
       blocks: [
         {
           kind: "paragraph",
-          text: "QuintoAndar's communication rules, over 500 of them with 2,500+ templates across email, WhatsApp, and SMS, lived entirely in code. Teams like property intake inspections couldn't get a real answer about their own communication cadence. Even engineering had to investigate events one by one to know what each of them triggered. The maps people built by hand in Figma went stale as soon as anything changed.",
+          text: "The rules and templates, across email, WhatsApp and SMS, lived entirely in code. Teams like property intake inspections couldn't get a real answer about their own communication cadence. Even engineering had to investigate events one by one to know what each of them triggered. The maps people built by hand in Figma went stale as soon as anything changed.",
         },
-      ],
-    },
-    {
-      heading: "Picking It Back Up",
-      blocks: [
         {
           kind: "paragraph",
-          text: "Early on, I was on Comms System, the team responsible for this system, and we had a plan to give the rest of the company real visibility. The first tool we shipped let people browse templates by channel. The second was a journey-level view showing what fires for whom, in what sequence, and with what fallback. Other work took priority, and I moved to a different team before it shipped.",
+          text: "I used to work on Comms System, the team that owns these rules. We planned two tools to make them visible to the rest of the company. The first, a way to browse templates by channel, shipped. The second, a view of each journey showing what fires for whom, in what order and with what fallback, didn’t: other work took priority, and I moved to a different team.",
         },
         {
           kind: "paragraph",
@@ -26,7 +25,7 @@ export const commsMapSkill: ArticleContent = {
       ],
     },
     {
-      heading: "How It Works",
+      heading: "What I did",
       blocks: [
         {
           kind: "paragraph",
@@ -48,19 +47,14 @@ export const commsMapSkill: ArticleContent = {
           kind: "paragraph",
           text: "With those five details up front (business, persona, journey range, timeframe, region), it skips the back-and-forth and infers whatever you leave out.",
         },
-        {
-          kind: "image",
-          image: commsMap,
-          alt: "The Comms Map skill's visual timeline of a communication journey, grouped by step, with each message linked to its template",
-        },
       ],
     },
     {
-      heading: "Who Uses It Now",
+      heading: "Outcome",
       blocks: [
         {
           kind: "paragraph",
-          text: "I refined it until I was happy with it, then shared it with the design team. They took it further and embedded a live template preview directly into the page. The PMM team, mapping communications ahead of a migration to Salesforce Marketing Cloud, adopted it to get more visibility into that work. Product came to me directly to use it for their own mapping. And the Comms System team, the one I'd left, ended up building a deeper version of the same idea for themselves, using my skill as the reference for the criteria theirs should follow.",
+          text: "Once it worked well, I shared it with the design team. They took it further and embedded a live template preview directly into the page. The PMM team, mapping communications ahead of a migration to Salesforce Marketing Cloud, adopted it to get more visibility into that work. Product came to me directly to use it for their own mapping. And the Comms System team, the one I'd left, ended up building a deeper version of the same idea for themselves, using my skill as the reference for the criteria theirs should follow.",
         },
       ],
     },

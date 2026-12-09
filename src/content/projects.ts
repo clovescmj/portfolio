@@ -87,7 +87,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "comms-map-skill",
-    title: "Building a Skill for Communications Visibility",
+    title: "Building an AI Skill for Communications Visibility",
     summary:
       "QuintoAndar's messaging system had grown to 500+ rules and 2,500+ templates with no unified view of what a customer actually received. I built an AI agent skill that maps any communication journey on demand, no ticket to engineering needed.",
     company: "QuintoAndar",

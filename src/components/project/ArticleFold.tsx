@@ -22,7 +22,7 @@ export function ArticleFold({
   children: ReactNode;
 }) {
   return (
-    <div className="relative">
+    <div className="@container relative">
       <div
         aria-hidden
         className={cn(heroBand, "absolute inset-x-0 top-0 h-[40rem] max-md:hidden")}
