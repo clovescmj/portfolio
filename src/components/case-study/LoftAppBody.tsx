@@ -60,23 +60,32 @@ export function LoftAppBody({ content }: { content: Content }) {
           it was built on. */}
       <DarkBand labelledBy="vision-title" spaced>
         <div className="gap-x-column grid gap-y-12 md:grid-cols-6 md:gap-y-20">
-          <div className="flex flex-col gap-4 md:col-span-4">
+          <div className="flex flex-col gap-4 md:col-span-3 xl:col-span-4">
             <h2 id="vision-title" className="text-label text-surface-muted">
               {vision.title}
             </h2>
             <p className="text-statement text-balance">{vision.statement}</p>
           </div>
-          <div className="rounded-card relative aspect-[635/900] w-full max-w-[20rem] overflow-hidden md:col-span-2 md:col-start-5 md:row-span-2 md:row-start-1 md:self-center md:justify-self-end xl:aspect-auto xl:max-w-none xl:self-stretch">
-            <PageImage
-              src={vision.image}
-              alt={vision.alt}
-              fill
-              sizes="(min-width: 1280px) 500px, 320px"
-              className="object-cover object-top"
-            />
+          <div className="@container relative aspect-[529/793] w-full md:col-span-3 md:col-start-4 md:row-span-2 md:row-start-1 md:self-start md:justify-self-end xl:col-span-2 xl:col-start-5 xl:aspect-auto xl:self-stretch">
+            {/* The frame follows the room it has; only the photo adjusts inside it. */}
+            <div className="rounded-t-arch rounded-b-card absolute inset-0 overflow-hidden">
+              <PageImage
+                src={vision.image}
+                alt={vision.alt}
+                fill
+                sizes="(min-width: 1280px) 500px, 320px"
+                className="object-cover object-[85%_center]"
+              />
+              <PageImage
+                src={vision.card}
+                alt={vision.cardAlt}
+                sizes="(min-width: 1280px) 330px, 260px"
+                className="absolute bottom-[14.5cqw] left-[14.5%] h-auto w-[71%]"
+              />
+            </div>
           </div>
-          <div className="gap-x-column grid gap-y-12 md:col-span-4 md:grid-cols-4">
-            <div className="flex flex-col gap-6 md:col-span-2">
+          <div className="gap-x-column grid gap-y-12 md:col-span-3 xl:col-span-4 xl:grid-cols-4">
+            <div className="flex flex-col gap-6 xl:col-span-2">
               <h3 className="text-label text-surface-muted">{vision.principlesTitle}</h3>
               <ul className="flex flex-col gap-3">
                 {vision.principles.map((principle) => (
@@ -86,7 +95,7 @@ export function LoftAppBody({ content }: { content: Content }) {
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col gap-6 md:col-span-2">
+            <div className="flex flex-col gap-6 xl:col-span-2">
               <h3 className="text-label text-surface-muted">{vision.searchTitle}</h3>
               <div className="flex flex-col gap-8">
                 {vision.search.map((group) => (

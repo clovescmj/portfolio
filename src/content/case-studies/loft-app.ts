@@ -6,6 +6,7 @@ import homeFeedPhone from "@/assets/images/loft/home-feed-phone.webp";
 import mvp from "@/assets/images/loft/mvp.webp";
 import onboardingScreens from "@/assets/images/loft/onboarding-screens.png";
 import productVision from "@/assets/images/loft/product-vision.webp";
+import productVisionCard from "@/assets/images/loft/product-vision-card.png";
 import propertyFeedback from "@/assets/images/loft/property-feedback.webp";
 import propertyFilterOnboarding from "@/assets/images/loft/property-filter-onboarding.webp";
 import releasePlan from "@/assets/images/loft/release-plan.png";
@@ -99,7 +100,10 @@ export const loftApp = {
       },
     ],
     image: productVision,
-    alt: "Portrait of a woman behind a plant, with a floating property listing card",
+    alt: "Portrait of a smiling woman holding a plant",
+    card: productVisionCard,
+    cardAlt:
+      "Property listing card: R$ 1.120.000, R. Borges Lagoa, Vila Mariana, 2 bedrooms, 1 suite, 1 parking spot, 85 m²",
   },
   mvp: {
     eyebrow: "MVP",

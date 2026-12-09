@@ -137,6 +137,7 @@
   --radius-card-sm: 0.5rem; /* 8: a card on a phone */
   --radius-screen: 1rem; /* 16: a screenshot of a whole window, from 768px up */
   --radius-pill: 6.25rem; /* 100 */
+  --radius-arch: 50cqw; /* the top of an arch: a half circle of the frame's width (inside an @container) */
 
   /* ── Motion ──────────────────────────────────────────────────── */
   /* Gentle start, most of the travel early, long soft landing: the page-load entrance.
