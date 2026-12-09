@@ -8,9 +8,9 @@ export const about = {
   expertise: {
     title: "Expertise",
     items: [
-      "Lead design across multiple teams, working side by side with product managers and engineers.",
+      "Lead design across teams, alongside product managers and engineers.",
       "Craft interfaces and prototypes backed by research, testing and data.",
-      "Bring AI into design workflows to make production repeatable at scale.",
+      "Use AI to build real products and ship them to production.",
       "Mentor designers to develop their craft and advance their career.",
     ],
   },
