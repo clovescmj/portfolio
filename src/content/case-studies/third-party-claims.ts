@@ -10,7 +10,7 @@ export const thirdPartyClaims = {
     title: "Context",
     paragraphs: [
       "Youse is a Brazilian digital insurance company offering customizable car, home, and life insurance policies online, and one of the first to introduce peer-to-peer insurance in Brazil.",
-      "As a founding product designer, I helped shape the entire buyer experience and worked on the user experience for claim analysis, third-party claims, and car inspections. Back in 2019, I joined the Claim Squad and became responsible for the end-to-end experience of Youse's claims ecosystem.",
+      "As a founding product designer, in 2019 I joined the Claim Squad, responsible for the end-to-end claims experience.",
     ],
   },
   problem: {
@@ -30,7 +30,6 @@ export const thirdPartyClaims = {
       title: "Claim Data",
       paragraphs: [
         "Third-party claims were the second most common claim type, right behind collision, representing 23% of all claims filed in a 12-month period.",
-        "Third parties still had to call our support team to file a claim, and that call volume was driving a growing number of support tickets and operational cost.",
       ],
       stats: [
         {
@@ -61,8 +60,8 @@ export const thirdPartyClaims = {
     opportunities: {
       title: "Opportunities",
       columns: [
-        "To file a third-party claim, our customers still needed to call our support team.",
-        "Youse had an increasing number of support tickets and operational cost for third-party claims.",
+        "Let third parties file online, without waiting on the phone.",
+        "Keep customers’ phone numbers private, and tell them when the third party’s case is resolved.",
       ],
     },
   },
@@ -70,7 +69,7 @@ export const thirdPartyClaims = {
     title: "Strategy & Goals",
     columns: [
       "Let customers report a third-party accident in the app, and give third parties a web-based experience to file the claim.",
-      "The existing third-party claim experience was far from what Youse desired to offer to its customers and other people involved. We wanted to make it easier and offer a digital self-service experience. Customers could already file a claim in the app, but not yet for third-party coverage.",
+      "Take third-party claims off the phone, cutting support tickets and cost.",
     ],
   },
   solution: {
@@ -99,7 +98,7 @@ export const thirdPartyClaims = {
       title: "Interview & Usability Test",
       paragraphs: [
         "After the final design review with the team, I set up a usability test using the prototype to validate if it was usable and understandable by our users.",
-        "I built a research plan to support our research planning, ensure we had a clear goal, and make sure we could answer the following questions:",
+        "I wrote a research plan with a clear goal and two questions to answer:",
       ],
       listLabel: "What did we want to know?",
       list: [
@@ -110,7 +109,7 @@ export const thirdPartyClaims = {
         {
           image: researchCanvas,
           alt: "Research canvas used to plan the usability test",
-          caption: "A research canvas is a tool to help organize research.",
+          caption: "The research canvas I used to plan the test.",
         },
         {
           image: researchPlan,
@@ -123,12 +122,12 @@ export const thirdPartyClaims = {
       title: "Interview Findings",
       items: [
         {
-          title: "Anguish",
+          title: "Uncertainty",
           body: "They don't know what the process is like.",
         },
         {
           title: "Frustration",
-          body: "File a claim without being guilty of the accident.",
+          body: "Having to file a claim for an accident that wasn’t their fault.",
         },
         {
           title: "Anxiety",
@@ -136,7 +135,7 @@ export const thirdPartyClaims = {
         },
         {
           title: "Mistrust",
-          body: "They do not feel that the police, the insurer, the dispatcher want to help.",
+          body: "They don’t feel that the police, the insurer or anyone else involved wants to help.",
         },
       ],
       quote: {
@@ -149,15 +148,15 @@ export const thirdPartyClaims = {
       steps: [
         {
           title: "Step 1: Driver and car information",
-          body: "Users, the third parties, couldn't tell whether we were asking about them or about the insured person.",
+          body: "Users, the third parties, couldn’t tell whether we were asking about them or about the insured person. I made it clear the questions were about them.",
         },
         {
           title: "Step 2: Date and address",
-          body: "The person doesn't always know the zip code of the place where the accident happened, so the map helped to find the location without breaking the experience.",
+          body: "Users said they wouldn’t know the zip code of the place where the accident happened. The map in the flow already solved it: they mark the spot and the zip code fills in on its own.",
         },
         {
           title: "Success screen: Claim filed",
-          body: "Users didn't know what would happen next. Most said they'd still call support to find out, and some took a screenshot of the confirmation just to keep a record.",
+          body: "Users didn’t know what would happen next. Most said they’d still call support to find out, and some took a screenshot of the confirmation just to keep a record. I added the next steps: a confirmation by email and SMS, the claim analysis and its result.",
         },
       ],
     },
@@ -166,7 +165,7 @@ export const thirdPartyClaims = {
     title: "Impact",
     headline:
       "Within the first four weeks after launch, 40% of third-party claims came in through the new digital self-service journey instead of by phone.",
-    body: "Support ticket volume and operational cost for third-party claims dropped as a direct result of removing the phone call requirement, though we didn't track those two as a hard percentage.",
+    body: "Support tickets and operational cost for third-party claims went down, though we didn’t measure by how much.",
     stats: [
       {
         value: "40%",
