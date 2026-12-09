@@ -27,11 +27,29 @@ export function UnderlineLink({
   className,
   size = "meta",
   tone = "light",
+  hitArea = true,
   ...props
 }: ComponentPropsWithRef<"a"> & {
   /** `body` when the link sits in, or beside, body text; `lead` beside lead text. */
   size?: "meta" | "body" | "lead";
   tone?: "light" | "dark";
+  /** On a touch screen, the room a finger gets: 44px tall, though the text is shorter.
+   *  Off for a link inside running text, where it would cover the lines around it. */
+  hitArea?: boolean;
 }) {
-  return <a className={cn(underlineLink(size, tone), className)} {...props} />;
+  return (
+    <a
+      className={cn(
+        underlineLink(size, tone),
+        hitArea &&
+          // Invisible, so the look is the same; the lead size is taller to begin with.
+          "relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:content-['']" +
+            (size === "lead"
+              ? " pointer-coarse:after:-inset-y-2.5"
+              : " pointer-coarse:after:-inset-y-3"),
+        className,
+      )}
+      {...props}
+    />
+  );
 }

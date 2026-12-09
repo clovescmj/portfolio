@@ -99,8 +99,8 @@ export function Dots({
           aria-current={index === active}
           onClick={() => onShow(index)}
           // The padding is the click area: the whole height of the pill, and up to the
-          // next dot on each side.
-          className="cursor-pointer px-2 py-4"
+          // next dot on each side. On a touch screen it also reaches 2px past the pill, for 44.
+          className="relative cursor-pointer px-2 py-4 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:after:content-['']"
         >
           <span
             className={cn(

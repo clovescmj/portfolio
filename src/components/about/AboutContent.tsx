@@ -127,6 +127,7 @@ export function AboutContent() {
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lead"
+                hitArea={false}
               >
                 {beyondWork.label.text}
               </UnderlineLink>
@@ -139,6 +140,7 @@ export function AboutContent() {
                 target="_blank"
                 rel="noopener noreferrer"
                 size="lead"
+                hitArea={false}
               >
                 {beyondWork.extension.text}
               </UnderlineLink>

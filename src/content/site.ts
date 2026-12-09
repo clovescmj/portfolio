@@ -19,6 +19,6 @@ export const site = {
       kind: "external",
       href: "https://linkedin.com/in/clovescardoso",
     },
-    { label: "Resumé", kind: "download", href: "/files/Cloves%20Resume.pdf" },
+    { label: "Resume", kind: "download", href: "/files/Cloves%20Resume.pdf" },
   ],
 } as const;
