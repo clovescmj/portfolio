@@ -121,7 +121,7 @@ export function AboutContent() {
           </h2>
           <div className="text-lead text-ink-muted flex max-w-[40rem] flex-col gap-4 lg:col-span-4 lg:col-start-3">
             <p>
-              You’ll find me being a dad, going to shows, running a{" "}
+              You’ll find me being a dad, going to shows, running an{" "}
               <UnderlineLink
                 href={beyondWork.label.href}
                 target="_blank"

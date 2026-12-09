@@ -93,7 +93,7 @@ export const about = {
   beyondWork: {
     title: "Beyond Work",
     label: {
-      text: "small batch record label",
+      text: "independent music label",
       href: "https://forkha.bandcamp.com/",
     },
     extension: {
