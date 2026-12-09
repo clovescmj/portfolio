@@ -44,32 +44,31 @@ export const contractTemplateManagement = {
       topics: [
         {
           title: "Legal depends on engineering",
-          body: "Legal owns the content, but every change needs an engineer to rewrite the HTML.",
+          body: "Legal owns the content of the contract templates, but engineering has to implement every change.",
         },
         {
           title: "Open editing",
-          body: "Analysts could rewrite attachment clauses, with no permissions.",
+          body: "Analysts could edit any attachment clause, and a single mistake could create a legal risk.",
         },
         {
           title: "No audit trail",
-          body: "No record of who changed what, a serious gap ahead of an IPO.",
+          body: "No record of who changed what, a serious gap ahead of the IPO.",
         },
       ],
     },
     interviews: {
       eyebrow: "From the interviews",
-      title: "Analysts needed to edit attachments",
-      lead: "I interviewed five Operations analysts and three people from Legal. The analysts said they needed to edit attachments, because every negotiation has details a standard template can’t cover.",
+      title: "The freedom analysts needed was also the risk",
+      lead: "Every negotiation has details a standard template can’t cover.",
       paragraphs: [
-        "That freedom was exactly what created the risk. Work done by hand across parallel tools could put errors into the contract, and Legal feared an edit could expose the company.",
-        "So I designed it to let them edit the variables, never the standard legal text. The few cases a template can’t cover will get their own open field, which is easier to control.",
+        "I interviewed five Operations analysts and three people from Legal. The analysts needed to edit attachments to fit each negotiation, and that freedom was exactly what created the risk. Work done by hand across parallel tools could put errors into the contract, and Legal feared an edit could expose the company.",
       ],
     },
   },
   solution: {
     eyebrow: "Solution",
     title: "Bringing every template into one place",
-    text: "I designed a system in MagicLink, the company’s internal tools platform, that lets the Legal team create and manage contract and attachment templates, without depending on engineering.",
+    text: "I designed a system in MagicLink, the company’s internal tools platform, that lets the Legal team create and manage contract and attachment templates, so Legal no longer waits on engineering to code each change.",
     screens: [
       {
         image: contractsList,
@@ -112,17 +111,19 @@ export const contractTemplateManagement = {
   newProcess: {
     eyebrow: "New process",
     title: "Handing the process to Legal",
-    text: "Legal keeps its own way of writing and reviewing a template, then adds its Google Sheets link. A backend service reads the document and turns it into HTML. For now, engineering only checks that the tool is working. That step is temporary. After it, Legal will do it all on its own.",
+    text: "Legal now submits its own templates, and a service implements them.",
+    body: "Legal still writes and reviews each template in its own documents. Then, in MagicLink, it adds a summary of the change and the Google Sheets link, and submits it. A backend service turns the document into HTML, with no engineer coding the change. For now, engineering reviews each version and tests it in staging, a guardrail until the service is proven. After that, Legal will do it all on its own.",
     image: creationProcess,
     alt: "The new contract and attachment version creation process, from template upload through review to publication",
   },
   attachments: {
     eyebrow: "For Operations",
     title: "Editing without touching the legal text",
-    text: "On the contract page, the analyst picks an approved template, fills in the variables, previews the final document and adds it to the contract. The standard legal text stays locked. Try it here.",
+    text: "Analysts still adapt each contract, but only through the variables Legal defined.",
+    body: "From the client’s contract page, they pick a template Legal set up, fill in its variables and preview the final document. The few cases a template can’t cover will get their own open field, which is easier to control. With the legal text locked, a mistake can no longer change it.",
     ai: {
-      title: "AI saved building each drawer by hand",
-      body: "With about 15 attachment templates to cover, I used an internal AI design tool, built by the platform team, that turns each legal spec into a drawer in Figma, a panel that slides in from the side, using the design system. I took the property improvements drawer further, into working HTML, so the backend team could start building against it.",
+      title: "Designing 15 screens with AI",
+      body: "With about 15 attachment templates to cover, I used an internal AI design tool to turn Legal’s documents and their specs into screens in Figma, built with the design system. I then took one of them, the property improvements screen shown here, into working HTML, so the backend team could start building against it.",
     },
     prototype: {
       src: "/files/add-attachment.html",
@@ -132,19 +133,19 @@ export const contractTemplateManagement = {
   impact: {
     eyebrow: "Highlights",
     title: "What changed",
-    text: "What is different now for Legal and Operations.",
+    text: "Each pain point from the start now has an answer.",
     results: [
       {
-        title: "No more hand-coded HTML",
-        body: "Legal adds a link and a service builds the HTML.",
+        title: "Templates go live without coding",
+        body: "Legal submits a new version and the contract is implemented automatically. For now, engineering only reviews it.",
       },
       {
-        title: "Attachments are locked down",
-        body: "Analysts can no longer rewrite the standard legal text.",
+        title: "Analysts adapt contracts safely",
+        body: "They edit only the variables Legal defined, so a mistake can no longer change the legal text.",
       },
       {
-        title: "Every version is on record",
-        body: "The template list shows who created each version and when it was approved.",
+        title: "The audit gap is closed",
+        body: "Every version records who created it and when it was approved, ahead of the IPO.",
       },
     ],
   },

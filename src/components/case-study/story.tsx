@@ -125,6 +125,7 @@ export function Chapter({
   eyebrow,
   title,
   text,
+  body,
   narrow,
   aside,
   media,
@@ -138,6 +139,8 @@ export function Chapter({
   eyebrow?: string;
   title: string;
   text?: string;
+  /** The rest of the text in smaller type, under the lead. */
+  body?: string;
   /** See `Headline`. Only without media. */
   narrow?: boolean;
   /** More to read under the lead, beside the media. */
@@ -168,6 +171,7 @@ export function Chapter({
               {title}
             </h2>
             {text && <p className="text-lead text-ink-muted text-pretty">{text}</p>}
+            {body && <p className="text-body text-ink-muted text-pretty">{body}</p>}
             {aside && <div className="flex flex-col gap-6 pt-6">{aside}</div>}
           </div>
           <div className="lg:col-span-4">{media}</div>
@@ -178,8 +182,15 @@ export function Chapter({
           title={title}
           titleId={`${id}-title`}
           narrow={narrow}
-          text={text}
-        />
+          text={body ? undefined : text}
+        >
+          {body && (
+            <>
+              {text && <p className="text-lead text-ink-muted text-pretty">{text}</p>}
+              <p className="text-body text-ink-muted text-pretty">{body}</p>
+            </>
+          )}
+        </Headline>
       )}
       {children}
     </section>

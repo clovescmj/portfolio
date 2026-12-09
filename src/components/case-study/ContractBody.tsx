@@ -97,6 +97,7 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           eyebrow={newProcess.eyebrow}
           title={newProcess.title}
           text={newProcess.text}
+          body={newProcess.body}
         >
           <WideImage image={newProcess.image} alt={newProcess.alt} />
         </Chapter>
@@ -108,6 +109,7 @@ export function ContractBody({ content }: { content: CaseStudyBody }) {
           eyebrow={attachments.eyebrow}
           title={attachments.title}
           text={attachments.text}
+          body={attachments.body}
           align="start"
           aside={
             <div className="flex flex-col gap-3">
