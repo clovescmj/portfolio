@@ -1,3 +1,6 @@
+import { getImageProps } from "next/image";
+import { preload } from "react-dom";
+import { ARTICLE_IMAGE_SIZES } from "@/components/case-study/ArticleBody";
 import type { Project } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import { ProjectCardLink } from "./ProjectCardLink";
@@ -32,6 +35,23 @@ export function ProjectCard({
 }) {
   const id = `project-${project.slug}`;
   const textOnly = !project.cover;
+  // An article opening on a picture: it is fetched with the home page, behind everything
+  // else, so it is already there when the page grows out of this card.
+  const opening =
+    project.body.layout === "article" ? project.body.content.opening : undefined;
+  if (opening) {
+    const { srcSet, sizes, src } = getImageProps({
+      src: opening.image,
+      alt: "",
+      sizes: ARTICLE_IMAGE_SIZES,
+    }).props;
+    preload(src, {
+      as: "image",
+      imageSrcSet: srcSet,
+      imageSizes: sizes,
+      fetchPriority: "low",
+    });
+  }
   return (
     <article className={cn("@container", textOnly && "h-full")}>
       <ProjectCardLink

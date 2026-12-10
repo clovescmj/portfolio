@@ -83,6 +83,10 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
+/** An article picture's widths: the text column, or the phone's sideways strip (56rem). */
+export const ARTICLE_IMAGE_SIZES =
+  "(min-width: 1440px) 864px, (min-width: 1024px) 65vw, 896px";
+
 /**
  * The text's width on wide screens; below them, edge to edge and scrolling sideways at 56rem,
  * as a case's diagrams, as its details are too small at a phone's width.
@@ -113,7 +117,7 @@ function ArticleImage({
           image={image}
           alt={alt}
           priority={priority}
-          sizes="(min-width: 1440px) 864px, (min-width: 1024px) 65vw, 896px"
+          sizes={ARTICLE_IMAGE_SIZES}
           className="max-lg:w-[56rem] max-lg:min-w-full"
         />
       </div>
