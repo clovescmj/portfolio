@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { projectOpening } from "@/lib/open-project";
 import { anchorSelector, cardSelector, cssVar } from "./contract";
 import { frameAt, measureGeometry, type Geometry } from "./geometry";
+import { hideOnceCovered } from "./handover";
 import { OverlayProvider } from "./OverlayContext";
 import { hideAll, paintFrame, placeCopy, type OverlayParts } from "./paint";
 import { rewind } from "./rewind";
@@ -135,7 +136,9 @@ export function ProjectOverlay({
     }
 
     // The overlay takes the card's place, so it isn't drawn twice.
-    if (hiddenCard.current) hiddenCard.current.style.visibility = "hidden";
+    const cancelHide = hiddenCard.current
+      ? hideOnceCovered(hiddenCard.current)
+      : undefined;
 
     const controls =
       g && !prefersReducedMotion()
@@ -150,6 +153,7 @@ export function ProjectOverlay({
 
     return () => {
       controls?.stop();
+      cancelHide?.();
       const card = hiddenCard.current;
       if (card) {
         card.style.visibility = card.style.scale = card.style.transition = "";

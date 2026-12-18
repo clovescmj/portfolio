@@ -12,6 +12,7 @@ import {
   type OverlayParts,
 } from "@/components/project/overlay/paint";
 import { TUNING } from "@/components/project/overlay/geometry";
+import { hideOnceCovered } from "@/components/project/overlay/handover";
 import { rewind } from "@/components/project/overlay/rewind";
 import { placeScrim, scrimClass } from "@/components/project/overlay/scrim";
 import { useModalBehavior } from "@/components/project/overlay/useModalBehavior";
@@ -152,7 +153,7 @@ export function AboutOverlay({
     // The overlay takes the hero's place, so it isn't drawn twice. When it only fades in
     // (no hero to grow from), what is left of the home's stays.
     const home = document.getElementById(HERO_ID);
-    if (home && geometry.current) home.style.visibility = "hidden";
+    const cancelHide = home && geometry.current ? hideOnceCovered(home) : undefined;
     // The button held by the click that opened this (HeroActions): the page's copy takes
     // over its look, and the home's is released, unseen, ready for the return.
     const clicked = home?.querySelector(anchorSelector("actions"));
@@ -173,6 +174,7 @@ export function AboutOverlay({
 
     return () => {
       controls?.stop();
+      cancelHide?.();
       if (home) home.style.visibility = "";
       parts.current = null;
     };
