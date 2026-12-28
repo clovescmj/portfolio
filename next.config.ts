@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
   // WebP only: Next encodes AVIF at 5/8 of the quality asked for, which smears the small
   // interface text most of these images are made of.
   images: { formats: ["image/webp"], qualities: [90] },
+  // /lilian is a standalone static page (public/lilian), shared by link and kept out of search.
+  rewrites: async () => [{ source: "/lilian", destination: "/lilian/index.html" }],
+  headers: async () => [
+    {
+      source: "/lilian/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    },
+  ],
   // A stray lockfile higher up the tree would otherwise confuse root detection.
   turbopack: { root: import.meta.dirname },
 };

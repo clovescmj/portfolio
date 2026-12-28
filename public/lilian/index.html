@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Lunatic + Consultoria Lilian</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7f9f3;--card:#fff;--soft:#ecf1e5;--ink:#101912;--mut:#4c584e;--deep:#101912;--deep2:#1f3121;--mid:#2a4a2e;--g:#56e165;--lime:#b8f88b;--line:#d9e0d2;--disp:"Funnel Display",Arial,sans-serif;--r:28px;--gap:24px;--pad:clamp(22px,2.6vw,36px);--cols:repeat(12,minmax(0,1fr));--gut:max(16px,4vw,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Funnel Sans",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+button{font:inherit;color:inherit;cursor:pointer}
+.ic{display:block;flex:none;width:20px;height:20px;fill:currentColor}
+:focus-visible{outline:3px solid #0a8f22;outline-offset:3px}
+section{padding:clamp(56px,8vw,112px) var(--gut) 0}
+.lead{max-width:60ch;margin-top:16px;font-size:18px;color:var(--mut);text-wrap:pretty}
+
+nav{position:sticky;top:12px;z-index:5;width:fit-content;max-width:calc(100% - 24px);margin:12px auto 0;display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:rgb(255 255 255/.88);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgb(16 25 18/.08),0 8px 24px -10px rgb(16 25 18/.22);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav b{font:600 16px var(--disp);padding:0 18px 0 15px;white-space:nowrap}
+nav a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+nav a:hover{background:var(--soft);color:var(--ink)}nav a[aria-current]{background:var(--deep);color:#fff}
+nav a:focus-visible{outline-offset:-3px}
+
+.hero{margin:16px max(12px,calc((100vw - 1400px)/2)) 0;padding:clamp(40px,5vw,72px) clamp(20px,5vw,80px);border-radius:clamp(24px,3vw,40px);background:radial-gradient(90% 110% at 88% 20%,#24482a 0,transparent 62%),var(--deep);color:#fff;display:grid;grid-template-columns:var(--cols);gap:var(--gap);align-items:center}
+.hero>div{grid-column:span 7}.hero>svg{grid-column:span 5}
+.hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em}
+.hero p{margin-top:24px;font-size:clamp(17px,1.5vw,20px);color:#d0ddcd;max-width:44ch;text-wrap:pretty}
+.hero svg{width:100%;max-width:500px;height:auto;justify-self:center;display:block}
+.flow{animation:go 2.4s ease-in-out infinite}@keyframes go{0%,100%{opacity:.35}50%{opacity:1}}
+
+.say{padding-top:clamp(32px,3.5vw,52px);display:grid;grid-template-columns:var(--cols);gap:var(--gap)}
+.say div{grid-column:span 4;padding-right:var(--gap)}
+.say p{font:500 clamp(20px,1.9vw,25px)/1.35 var(--disp);letter-spacing:-.015em;text-wrap:pretty}.say span{white-space:nowrap}
+.say svg{display:block;width:64px;height:64px;padding:16px;margin-bottom:22px;border-radius:20px;background:var(--g)}
+.say div:nth-child(2) svg{background:var(--lime)}.say div:nth-child(3) svg{background:var(--deep);color:var(--g)}
+
+.rail{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:36px}
+.rail button{display:flex;flex-direction:column;align-items:start;text-align:left;border:0;background:none;padding:0 8px 12px 0;line-height:1.25;border-radius:8px}
+.rail i{width:100%;height:8px;border-radius:9px;background:var(--line);margin-bottom:14px;transition:background .2s}
+.rail b{font:600 16px/1.2 var(--disp)}.rail small{font-size:14px;color:var(--mut);margin-bottom:3px}
+.rail button:hover i{background:#a9b8a3}.rail .done i{background:var(--mid)}.rail [aria-selected=true] i{background:var(--g)}
+.rail button:not([aria-selected=true]) b{color:var(--mut)}.rail button:hover b{color:var(--ink)}
+.stage{display:grid;background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--line),0 24px 48px -32px rgb(16 25 18/.25)}
+.pan{grid-area:1/1;visibility:hidden;display:grid;grid-template-columns:var(--cols);grid-template-rows:1fr auto;gap:36px var(--gap);padding:var(--pad)}
+.txt,.roles{grid-column:span 6}.txt{padding-right:var(--gap)}
+.pan.on{visibility:visible}
+.txt{display:flex;flex-direction:column;align-items:start}.txt>small{font-size:15px;color:var(--mut)}
+.txt h3{font-size:clamp(25px,2.8vw,36px);margin:10px 0 16px}.txt p{color:var(--mut);text-wrap:pretty}
+.car{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;margin-top:14px}
+.car>button{display:grid;place-items:center;padding:0;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 20px -10px rgb(16 25 18/.3);transition:background .2s,color .2s}.car>button:hover:enabled{background:var(--deep);color:#fff}.car>button:active:enabled{transform:scale(.96)}.car>button:disabled{opacity:.4;cursor:default;box-shadow:0 0 0 1px var(--line)}
+@media(min-width:1390px){.car{margin-inline:-62px}}
+@media(max-width:760px){.car{grid-template-columns:1fr 1fr}.car .stage{grid-column:1/-1;order:-1}.car #nx{justify-self:end}}
+.roles>div{display:grid;grid-template-columns:1fr 2fr;gap:var(--gap);padding:18px 0;border-top:1px solid var(--line)}.roles>div:first-child{border:0;padding-top:0}
+.roles h4{font:600 17px/1.4 var(--disp)}.roles li{position:relative;padding-left:20px;font-size:16px;line-height:1.45}.roles li+li{margin-top:6px}
+.roles li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:3px;background:var(--g)}
+.end{grid-column:1/-1;display:flex;gap:12px;align-items:stretch}
+.out{flex:1;display:flex;align-items:center;min-height:76px;padding:14px 24px;border-radius:18px;background:var(--lime);font:600 clamp(17px,1.6vw,20px)/1.3 var(--disp)}
+.tp{flex:none;display:flex;align-items:center;gap:16px;padding:8px 24px 8px 8px;border:0;border-radius:18px;background:var(--deep);color:#fff;font-weight:600;transition:background .2s}
+.tp img{width:107px;height:60px;object-fit:cover;object-position:top left;border-radius:11px;display:block}.tp:hover{background:var(--mid)}.tp:active{transform:scale(.99)}
+
+dialog{border:0;padding:0;background:#0b120d;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain;padding:clamp(12px,3vw,40px) clamp(12px,3vw,40px) 0}
+dialog div{display:flex;gap:10px;justify-content:center;align-items:center;padding:16px;flex-wrap:wrap}
+dialog button{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1;min-height:46px;padding:0 20px;border-radius:99px;border:0;background:var(--deep2);font-weight:600}dialog button:hover{background:var(--mid)}#dx{background:var(--g);color:var(--ink)}
+#dc{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}dialog small{flex-basis:100%;text-align:center;font-size:14px;color:#c4d3bb}
+
+.pil{display:grid;grid-template-columns:var(--cols);grid-template-rows:repeat(7,auto);gap:0 var(--gap);margin-top:44px}
+.pil>div{grid-column:span 4;grid-row:span 7;display:grid;grid-template-rows:subgrid;border-radius:var(--r);padding:var(--pad)}.pil ul{grid-row:span 4;display:grid;grid-template-rows:subgrid}
+.pil>div:nth-child(1){background:var(--deep);color:#fff}.pil>div:nth-child(2){background:var(--mid);color:#fff}.pil>div:nth-child(3){background:var(--lime)}
+.pil strong{display:block;font:600 clamp(56px,7.6vw,104px)/.9 var(--disp);letter-spacing:-.05em}
+.pil h3{font-size:clamp(24px,2.4vw,30px);margin:32px 0 10px}
+.pil ul{margin-top:22px;font-size:16px;line-height:1.4}.pil li{padding:11px 0;border-top:1px solid rgb(255 255 255/.2)}.pil>div:nth-child(3) li{border-color:rgb(16 25 18/.2)}
+.idx{display:grid;grid-template-columns:var(--cols);gap:0 var(--gap);align-items:center;margin-top:var(--gap);border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.idx>div{grid-column:span 4;padding:var(--pad)}.idx>.sc{grid-column:span 8}.idx h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}.idx p{color:var(--mut)}
+.sc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:15px;color:var(--mut)}
+.sc div::before{content:"";display:block;height:20px;background:var(--c);margin-bottom:14px}.sc div:first-child::before{border-radius:99px 0 0 99px}.sc div:last-child::before{border-radius:0 99px 99px 0}
+.sc b{display:block;font:600 clamp(18px,1.9vw,23px)/1.3 var(--disp);color:var(--ink);white-space:nowrap}
+
+#limites{display:grid;grid-template-columns:var(--cols);gap:28px var(--gap);align-items:start}#limites .lim{grid-column:span 8}#limites h2{grid-column:span 4;position:sticky;top:96px}
+.lim div{display:grid;grid-template-columns:1fr 1fr;gap:8px var(--gap);padding:24px 0;border-top:1px solid var(--line)}.lim div:first-child{padding-top:10px;border:0}
+.lim dt{font:600 20px/1.3 var(--disp);letter-spacing:-.01em}.lim dd{color:var(--mut)}
+
+#precos{margin-top:clamp(56px,8vw,112px);padding-block:clamp(56px,7vw,96px);background:var(--deep);color:#fff;border-radius:clamp(24px,3vw,40px) clamp(24px,3vw,40px) 0 0}
+#precos .lead{color:#c4d3bb}
+.tiers{display:grid;grid-template-columns:var(--cols);grid-template-rows:auto auto auto;gap:0 var(--gap);margin-top:44px}
+.tiers article{grid-column:span 4;display:grid;grid-row:span 3;grid-template-rows:subgrid;background:var(--deep2);border-radius:var(--r);padding:10px}
+.tiers header{padding:18px calc(var(--pad) - 10px)}.tiers h3{font-size:clamp(26px,2.6vw,34px)}.tiers header p{color:#c4d3bb;font-size:16px;margin-top:6px}
+.ent{background:var(--g);color:var(--ink);border-radius:20px;padding:18px calc(var(--pad) - 10px)}
+.ent p{font-weight:600;line-height:1.35}.ent small{display:block;font-size:14.5px;font-weight:400;color:#17321b}
+.ent strong{display:block;font:600 clamp(30px,3.7vw,48px)/1.1 var(--disp);letter-spacing:-.035em;margin-top:22px;white-space:nowrap}
+.tiers dl{padding:6px calc(var(--pad) - 10px)}
+.tiers dl div{display:flex;justify-content:space-between;align-items:center;gap:2px 12px;padding:14px 0;min-height:78px}.tiers dl div+div{border-top:1px solid #3a5340}
+.tiers dt{font-size:16px;color:#dbe5d8}.tiers dt{flex:1}.tiers dd{flex:none}.tiers dd b{display:block;font:600 19px/1.2 var(--disp);white-space:nowrap}.tiers dd small{display:block;font-size:14px;color:#b4c4b0}
+.note{margin-top:24px;font-size:15px;color:#c4d3bb}
+
+@media(max-width:1000px){
+:root{--gap:16px}.tiers article,.txt,.roles,.idx>div,.idx>.sc,#limites h2,#limites .lim{grid-column:1/-1}.idx>.sc{padding-top:0}.txt{padding-right:0}
+.tiers{grid-template-rows:none;gap:var(--gap)}.tiers article{grid-row:auto;grid-template-rows:none}.tiers dl div{min-height:0}
+.pan{grid-template-rows:auto}.pan:not(.on){display:none}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}.rail button{flex:0 0 150px;scroll-snap-align:start}
+#limites h2{position:static}nav b{display:none}}
+@media(max-width:760px){
+.hero>div,.hero>svg,.pil>div,.say div{grid-column:1/-1}.pil{grid-template-rows:none;row-gap:var(--gap)}.pil>div{display:block;grid-row:auto}.pil ul{display:block}.say{row-gap:28px}.say div{padding:0;display:flex;gap:18px;align-items:center}.say svg{flex:none;width:56px;height:56px;padding:14px;margin:0;border-radius:17px}.pil h3{margin-top:18px}nav a{padding:0 13px}
+.lim div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.roles>div{grid-template-columns:minmax(0,1fr);gap:8px}.end{flex-direction:column}.sc{grid-template-columns:1fr 1fr;gap:18px 4px}.sc div::before{border-radius:99px!important;height:12px;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-left" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-right" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-chat" viewBox="0 0 256 256"><path d="M172,108a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,108Zm-12,28H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24Zm76-8A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></symbol><symbol id="i-up" viewBox="0 -8 256 256"><path d="M244,56v64a12,12,0,0,1-24,0V85l-75.51,75.52a12,12,0,0,1-17,0L96,129,32.49,192.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0L136,135l67-67H168a12,12,0,0,1,0-24h64A12,12,0,0,1,244,56Z"/></symbol></svg>
+<nav aria-label="Seções"><b>Lunatic + Consultoria Lilian</b><a href="#conceito">Conceito</a><a href="#cronograma">Cronograma</a><a href="#rpe">Metodologia RPE</a><a href="#limites">Limites</a><a href="#precos">Preços</a></nav>
+<main>
+<header class="hero" id="conceito">
+<div><h1>Multiplique sua receita por meio da voz do seu cliente</h1>
+<p>Insights das conversas no WhatsApp, diagnóstico da estratégia de clientes e OKRs com foco em receita, em um único produto com acompanhamento recorrente.</p></div>
+<svg viewBox="0 24 480 420" role="img" aria-label="Ciclo recorrente com receita no centro: analisar os insights, criar OKRs com foco em receita, acompanhar a execução">
+<g fill="none" stroke-width="34" transform="rotate(-90 240 240)"><circle cx="240" cy="240" r="165" stroke="#56e165" pathLength="3" stroke-dasharray="1 2"/><circle cx="240" cy="240" r="165" stroke="#f7f9f3" pathLength="3" stroke-dasharray="1 2" stroke-dashoffset="-1"/><circle cx="240" cy="240" r="165" stroke="#b8f88b" pathLength="3" stroke-dasharray="1 2" stroke-dashoffset="-2"/></g>
+<defs><g id="i-down" transform="rotate(90) scale(.105) translate(-128 -128)"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></g></defs><g fill="#101912"><use class="flow" style="animation-delay:0s" transform="rotate(-30 240 240) translate(405 240)" href="#i-down"/><use class="flow" style="animation-delay:0.8s" transform="rotate(90 240 240) translate(405 240)" href="#i-down"/><use class="flow" style="animation-delay:1.6s" transform="rotate(210 240 240) translate(405 240)" href="#i-down"/></g>
+<g text-anchor="middle" font-family="Funnel Display,Arial" font-weight="600" fill="#101912" font-size="18.5">
+<g transform="translate(0 -9)"><text x="240" y="222" fill="#b8f88b" font-size="38" letter-spacing="-1">Receita</text>
+<g font-family="Funnel Sans,Arial" font-weight="500" font-size="18" fill="#fff"><text x="240" y="253">renovação</text><text x="240" y="277">cross-sell</text><text x="240" y="301">upsell</text></g></g>
+<g stroke="#101912" stroke-width="8"><rect x="150" y="36" width="180" height="78" rx="24" fill="#56e165"/><rect x="293" y="285" width="183" height="78" rx="24" fill="#f7f9f3"/><rect x="4" y="285" width="183" height="78" rx="24" fill="#b8f88b"/></g>
+<text x="240" y="70">1. Analisar</text><text x="240" y="95">os insights</text>
+<text x="384" y="319">2. Criar OKRs com</text><text x="384" y="344">foco em receita</text>
+<text x="96" y="319">3. Acompanhar</text><text x="96" y="344">a execução</text></g>
+</svg></header>
+<section class="say"><div><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p>O WhatsApp concentra o que o cliente pede, elogia e reclama.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><p>Cada conversa analisada orienta prioridades, metas e ações com responsável e prazo.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><p>O resultado aparece em renovação, <span>cross-sell</span> e upsell.</p></div></section>
+<section id="cronograma"><h2>Seis semanas até a recorrência</h2>
+<p class="lead">Clique em uma semana para ver a etapa e o papel de cada parte.</p>
+<div class="rail" role="tablist" aria-label="Semanas"></div><div class="car"><button id="pv" aria-label="Semana anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><div class="stage"></div><button id="nx" aria-label="Próxima semana"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div></section>
+<dialog id="dlg" aria-label="Template ampliado"><img alt=""><div><button id="dp"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Anterior</button><span id="dc"></span><button id="dn">Próximo<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><button id="dx"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Fechar</button><small>Conteúdo ilustrativo</small></div></dialog>
+<section id="rpe"><h2>Metodologia RPE</h2>
+<p class="lead">Receita, Previsibilidade e Estratégia. A RPE mede a maturidade da estratégia de clientes e aponta onde agir primeiro. Cada pilar tem um peso no índice.</p>
+<div class="pil">
+<div><strong>37%</strong><h3>Receita</h3><p>Toda estratégia de clientes tem como resultado principal o crescimento de receita.</p><ul><li>Retenção e renovação como proteção de ARR</li><li>Cross-sell e upsell sobre base adotada</li><li>NRR e ROI de CS calculados</li><li>Segmentação e modelo de cobertura</li></ul></div>
+<div><strong>33%</strong><h3>Previsibilidade</h3><p>Gestão de clientes precisa ser uma ciência, assim como vendas.</p><ul><li>Jornada com gatilhos de comportamento real</li><li>Health score com dados acionáveis</li><li>Dado limpo e governança</li><li>Capacidade e competências do time</li></ul></div>
+<div><strong>30%</strong><h3>Estratégia</h3><p>Os clientes orientam a tomada de decisão de toda a empresa.</p><ul><li>Voz do cliente com impacto financeiro</li><li>Inteligência de clientes para todas as áreas</li><li>ICP como responsabilidade compartilhada</li><li>Narrativa executiva em receita</li></ul></div></div>
+<div class="idx"><div><h3>Uma nota de 0 a 100</h3><p>São 17 questões pontuadas de 0 a 3. O resultado de cada pilar, multiplicado pelo peso, forma o índice de maturidade.</p></div>
+<div class="sc"><div style="--c:#dde3d6"><b>0 a 24</b>Pré-maturidade</div><div style="--c:#c8f5a8"><b>25 a 49</b>Inicial</div><div style="--c:#8bea78"><b>50 a 74</b>Intermediária</div><div style="--c:#2fc845"><b>75 a 100</b>Avançada</div></div></div></section>
+<section id="limites"><h2>Limites do escopo</h2>
+<dl class="lim">
+<div><dt>Mapeamento Large</dt><dd>Teto de 16 reuniões: 1 de abertura, 10 com áreas e 5 com clientes.</dd></div>
+<div><dt>Tamanho do plano</dt><dd>Até 3 objetivos com 3 resultados-chave cada, por ciclo de 90 dias.</dd></div>
+<div><dt>Revisões dos OKRs</dt><dd>Até 2 revisões após a primeira entrega, com no máximo 3 versões. Depois da definição final, os OKRs não mudam.</dd></div>
+<div><dt>Novos OKRs</dt><dd>Exigem outro plano, cobrado à parte, com uma nova entrada para cobrir análise, diagnóstico e construção.</dd></div>
+<div><dt>Permanência</dt><dd>Sem prazo mínimo de acompanhamento.</dd></div>
+<div><dt>Comunicação entre reuniões</dt><dd>Por WhatsApp e e-mail, em dias úteis e horário comercial.</dd></div>
+</dl></section>
+<section id="precos"><h2>Entrada mais acompanhamento mensal</h2>
+<p class="lead">A entrada cobre as semanas 1 a 6. O acompanhamento começa na semana 7, com frequência semanal, quinzenal ou mensal.</p>
+<div class="tiers"><article><header><h3>SMB</h3><p>Até 500 funcionários</p></header><div class="ent"><p>Entrada<small>Diagnóstico RPE e OKRs Lunáticos</small></p><strong>R$ 5.000</strong><small>100% por formulários</small></div><dl><div><dt>Acompanhamento semanal</dt><dd><b>R$ 3.100</b><small>por mês</small></dd></div><div><dt>Acompanhamento quinzenal</dt><dd><b>R$ 2.200</b><small>por mês</small></dd></div><div><dt>Acompanhamento mensal</dt><dd><b>R$ 1.500</b><small>por mês</small></dd></div></dl></article>
+<article><header><h3>Large</h3><p>De 501 a 1.000 funcionários</p></header><div class="ent"><p>Entrada<small>Diagnóstico RPE e OKRs Lunáticos</small></p><strong>R$ 25.000</strong><small>Por reuniões</small></div><dl><div><dt>Acompanhamento semanal</dt><dd><b>R$ 10.200</b><small>por mês</small></dd></div><div><dt>Acompanhamento quinzenal</dt><dd><b>R$ 7.250</b><small>por mês</small></dd></div><div><dt>Acompanhamento mensal</dt><dd><b>R$ 5.000</b><small>por mês</small></dd></div></dl></article>
+<article><header><h3>Enterprise</h3><p>Acima de 1.000 funcionários</p></header><div class="ent"><p>Entrada<small>Diagnóstico RPE e OKRs Lunáticos</small></p><strong>Sob medida</strong></div><dl><div><dt>Acompanhamento semanal</dt><dd><b>Sob medida</b></dd></div><div><dt>Acompanhamento quinzenal</dt><dd><b>Sob medida</b></dd></div><div><dt>Acompanhamento mensal</dt><dd><b>Sob medida</b></dd></div></dl></article>
+</div>
+<p class="note">Valores da Consultoria Lilian, com faturamento separado da licença da Lunatic.</p></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s), li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const seq=(p,n,w)=>Array.from({length:n},(_,i)=>`/lilian/img/${p}-${String(i+1).padStart(w,'0')}.png`);
+const mod=' SMB por formulário, Large por reunião.';
+const S=[
+{n:'Conexão e linha de frente',t:'Conexão do WhatsApp e mapeamento com CS, comercial e suporte',x:'O WhatsApp é conectado à Lunatic e a leitura das conversas começa. Em paralelo, o diagnóstico RPE mapeia como a empresa vende, atende, retém e expande.'+mod,
+ c:['Conectar os números corporativos','Indicar um responsável','Garantir a participação das três áreas'],l:['Abrir o projeto e alinhar o cronograma','Aplicar o roteiro RPE'],m:['Orientar a conexão','Confirmar a leitura das conversas'],o:'WhatsApp conectado e linha de frente mapeada.'},
+{n:'Áreas de apoio',t:'Mapeamento com produto/tech, financeiro e marketing',x:'Entendimento de quanto o cliente orienta as decisões de roadmap, receita e posicionamento.'+mod,
+ c:['Garantir a participação das três áreas','Compartilhar dados de receita, churn e uso'],l:['Aplicar o roteiro RPE','Cruzar as respostas com a semana 1'],m:['Seguir com a leitura das conversas'],o:'Visão interna completa.'},
+{n:'Clientes',t:'Mapeamento com clientes',x:'Escuta direta de quem compra e usa, para confrontar a visão interna com a percepção do cliente.'+mod,
+ c:['Indicar clientes de perfis diferentes','Fazer o convite'],l:['Conduzir a escuta','Comparar as duas visões'],m:['Compartilhar os temas que já aparecem nas conversas'],o:'Percepção dos clientes registrada.'},
+{n:'Diagnóstico RPE',s:'1º entregável',t:'Diagnóstico RPE de maturidade',x:'Apresentação da maturidade da estratégia de clientes, com nota de 0 a 100, fortalezas e gaps operacionais em ordem de prioridade.',
+ c:['Reunir a liderança','Validar as prioridades'],l:['Calcular o índice','Priorizar os gaps','Apresentar o diagnóstico'],m:['Participar da leitura dos resultados'],o:'Primeiro entregável: diagnóstico RPE.',g:seq('rpe',13,2)},
+{n:'Análise dos insights',t:'Fechamento da coleta e análise dos insights',x:'A primeira coleta é fechada e cruzada com o diagnóstico para definir os temas que entram nos OKRs.',
+ c:['Esclarecer o contexto das contas','Informar a receita ligada aos temas críticos'],l:['Associar cada tema a ARR em risco ou habilitável','Redigir a primeira versão dos OKRs'],m:['Fechar a coleta','Entregar os insights consolidados'],o:'Temas priorizados por impacto em receita.'},
+{n:'OKRs Lunáticos de CS',s:'2º entregável',t:'OKRs Lunáticos de CS',x:'Apresentação do que os clientes gostam, do que pode melhorar e do plano de curto prazo, com metas, responsáveis e datas.',
+ c:['Validar os OKRs com a liderança','Definir o responsável por ação'],l:['Apresentar os OKRs e o plano','Conduzir até 2 revisões'],m:['Preparar o acompanhamento na plataforma'],o:'Segundo entregável: OKRs aprovados.',g:seq('okr',7,1)},
+{n:'Acompanhamento',s:'Recorrente',k:'Semana 7 em diante',t:'Acompanhamento do plano',x:'Reuniões semanais, quinzenais ou mensais para analisar novos insights, atualizar os resultados-chave e decidir os próximos passos. A evolução do plano fica visível na Lunatic.',
+ c:['Executar as ações','Atualizar os números','Levar os bloqueios para decisão'],l:['Conduzir as reuniões','Revisar prioridades','Medir o impacto em receita'],m:['Atualizar os insights','Dar visibilidade à execução'],o:'Plano atualizado a cada reunião.',g:['/lilian/img/plan-okrs.png','/lilian/img/plan-plano.png','/lilian/img/plan-insights.png']}];
+const RL=$('.rail'),ST=$('.stage'),D=$('#dlg');let G=[],gi=0;
+RL.innerHTML=S.map((s,i)=>`<button role="tab" id="e${i}" aria-controls="p${i}"><i></i><small>${i<6?'Semana '+(i+1):'Semana 7 em diante'}${s.s&&i<6?', '+s.s:''}</small><b>${s.n}</b></button>`).join('');
+ST.innerHTML=S.map((s,i)=>`<div class="pan" role="tabpanel" id="p${i}" aria-labelledby="e${i}"><div class="txt"><small>${s.k||'Semana '+(i+1)}. ${i<6?'Duração: 1 semana':'Recorrente'}</small><h3>${s.t}</h3><p>${s.x}</p></div>
+<div class="roles"><div><h4>Cliente</h4><ul>${li(s.c)}</ul></div><div><h4>Consultoria Lilian</h4><ul>${li(s.l)}</ul></div><div><h4>Lunatic</h4><ul>${li(s.m)}</ul></div></div>
+<div class="end"><p class="out">${s.o}</p>${s.g?`<button class="tp" data-t="${i}"><img src="${s.g[0]}" alt="">Ver template</button>`:''}</div></div>`).join('');
+const T=[...RL.children],N=[...ST.children];let at=0;
+const show=i=>{at=i;$('#pv').disabled=i===0;$('#nx').disabled=i===S.length-1;T.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.classList.toggle('done',j<i);b.tabIndex=j===i?0:-1});N.forEach((p,j)=>p.classList.toggle('on',j===i));RL.scrollTo({left:T[i].offsetLeft-T[0].offsetLeft-60})};
+const zoom=j=>{gi=(j+G.length)%G.length;const m=D.querySelector('img');m.src=G[gi];m.alt='Template, imagem '+(gi+1);$('#dc').textContent=`${gi+1} de ${G.length}`};
+T.forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const n=/ArrowDown|ArrowRight/.test(e.key)?i+1:/ArrowUp|ArrowLeft/.test(e.key)?i-1:-1;if(S[n]){e.preventDefault();show(n);T[n].focus({preventScroll:true})}}});
+ST.onclick=e=>{const b=e.target.closest('.tp');if(!b)return;G=S[b.dataset.t].g;zoom(0);D.showModal()};
+const step=(b,d)=>{show(at+d);if(b.disabled)T[at].focus({preventScroll:true})};
+$('#pv').onclick=e=>step(e.currentTarget,-1);$('#nx').onclick=e=>step(e.currentTarget,1);
+$('#dp').onclick=()=>zoom(gi-1);$('#dn').onclick=()=>zoom(gi+1);$('#dx').onclick=()=>D.close();D.onkeydown=e=>{if(e.key==='ArrowRight')zoom(gi+1);if(e.key==='ArrowLeft')zoom(gi-1)};
+show(0);
+const A=[...document.querySelectorAll('nav a')],Q=A.map(a=>$(a.getAttribute('href')));let cur=-1;
+const spy=()=>{let k=0;Q.forEach((q,i)=>{if(q.getBoundingClientRect().top<innerHeight*.4)k=i});if(k===cur)return;cur=k;A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const n=$('nav');n.scrollTo({left:A[k].offsetLeft-n.clientWidth/2+A[k].offsetWidth/2})};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+}
+</script></body></html>
